@@ -33,6 +33,22 @@ for number,entry in enumerate(table_rows):
     assert [a['handleName'] for a in definition['actions']]==['Parameter '+str(NAMES['Select Table Row %d'%(number+1)])],(number,definition['actions'])
     assert any(c['componentData']['type']=='Knob' for c in definition['componentsData']),number
 assert 'table-cursor' not in DEFS
+# 0.3.44: the SAMPLE page's file fader is the same six-row picker, on its own step.
+SAMPLE_ROWS=int(re.search(r'kSampleRows=(\d+)',(PROJECT/'src/FullSynth.h').read_text(encoding='utf-8')).group(1))
+assert len(replacement['Parameter '+str(NAMES['Sample Step'])])==512
+sample_page=next(i for i,v in enumerate(VIEWS) if v['title']=='Sample')
+sample_def=DEFS[f'view-{sample_page}']
+sample_rows=[e for e in walk(sample_def['componentsData']) if e['componentData']['type'].startswith('sample-row-')]
+assert len(sample_rows)==SAMPLE_ROWS,len(sample_rows)
+for number,entry in enumerate(sample_rows):
+    assert entry['bounds']['acceptsHWFocus']=='Yes',number
+    remap={p['key']:p['value'] for p in entry['handle remapping']['map']}
+    assert remap['Data']=='WithName[Sample Step]/Parameter '+str(NAMES['Sample Step']),(number,remap)
+    definition=DEFS[entry['componentData']['type']]
+    assert [a['handleName'] for a in definition['actions']]==['Parameter '+str(NAMES['Select Sample Row %d'%(number+1)])],(number,definition['actions'])
+    assert any(c['componentData']['type']=='Knob' for c in definition['componentsData']),number
+sample_file='Parameter '+str(NAMES['Sample File'])
+assert not any(sample_file in pair['value'] for e in walk(sample_def['componentsData']) for pair in e['handle remapping']['map']),'the sample file fader is gone'
 mapping=json.loads((skin/('Q-Links - Force.json' if GROUP_MODEL else 'Q-Links.json')).read_text())['Screen Mode Q-Links']['map']
 if GROUP_MODEL:
     # One Q-Link map per tab, each bound to its group slots, so a knob names
@@ -97,4 +113,4 @@ if GROUP_MODEL:
         leaves=expand(tab_entries(page),only)
         assert any(e['kind']=='Label' and 64<=e['box'][1]<568 for e in leaves),(page,section,'section must follow exactly one handle')
 result=audit();assert not result['errors'],result['errors']
-print(f'PASS: 40 module views / {checked} states, seven footer groups, all nine FX, exact 16:9 oscillator graphs, native-size controls, table rows on the data wheel focus, complete bindings, Q-Link map, no control under the Q-Link sidebar and no label/control collisions')
+print(f'PASS: 40 module views / {checked} states, seven footer groups, all nine FX, exact 16:9 oscillator graphs, native-size controls, table and sample rows on the data wheel focus, complete bindings, Q-Link map, no control under the Q-Link sidebar and no label/control collisions')

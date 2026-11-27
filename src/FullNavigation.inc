@@ -132,6 +132,11 @@ inline void Vitaleon::updateNavigation(){
     // 0.3.36: every oscillator page carries its table list as its seventh section.
     // The page names the oscillator LOAD writes, and entering the section puts the
     // cursor on the table that oscillator already uses.
+    // 0.3.44: the SAMPLE page's PLAY section shows the sample picker. Entering it puts
+    // the cursor on the sample that is loaded, like the table list does per oscillator.
+    if(v.group==1&&v.member==0&&section==0&&sampleRowStates_>=0){
+        showSampleCursor(getInt(sampleSelect_));publishSampleList();
+    }
     if(v.group==1&&v.member>=1&&tableViewTarget_>=0){
         const int o=mpc::clamp(v.member-1,0,2);publish(tableViewTarget_,float(o));
         if(section==0&&tableRowStates_>=0){

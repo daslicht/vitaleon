@@ -11980,5 +11980,167 @@
   "index": 1996,
   "name": "Row Enter",
   "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 1997,
+  "name": "Select Sample Row 1",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 1998,
+  "name": "Select Sample Row 2",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 1999,
+  "name": "Select Sample Row 3",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2000,
+  "name": "Select Sample Row 4",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2001,
+  "name": "Select Sample Row 5",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2002,
+  "name": "Select Sample Row 6",
+  "value": 0.0
+ },
+ {
+  "display": ">",
+  "index": 2003,
+  "name": "sample_row_0_state",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2004,
+  "name": "sample_row_1_state",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2005,
+  "name": "sample_row_2_state",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2006,
+  "name": "sample_row_3_state",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2007,
+  "name": "sample_row_4_state",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2008,
+  "name": "sample_row_5_state",
+  "value": 0.0
+ },
+ {
+  "display": "Built-in / current",
+  "index": 2009,
+  "name": "sample_row_0_name",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2010,
+  "name": "sample_row_1_name",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2011,
+  "name": "sample_row_2_name",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2012,
+  "name": "sample_row_3_name",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2013,
+  "name": "sample_row_4_name",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2014,
+  "name": "sample_row_5_name",
+  "value": 0.0
+ },
+ {
+  "display": "Built-in",
+  "index": 2015,
+  "name": "sample_row_0_folder",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2016,
+  "name": "sample_row_1_folder",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2017,
+  "name": "sample_row_2_folder",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2018,
+  "name": "sample_row_3_folder",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2019,
+  "name": "sample_row_4_folder",
+  "value": 0.0
+ },
+ {
+  "display": "",
+  "index": 2020,
+  "name": "sample_row_5_folder",
+  "value": 0.0
+ },
+ {
+  "display": "Page 1/1  1/1",
+  "index": 2021,
+  "name": "sample_position",
+  "value": 0.0
+ },
+ {
+  "display": "1/1",
+  "index": 2022,
+  "name": "Sample Step",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2023,
+  "name": "Init Sound",
+  "value": 0.0
  }
 ]

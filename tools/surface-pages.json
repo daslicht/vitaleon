@@ -464,7 +464,7 @@
       "sample_destination",
       "sample_transpose_quantize"
     ],
-    "chart": null,
+    "chart": "sample",
     "color": "osc",
     "subtitle": "",
     "sections": [

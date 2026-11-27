@@ -327,6 +327,13 @@ int main(int argc,char** argv){
    // The LIBRARY rows are the drive browser, so a heart belongs to the entry a row shows
    // (user report: the hearts kept the state of the first list while navigating).
    auto browserRow=[&](const std::string& text){for(int p=0;p<10;++p){for(int row=0;row<6;++row)if(synth->displayText(id("storage_row_"+std::to_string(row*2+1)))==text){synth->set(id("storage_command_"+std::to_string(6+row)),1);settle();return true;}synth->set(id("storage_command_4"),1);settle();}return false;};
+   // 0.3.45 (user request): the browser opens in the plugin's Presets folder, and UP
+   // climbs to Content without a detour over the drive list.
+   {const std::string place=synth->displayText(id("storage_path_0"));
+    check(place.size()>=15&&place.compare(place.size()-15,15,"Content/Presets")==0,"the library browser starts in Content/Presets");}
+   synth->set(id("storage_command_1"),1);settle();
+   {const std::string place=synth->displayText(id("storage_path_0"));
+    check(place.size()>=7&&place.compare(place.size()-7,7,"Content")==0,"UP from the start folder reaches Content");}
    synth->set(id("storage_command_0"),1);settle();
    check(heartState(0)==0.f,"a drive row carries no heart");
    check(browserRow("Plugin Content")&&browserRow("Presets"),"the drive browser reaches the installed presets");
@@ -880,6 +887,28 @@ int main(int argc,char** argv){
     native->set(id("table_command_3"),1);waitNative();
     check(native->getInt(table)==0&&native->testTableCursor()==0&&native->getInt(id("table_view_page"))==0,"BUILT-IN returns to the built-in table");
   }
+  // 0.3.44 sample picker: the SAMPLE page's file fader became the same list. The
+  // fixture ships ten samples, so the list has the built-in entry and ten files.
+  {
+    const int step=id("sample_view_step"),sample=id("sample_select");
+    auto idle=[&](int blocks){for(int i=0;i<blocks;++i){effect->processReplacing(effect,nullptr,outputs,128);std::this_thread::sleep_for(std::chrono::milliseconds(2));}};
+    auto loaded=[&](int entry){for(int i=0;i<400&&native->getInt(sample)!=entry;++i)idle(1);return native->getInt(sample)==entry;};
+    check(native->testSampleCount()==11&&native->displayText(id("sample_row_0_name"))=="Built-in / current"&&native->displayText(id("sample_row_1_folder"))=="Test","the sample list starts with the built-in entry and names the installed folder");
+    check(native->displayText(id("sample_row_1_name"))=="Test Sample 1","the sample rows carry the installed names");
+    check(native->displayText(id("sample_position"))=="Page 1/2  1/11","the sample list names its page and position");
+    native->set(step,1);waitNative();
+    check(native->testSampleCursor()==1&&loaded(1)&&std::abs(native->getNormalised(id("sample_row_1_state"))-1.0f)<1e-4,"a step jump loads the sample at once and marks its row");
+    check(native->displayText(step)=="2/11","the sample tile shows its position in the list");
+    native->set(step,native->getInt(step)+1);waitNative();
+    check(native->testSampleCursor()==2&&loaded(2),"one data wheel click moves the sample list by one entry and loads it");
+    native->set(id("sample_row_4"),1);waitNative();
+    check(native->testSampleCursor()==4&&loaded(4),"a sample row tap loads that entry at once");
+    native->set(step,8);waitNative();
+    check(native->testSampleCursor()==8&&loaded(8)&&native->displayText(id("sample_position"))=="Page 2/2  9/11","a jump past the sixth sample pages the sample list");
+    check(native->displayText(id("sample_row_0_name"))=="Test Sample 5","the second sample page starts at the seventh entry");
+    native->set(step,0);waitNative();
+    check(native->testSampleCursor()==0&&loaded(0),"the built-in entry stays selectable");
+  }
   // Each page keeps the subtab it was left on: OSC 1 > PHASE > OSC 2 > OSC 1.
   native->set(id("ui_gpage_1"),0);native->set(id("ui_section"),1);
   native->set(id("ui_gpage_1"),1);native->set(id("ui_section"),2);
@@ -1009,6 +1038,23 @@ int main(int argc,char** argv){
    for(int i=0;i<20;++i){effect->processReplacing(effect,nullptr,outputs,128);if(i==0)check(!native->testAsleep(),"note-on wakes the engine in the same callback");for(int n=0;n<128;++n)energy+=double(left[n])*left[n];}
    check(energy>1e-6,"woken engine renders the note");
    m.midiData[0]=char(0x80);dispatch(effProcessEvents,0,0,&ev);}
+  // LIBRARY > INIT (0.3.45): the command at the end of the parameter list restores
+  // the Init sound: every control to its Init value, then tables, sample and curves.
+  {
+    const int init=id("library_init");
+    const int cutoffId=native->controlIndex("filter_1_cutoff"),levelId=native->controlIndex("osc_1_level");
+    check(cutoffId>=0&&levelId>=0,"the INIT test controls exist");
+    const float cutoffInit=native->param(cutoffId).def,levelInit=native->param(levelId).def;
+    native->set(cutoffId,cutoffInit==20.0f?30.0f:20.0f);
+    native->set(levelId,levelInit>.5f?.2f:.9f);
+    native->set(Vitaleon::Voices,3);
+    native->set(id("sample_row_4"),1);waitNative();
+    check(native->get(Vitaleon::Voices)==3&&native->getInt(id("sample_select"))==4,"controls leave their Init values before INIT");
+    native->set(init,1);waitNative();
+    check(native->getInt(init)==0,"the INIT button returns itself to 0");
+    check(std::abs(native->get(cutoffId)-cutoffInit)<1e-4&&std::abs(native->get(levelId)-levelInit)<1e-4&&native->get(Vitaleon::Voices)==8,"INIT puts every control back to its Init value");
+    check(native->getInt(id("sample_select"))==0&&native->displayText(id("library_loaded_0"))=="Init","INIT resets the sample and names the sound Init");
+  }
   dispatch(effMainsChanged,0,0);dispatch(effClose);
  }
  return failures?1:0;

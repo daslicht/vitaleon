@@ -541,3 +541,14 @@ inline void Vitaleon::selectInit(){
     publish(FullMode,1);
     requestService();
 }
+// The LIBRARY's INIT button (0.3.45, user request): the same reset the Init program
+// performs. Every control goes back to the value the plugin was built with
+// (initValues_), then selectInit() resets tables, sample, LFO curves and route curves.
+// Runs like a preset load: park the engine, write the values, let the service rebuild.
+inline void Vitaleon::initSound(){
+    beginStateTransaction(true);
+    for(size_t k=0;k<initValues_.size()&&int(k)<numParams();++k)restoreParameter(int(k),param(int(k)).toNormalised(initValues_[k]));
+    selectInit();
+    endStateTransaction(true);
+    reset();
+}

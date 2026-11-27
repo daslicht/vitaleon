@@ -186,6 +186,8 @@ assert len(GRAPH)==4,GRAPH
 # number: a second copy here would silently offset every page after the first.
 TABLE_ROWS=int(re.search(r'kTableRows=(\d+)',(project/'src/FullSynth.h').read_text(encoding='utf-8')).group(1))
 TABLE_STEPS=int(re.search(r'kTableSteps=(\d+)',(project/'src/FullSynth.h').read_text(encoding='utf-8')).group(1))
+SAMPLE_ROWS=int(re.search(r'kSampleRows=(\d+)',(project/'src/FullSynth.h').read_text(encoding='utf-8')).group(1))
+SAMPLE_STEPS=int(re.search(r'kSampleSteps=(\d+)',(project/'src/FullSynth.h').read_text(encoding='utf-8')).group(1))
 # The favourites list's wheel is a step handle like the table cursor: the plugin owns the
 # cursor, the skin only needs the same number of steps so one click is one favourite.
 FAVOURITE_STEPS=int(re.search(r'kFavouriteSteps=(\d+)',(project/'src/FullSynth.h').read_text(encoding='utf-8')).group(1))
@@ -685,6 +687,39 @@ def add_table(c):
     # under the last row where a mis-tap hit it. No status lines either: on the MPC
     # the group footer owns the band below the list (load messages read on HOME).
 
+def add_sample_list(c):
+    # 0.3.44 (user request): the SAMPLE page's file fader becomes the wavetable
+    # list's view. Same geometry and the same row component: each row is a hardware
+    # focus stop whose invisible Data handle is remapped onto Sample Step, so the
+    # data wheel walks the list, and a tap loads its entry (Select Sample Row N).
+    # The sample engine is one per plugin, so the rows address sample_select.
+    show=sec_show(0)
+    rows=SAMPLE_ROWS
+    x=424+SLOT_W+24;w=SCREEN_RIGHT-x
+    top=172
+    bottom=TABLE_BOTTOM if FORCE else 560  # the MPC keeps its group footer band free
+    step=(bottom-top)//rows;row_h=step-4
+    text_w=w-12
+    def row_definition(row):
+        children=[
+            ent('Sample tab','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':table_tab_image(w,row_h+4),'numFrames':3,'handleName':handle(f'sample_row_{row}_state'),'animated':False},(0,0,w,row_h+4)),
+            label('Sample row folder',(6,16,text_w,20),MUTED,15,value=f'sample_row_{row}_folder'),
+            label('Sample row name',(6,38,text_w,26),TEXT,20,value=f'sample_row_{row}_name'),
+            # Invisible, like the table rows: it carries the wheel, the frame shows the
+            # loaded entry.
+            ent('Wheel handle','Knob',{'version':4,'knobType':'ValueSlider','textStyle':dict(sdk_label_data('Text',TEXT,20,'horizontallyCentred verticallyCentred'))['textStyle'],'dragOrientation':'Vertical','handleName':'Data'},(w-8,1,8,8)),
+        ]
+        actions=[g.action('Mouse Down','Toggle Switch',handle(f'Select Sample Row {row+1}'),'')]
+        key=f'sample-row-{row+1}'
+        definitions.append(g.obj(('key',key),('value',g.component_definition(actions,children,'00000000'))))
+        return key
+    c.append(conditional(label('Sample position',(x,136,w,28),TEXT,20,value='sample_position'),show))
+    for row in range(rows):
+        y=top+row*step
+        c.append(conditional(ent(f'Sample row {row+1}',row_definition(row),{'version':1,'handleName':'Data'},(x,y-4,w,row_h+4),True,
+            remap=[('Data','WithName[Sample Step]/'+handle('Sample Step'))]),show))
+    assert top+rows*step<=bottom,(SAMPLE_ROWS,'sample rows do not fit the content area')
+
 def add_library(c):
     # 0.3.19 layout: place line, three commands, six rows of KIND | NAME | button.
     # A row offers OPEN for a drive, folder or bank and LOAD for a sound (state 1 / 2
@@ -739,25 +774,31 @@ def add_library(c):
     for row in range(6):
         y=174+row*step
         c.append(ent(f'Library row {row+1}',row_definition(row),{'version':1,'handleName':'Data'},(24,y-1,row_w,row_h+1),True,remap=[('Data','WithName[Favourite Step]/'+handle('Favourite Step'))]))
-    for n,(caption,param,w) in enumerate([('DRIVES','Drives',120),('UP','Up Folder',120),('INSTALLED','Installed Banks',150)]):c.append(nav_button(caption,[24,152,280][n],108,w,52,param))
+    # 0.3.45: the command row also carries INIT. The older buttons lose a little width
+    # (never below the 64 px touch minimum) so the row still ends at 992, inside the
+    # 976 px list width, and INIT sits after FAVS instead of under it.
+    for caption,param,w,x in [('DRIVES','Drives',104,24),('UP','Up Folder',104,136),('INSTALLED','Installed Banks',128,248)]:c.append(nav_button(caption,x,108,w,52,param))
     # Two learns and the favourites view share the end of the command row, so the row is
     # tighter than it was: still every button over the 64 x 52 minimum, right edge 990.
     # The wheel lives on the rows now, so the old page tile cell reads the position again.
     # PREV/NEXT stay for the browser and move the cursor with the page.
-    c.append(label('Page',(438,124,64,26),MUTED,18,value='Favourite Step'))
-    c.append(nav_button('PREV',506,108,90,52,'Previous Files'));c.append(nav_button('NEXT',604,108,90,52,'Next Files'))
+    c.append(label('Page',(384,124,64,26),MUTED,18,value='Favourite Step'))
+    c.append(nav_button('PREV',456,108,80,52,'Previous Files'));c.append(nav_button('NEXT',544,108,80,52,'Next Files'))
     # Random preset: the dice deals the next sound of the deck (no repeats until every
     # installed sound has played once). It sits last in the command row, where a tap
     # cannot land on a drive or a bank by accident. 72 px wide: check_surface requires
     # at least 64 x 52 for a button. Two entries at the same place: the filmstrip that
     # shows the flash, then the blank button on top that takes the tap.
-    c.extend(dice_button('Random preset',702,108,72,52,'Random Preset'))
+    c.extend(dice_button('Random preset',632,108,72,52,'Random Preset'))
     # One-shot like the dice: the plugin arms the learn mode and returns the handle to
     # 0, so a second tap cancels and the button never looks switched on.
-    c.append(nav_button('LEARN',782,108,64,52,'Random MIDI Learn',steady=True))
-    c.append(nav_button('FAV',854,108,64,52,'Favourite MIDI Learn',steady=True))
+    c.append(nav_button('LEARN',712,108,64,52,'Random MIDI Learn',steady=True))
+    c.append(nav_button('FAV',784,108,64,52,'Favourite MIDI Learn',steady=True))
     # A view, not a command: lit means the LIST shows nothing but hearted presets.
-    c.append(nav_button('FAVS',926,108,64,52,'Favourites Only'))
+    c.append(nav_button('FAVS',856,108,64,52,'Favourites Only'))
+    # 0.3.45 (user request): INIT restores the Init sound (every control, tables, sample
+    # and curves). Same one-shot write as the dice, last in the row (right edge 992).
+    c.append(nav_button('INIT',928,108,64,52,'Init Sound'))
     # The heart in front of the message line says whether the LOADED preset carries a heart
     # (filled) or not (outline); the text moved right by its width.
     c.append(ent('Loaded heart','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':heart_frames(26,22),'numFrames':2,'handleName':handle('library_loaded_favourite'),'animated':False},(24,status_y+2,26,22)))
@@ -840,6 +881,12 @@ def pick_targets(children):
 # content area, so a section carries at most six controls. The oscillator's
 # sound section shows its 16:9 graph in the first cell row and four controls.
 def cell_position(chart,section,slot):
+    if chart=='sample' and section==0:
+        # 0.3.44: the sample picker owns the right column. The four remaining PLAY
+        # controls sit in two columns left of it (slots 0 and 1 are the file and the
+        # on switch, drawn by the list and the header).
+        col,row=divmod(max(0,slot-2),2)
+        return col_x(col),166+(ROW2-166)*row
     if chart=='effects':
         row,col=divmod(slot,3);return col_x(col),152+row*132
     if chart in ['env','lfo','curve']:
@@ -968,6 +1015,14 @@ for i,view in enumerate(VIEWS):
             if part['title']=='TABLE':break  # its list is laid out by add_table below
             cells=[]
             for slot,name in enumerate(part['items']):
+                if view['group']==1 and title=='Sample' and section==0 and name=='Sample File':
+                    # 0.3.44: the list on the right is the sample picker now.
+                    continue
+                if chart=='sample' and section==0 and name=='sample_on':
+                    # The on switch takes the free header band, like the oscillator's.
+                    children.append(conditional(ent('Sample on','osc-switch-'+color,{'version':1,'handleName':'Data'},
+                        (24,76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName[Sample On]/'+handle(name))]),sec_show(0)))
+                    continue
                 if isinstance(chart,int) and section==0 and name==f'osc_{chart+1}_on':
                     # The switch is drawn in the header band, not in the SOUND grid.
                     children.append(conditional(ent('Oscillator on','osc-switch-'+color,{'version':1,'handleName':'Data'},
@@ -1008,6 +1063,8 @@ for i,view in enumerate(VIEWS):
 
         if isinstance(chart,int):
             add_table(children)
+        elif chart=='sample':
+            add_sample_list(children)
         if chart=='home':
             # Below the second control row (ends at y = 512), like every page.
             # On the Force the second row owns the bottom band, so the bank line
@@ -1085,6 +1142,7 @@ replacements=[{'key':'Parameter '+str(p['index']),'value':p['choices']} for p in
 # treat the handle as kTableSteps discrete choices instead of a 0..1 float.
 replacements.append({'key':'Parameter '+str(index('Table Step')),'value':[str(n) for n in range(1,TABLE_STEPS+1)]})
 replacements.append({'key':'Parameter '+str(index('Favourite Step')),'value':[str(n) for n in range(1,FAVOURITE_STEPS+1)]})
+replacements.append({'key':'Parameter '+str(index('Sample Step')),'value':[str(n) for n in range(1,SAMPLE_STEPS+1)]})
 tui={'pageData':{'version':1,'componentDefinitions':{'version':2,'importFiles':[],'localComponentDefinitions':definitions},'replacementStrings':replacements,'info':{'version':1,'type':'CompleteDescription'},'tabs':tabs}}
 qlinks={'version':4,'info':{'version':1,'type':'CompleteDescription'},'Screen Mode Q-Links':{'version':4,'map':maps},'Program Mode Q-Links':{f'Q-Link {i+1}':index(n) for i,n in enumerate(['macro_control_1','macro_control_2','macro_control_3','macro_control_4','filter_1_cutoff','filter_1_resonance','filter_2_cutoff','filter_2_resonance','Env attack','Env decay','Env sustain','Env release','volume','Voices','osc_1_wave_frame','osc_1_unison_voices'])}}
 for state in ['off','on']:

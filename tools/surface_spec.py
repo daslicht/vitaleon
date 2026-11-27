@@ -64,7 +64,7 @@ for o in range(1,4):
     # separate table page and no Q-Link slot is wasted on an invisible control.
     assert set(keys(p))-{p+'view_2d'}-{f'Osc {o} Table','Table Cursor','Table Oscillator','Table Page'}=={k for _,items in parts for k in items}
     add(1,f'Oscillator {o}',f'OSC {o}',parts,chart=o-1,member=o)
-add(1,'Sample','SAMPLE',[('PLAY',['Sample File','sample_on','sample_level','sample_pan','sample_transpose','sample_tune']),('PLAY 2',['sample_loop','sample_bounce']),('ROUTING',['sample_keytrack','sample_random_phase','sample_destination','sample_transpose_quantize'])])
+add(1,'Sample','SAMPLE',[('PLAY',['Sample File','sample_on','sample_level','sample_pan','sample_transpose','sample_tune']),('PLAY 2',['sample_loop','sample_bounce']),('ROUTING',['sample_keytrack','sample_random_phase','sample_destination','sample_transpose_quantize'])],chart='sample')
 for f in range(1,3):
     p=f'filter_{f}_';main=[p+k for k in ['cutoff','resonance','drive','mix','on','model','style','blend']]
     add(2,f'Filter {f}',f'FILTER {f}',sections(main+[k for k in keys(p) if k not in main],'ROUTING'),'fx')

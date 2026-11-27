@@ -185,7 +185,10 @@ inline void Vitaleon::loadSelections(){
     int sampleIndex=getInt(sampleSelect_);if(sampleIndex!=lastSample_){lastSample_=sampleIndex;if(sampleIndex){const auto& asset=assets_[2].at(sampleIndex);dsp::WavData w;
         vitaleon_assets::require(dsp::parseWav(readAssetBytes(asset),w)&&w.numFrames()>=4&&w.numFrames()<=16777216,"Invalid sample WAV");
         Json data={{"name",asset.label},{"length",w.numFrames()},{"sample_rate",int(w.sampleRate)}};
-        for(int ch=0;ch<std::min(2,w.numChannels());++ch){std::vector<int16_t> pcm(w.numFrames());for(size_t i=0;i<pcm.size();++i){vitaleon_assets::require(std::isfinite(w.channels[ch][i]),"Non-finite WAV");pcm[i]=int16_t(std::round(mpc::clamp(w.channels[ch][i],-1.0f,1.0f)*32767));}data[ch?"samples_stereo":"samples"]=Base64::toBase64(pcm.data(),pcm.size()*2).toStdString();}loadSampleState(data);}}
+        for(int ch=0;ch<std::min(2,w.numChannels());++ch){std::vector<int16_t> pcm(w.numFrames());for(size_t i=0;i<pcm.size();++i){vitaleon_assets::require(std::isfinite(w.channels[ch][i]),"Non-finite WAV");pcm[i]=int16_t(std::round(mpc::clamp(w.channels[ch][i],-1.0f,1.0f)*32767));}data[ch?"samples_stereo":"samples"]=Base64::toBase64(pcm.data(),pcm.size()*2).toStdString();}loadSampleState(data);}
+        // A preset load, a project restore and the picker all land here: keep the
+        // list's cursor and its accent on the sample that is now loaded.
+        showSampleCursor(sampleIndex);publishSampleList();}
     int shape=getInt(lfoShapeSelect_);if(shape!=lastShape_){lastShape_=shape;if(shape){loadCurve(engine_->getLfoSource(getInt(lfoSelect_)-1),readAsset(assets_[3].at(shape)));curveSelectionChanged_.store(true);}}
 }
 inline void Vitaleon::editLfo(){

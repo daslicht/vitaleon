@@ -25,6 +25,13 @@ for name,values in [('A small',[31]),('B large',[71,72,73]),('C same size',[81])
 loose=external/'Loose Sounds';loose.mkdir(exist_ok=True)
 (loose/'First loose.vital').write_text(preset(52));(loose/'Second loose.vital').write_text(preset(53,osc_1_spectral_morph_type=14,pitch_env_type=0))
 for i in range(8):(external/f'Folder {i}').mkdir(exist_ok=True)
+# 0.3.44 sample picker: the fixture ships ten small samples, scanned at construction.
+import struct
+samples=fixture/'Content/Samples/Test';samples.mkdir(parents=True,exist_ok=True)
+def sample_wav(path):
+    frames=2048;pcm=b''.join(struct.pack('<h',int((i/frames*2-1)*8000)) for i in range(frames))
+    path.write_bytes(b'RIFF'+struct.pack('<I',36+len(pcm))+b'WAVEfmt '+struct.pack('<IHHIIHH',16,1,1,44100,88200,2,16)+b'data'+struct.pack('<I',len(pcm))+pcm)
+for i in range(10):sample_wav(samples/f'Test Sample {i+1}.wav')
 env=os.environ.copy();env['MPC_PLUGIN_FOLDER']=str(fixture)
 with (out/'results.log').open('w') as log:
     result=subprocess.run([str(exe),args.presets,str(out/'preview-values.json'),str(fixture),str(project/'skins/TUI.json')],env=env,stdout=log,stderr=subprocess.STDOUT)

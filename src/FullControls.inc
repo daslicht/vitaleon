@@ -123,6 +123,13 @@ inline void Vitaleon::createControls(){
     libraryRowSelect_=numParams();
     for(int i=0;i<6;++i){auto p=mpc::boolParam(("library_row_select_"+std::to_string(i)).c_str(),("Row Select "+std::to_string(i+1)).c_str(),false);p.automatable=false;addParam(p);}
     {auto p=mpc::boolParam("library_row_enter","Row Enter",false);p.automatable=false;libraryRowEnter_=addParam(p);}
+    // Sample picker, appended last like every other new parameter: the SAMPLE page's
+    // file fader is the wavetable list's view now (0.3.44, user request).
+    createSampleList();createSampleStep();
+    // LIBRARY > INIT (0.3.45, user request), appended after every other parameter. The
+    // button puts every control back to the Init program's values and resets tables,
+    // sample and curves; see initSound().
+    {auto p=mpc::boolParam("library_init","Init Sound",false);p.automatable=false;libraryInit_=addParam(p);}
     // The learned MIDI keys are settings of the plugin, not of the project (user report: a
     // new instance started with MIDI off). Read them once both parameters exist, so every
     // instance starts with the same remote controls.
@@ -226,7 +233,7 @@ inline void Vitaleon::parameterChanged(int index,float plain){
     if(!ready_)return;
     listStep(index,plain);
     fxPlanDirty_.store(true,std::memory_order_relaxed);
-    if(navigationChanged(index,plain)||tableChanged(index,plain)||storageChanged(index))return;
+    if(navigationChanged(index,plain)||tableChanged(index,plain)||sampleChanged(index,plain)||storageChanged(index))return;
     if(index==FullMode){publish(FullMode,1);return;}
     // The audio thread refreshes proxy readouts. Use the host callback's value,
     // never reread a proxy that may already have been refreshed to its old target.
@@ -292,6 +299,7 @@ inline bool Vitaleon::formatValue(int index,float plain,std::string& out){
     }
     if(formatLibrary(index,out))return true;
     if(formatTable(index,out))return true;
+    if(formatSampleList(index,out))return true;
     for(const auto& b:banks_)for(size_t i=0;i<b.proxies.size();++i)if(index==b.proxies[i])return formatValue(b.targets[mpc::clamp(getInt(b.selector)-1,0,int(b.targets.size())-1)][i],plain,out);
     if(index==advancedValue_){int target=advancedTargets_[getInt(advancedSelector_)];out=displayText(target);return true;}
     auto fileLabel=[&](int group){

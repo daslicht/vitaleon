@@ -48,7 +48,18 @@ inline void Vitaleon::createStorage(){
     storageStatus_=numParams();for(int i=0;i<4;++i)addReadout("storage_status_"+std::to_string(i));
     storagePage_=addReadout("storage_page");activeBankText_=numParams();for(int i=0;i<2;++i)addReadout("active_bank_"+std::to_string(i));
     storageAvailable_=numParams();for(int i=0;i<6;++i)addReadout("storage_available_"+std::to_string(i));
-    browser_.entries=vitaleon_storage::discover(mpc::pluginFolder());publishBrowser();
+    browser_.entries=vitaleon_storage::discover(mpc::pluginFolder());
+    // 0.3.45 (user request): the LIBRARY browser opens in the plugin's Presets folder
+    // instead of the drive list. UP still climbs to Content and then to the drives; when
+    // the folder is missing or unreadable the drive list stays, as before.
+    {namespace fs=std::filesystem;std::error_code ec;const fs::path content=fs::canonical(fs::path(mpc::pluginFolder())/"Content",ec);
+     if(!ec){const fs::path presets=fs::canonical(content/"Presets",ec);
+        if(!ec&&fs::is_directory(presets,ec)&&!ec){
+            try{browser_.entries=vitaleon_storage::list(presets.string(),content.string());
+                browser_.path=presets.string();browser_.root=content.string();
+                browser_.status=browser_.entries.empty()?"Nothing to open here.":"OPEN a folder, LOAD a sound.";}
+            catch(const std::exception&){browser_.path.clear();browser_.root.clear();}}}}
+    publishBrowser();
 }
 inline void Vitaleon::loadFavouriteAt(int at){
     // The FAVS view draws its own list in the LIBRARY rows, so its LOAD buttons and the

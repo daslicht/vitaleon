@@ -66,6 +66,8 @@ public:
     const std::vector<std::string>& testImportNotes()const{return importNotes_;}
     int testTableCount(){return tableCount();}
     int testTableCursor()const{return tableCursor_;}
+    int testSampleCount()const{return sampleCount();}
+    int testSampleCursor()const{return sampleCursor_;}
     // The Init sound (every control at its default), as the "Init" program selects it.
     void testInit(){beginStateTransaction(true);for(size_t k=0;k<initValues_.size();++k)restoreParameter(int(k),param(int(k)).toNormalised(initValues_[k]));selectInit();endStateTransaction(true);reset();}
     // Deterministic deck order for tests/full_checks.cpp; the dice itself seeds from
@@ -197,6 +199,22 @@ private:
     int tableOpen_=-1,tableCommands_=-1,tableRows_=-1,tableRowStates_=-1,tableRowNames_=-1,tableRowFolders_=-1,tablePosition_=-1,tableStatus_=-1,tableNameReadout_=-1;
     int tableViewTarget_=-1,tableViewPage_=-1,tableViewStep_=-1;
     int tableCursor_=0;
+    // Sample picker (0.3.44, user request): the SAMPLE page's file fader became the
+    // same six-row list the wavetable picker uses. One sample engine per plugin, so the
+    // rows write sample_select directly instead of a per-oscillator slot.
+    static constexpr int kSampleRows=6;
+    static constexpr int kSampleSteps=512;
+    int sampleRows_=-1,sampleRowStates_=-1,sampleRowNames_=-1,sampleRowFolders_=-1,samplePosition_=-1,sampleViewStep_=-1;
+    int sampleCursor_=0;
+    void createSampleList();
+    void createSampleStep();
+    void publishSampleList();
+    void showSampleCursor(int entry);
+    bool sampleChanged(int index,float plain);
+    bool formatSampleList(int index,std::string& out);
+    int sampleCount()const;
+    int samplePageCount()const;
+    int sampleRowAt(int row)const;
     std::mutex tableMutex_; // guards assets_[1]: RELOAD may swap it while the host reads
     void createTables();
     void createTableStep();
@@ -282,6 +300,10 @@ private:
     // host keeps its focus on the tapped row instance, the plugin cannot move it). A tap
     // therefore only moves the list cursor, and the push acts on the cursor.
     int libraryRowSelect_=-1,libraryRowEnter_=-1;
+    // LIBRARY > INIT (0.3.45, user request): a one-shot button that restores the Init
+    // sound. Appended after every other parameter, so no existing index moves.
+    int libraryInit_=-1;
+    void initSound();
     void loadFavouriteAt(int at);
     // Focus of the plugin list (user report): the drive browser carries the same row
     // frame as the favourites list. The cursor is the entry the wheel points at, so the
@@ -525,4 +547,5 @@ private:
 #include "FullStorage.inc"
 #include "FullNavigation.inc"
 #include "FullTables.inc"
+#include "FullSamples.inc"
 #include "FullRuntime.inc"

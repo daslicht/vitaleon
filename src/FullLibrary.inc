@@ -305,6 +305,11 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
     // it needlessly relies on the host preserving both edges of one gesture.
     // Both directions are commands; release performs no parameter write.
     auto refresh=[this]{refreshLibrary();browserDisplayDirty_.store(true);};
+    if(index==libraryInit_){
+        // One-shot: a tap writes 1, the plugin returns it to 0 in the same call.
+        if(plain>0.5f){publish(index,0);initSound();}
+        return true;
+    }
     if(index==libraryFavouriteStep_){
         // The wheel of the favourites list moves the cursor and the page follows it. While
         // the view is off the same cell pages the drive browser, so the control is never

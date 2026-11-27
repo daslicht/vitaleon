@@ -2,7 +2,9 @@
 # Deploy the built Vitaleon folder to an Akai Force over SSH.
 #
 # The plugin folder is replaced as a whole, so a stale file inside it (an old
-# skin, an old .so) cannot survive an update. The exceptions are the user data
+# skin, an old .so) cannot survive an update. The previous folder is deleted
+# after the swap, so the host cannot list a second, older plugin next to it.
+# The exceptions are the user data
 # next to the plugin: Content/ (banks, presets, samples and wavetables) and the
 # runtime files Favourites.json and MidiLearn.json. They are copied into the new
 # folder before the old one is moved away; everything else is taken from build/,
@@ -72,6 +74,8 @@ rm -rf $(q "$PLUGINS/$NAME.old")
 mv $(q "$PLUGINS/$NAME") $(q "$PLUGINS/$NAME.old")
 mv $(q "$STAGE/$NAME") $(q "$PLUGINS/$NAME")
 rm -rf $(q "$STAGE")
+# No old copy is left in the plugin folder: the Force scans sibling folders too.
+rm -rf $(q "$PLUGINS/$NAME.old")
 sync
 echo \"installed: \$(grep -m1 '\"version\"' $(q "$PLUGINS/$NAME/plugin.json"))\"
 echo \"arm32: \$(md5sum $(q "$PLUGINS/$NAME/VST/vitaleon-arm32.so") | cut -d' ' -f1)\"
