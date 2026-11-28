@@ -7285,7 +7285,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "WhenFocussed",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 184 188"
+                                    "bounds": "0 0 128 470"
                                 }
                             },
                             {
@@ -7302,7 +7302,7 @@
                                                 "version": 1,
                                                 "name": "Roboto",
                                                 "style": "Regular",
-                                                "height": 20.0
+                                                "height": 18.0
                                             },
                                             "colour": "ffedf0f7",
                                             "justification": "horizontallyCentred verticallyCentred",
@@ -7322,7 +7322,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 184 28"
+                                    "bounds": "0 0 128 30"
                                 }
                             },
                             {
@@ -7351,7 +7351,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "60 34 64 64"
+                                    "bounds": "32 200 64 64"
                                 }
                             },
                             {
@@ -7368,7 +7368,7 @@
                                                 "version": 1,
                                                 "name": "Roboto",
                                                 "style": "Regular",
-                                                "height": 22.0
+                                                "height": 21.0
                                             },
                                             "colour": "ff64d9ba",
                                             "justification": "horizontallyCentred verticallyCentred",
@@ -7388,7 +7388,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 112 184 36"
+                                    "bounds": "0 420 128 40"
                                 }
                             }
                         ]
@@ -7461,7 +7461,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "WhenFocussed",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 184 470"
+                                    "bounds": "0 0 128 470"
                                 }
                             },
                             {
@@ -7478,7 +7478,7 @@
                                                 "version": 1,
                                                 "name": "Roboto",
                                                 "style": "Regular",
-                                                "height": 23.0
+                                                "height": 18.0
                                             },
                                             "colour": "ffedf0f7",
                                             "justification": "horizontallyCentred verticallyCentred",
@@ -7498,7 +7498,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 184 30"
+                                    "bounds": "0 0 128 30"
                                 }
                             },
                             {
@@ -7527,7 +7527,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "60 34 64 372"
+                                    "bounds": "32 34 64 372"
                                 }
                             },
                             {
@@ -7544,7 +7544,7 @@
                                                 "version": 1,
                                                 "name": "Roboto",
                                                 "style": "Regular",
-                                                "height": 25.0
+                                                "height": 21.0
                                             },
                                             "colour": "ff64d9ba",
                                             "justification": "horizontallyCentred verticallyCentred",
@@ -7564,7 +7564,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 420 184 40"
+                                    "bounds": "0 420 128 40"
                                 }
                             }
                         ]
@@ -39709,7 +39709,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "212 86 184 470"
+                                    "bounds": "292 86 128 470"
                                 }
                             },
                             {
@@ -39746,7 +39746,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "104 370 184 188"
+                                    "bounds": "426 86 128 470"
                                 }
                             },
                             {
@@ -39783,7 +39783,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "428 86 184 470"
+                                    "bounds": "560 86 128 470"
                                 }
                             },
                             {
@@ -39820,7 +39820,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "644 86 184 470"
+                                    "bounds": "828 86 128 470"
                                 }
                             },
                             {
@@ -39857,7 +39857,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 86 184 470"
+                                    "bounds": "962 86 128 470"
                                 }
                             },
                             {
@@ -39886,14 +39886,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "320 370 184 188"
+                                    "bounds": "24 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Attack Power",
+                                    "name": "Attack Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -39905,7 +39905,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Attack Power]/Parameter 916"
+                                            "value": "WithName[Attack Curve]/Parameter 916"
                                         }
                                     ]
                                 },
@@ -39915,14 +39915,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "536 370 184 188"
+                                    "bounds": "158 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Decay Power",
+                                    "name": "Decay Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -39934,7 +39934,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Decay Power]/Parameter 917"
+                                            "value": "WithName[Decay Curve]/Parameter 917"
                                         }
                                     ]
                                 },
@@ -39944,14 +39944,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "752 370 184 188"
+                                    "bounds": "694 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Release Power",
+                                    "name": "Release Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -39963,7 +39963,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Release Power]/Parameter 918"
+                                            "value": "WithName[Release Curve]/Parameter 918"
                                         }
                                     ]
                                 },
@@ -39973,7 +39973,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "968 370 184 188"
+                                    "bounds": "1096 86 128 470"
                                 }
                             }
                         ]
@@ -40160,7 +40160,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "212 86 184 470"
+                                    "bounds": "292 86 128 470"
                                 }
                             },
                             {
@@ -40197,7 +40197,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "104 370 184 188"
+                                    "bounds": "426 86 128 470"
                                 }
                             },
                             {
@@ -40234,7 +40234,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "428 86 184 470"
+                                    "bounds": "560 86 128 470"
                                 }
                             },
                             {
@@ -40271,7 +40271,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "644 86 184 470"
+                                    "bounds": "828 86 128 470"
                                 }
                             },
                             {
@@ -40308,7 +40308,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 86 184 470"
+                                    "bounds": "962 86 128 470"
                                 }
                             },
                             {
@@ -40337,14 +40337,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "320 370 184 188"
+                                    "bounds": "24 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Attack Power",
+                                    "name": "Attack Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -40356,7 +40356,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Attack Power]/Parameter 916"
+                                            "value": "WithName[Attack Curve]/Parameter 916"
                                         }
                                     ]
                                 },
@@ -40366,14 +40366,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "536 370 184 188"
+                                    "bounds": "158 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Decay Power",
+                                    "name": "Decay Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -40385,7 +40385,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Decay Power]/Parameter 917"
+                                            "value": "WithName[Decay Curve]/Parameter 917"
                                         }
                                     ]
                                 },
@@ -40395,14 +40395,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "752 370 184 188"
+                                    "bounds": "694 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Release Power",
+                                    "name": "Release Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -40414,7 +40414,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Release Power]/Parameter 918"
+                                            "value": "WithName[Release Curve]/Parameter 918"
                                         }
                                     ]
                                 },
@@ -40424,7 +40424,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "968 370 184 188"
+                                    "bounds": "1096 86 128 470"
                                 }
                             }
                         ]
@@ -40611,7 +40611,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "212 86 184 470"
+                                    "bounds": "292 86 128 470"
                                 }
                             },
                             {
@@ -40648,7 +40648,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "104 370 184 188"
+                                    "bounds": "426 86 128 470"
                                 }
                             },
                             {
@@ -40685,7 +40685,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "428 86 184 470"
+                                    "bounds": "560 86 128 470"
                                 }
                             },
                             {
@@ -40722,7 +40722,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "644 86 184 470"
+                                    "bounds": "828 86 128 470"
                                 }
                             },
                             {
@@ -40759,7 +40759,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 86 184 470"
+                                    "bounds": "962 86 128 470"
                                 }
                             },
                             {
@@ -40788,14 +40788,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "320 370 184 188"
+                                    "bounds": "24 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Attack Power",
+                                    "name": "Attack Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -40807,7 +40807,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Attack Power]/Parameter 916"
+                                            "value": "WithName[Attack Curve]/Parameter 916"
                                         }
                                     ]
                                 },
@@ -40817,14 +40817,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "536 370 184 188"
+                                    "bounds": "158 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Decay Power",
+                                    "name": "Decay Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -40836,7 +40836,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Decay Power]/Parameter 917"
+                                            "value": "WithName[Decay Curve]/Parameter 917"
                                         }
                                     ]
                                 },
@@ -40846,14 +40846,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "752 370 184 188"
+                                    "bounds": "694 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Release Power",
+                                    "name": "Release Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -40865,7 +40865,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Release Power]/Parameter 918"
+                                            "value": "WithName[Release Curve]/Parameter 918"
                                         }
                                     ]
                                 },
@@ -40875,7 +40875,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "968 370 184 188"
+                                    "bounds": "1096 86 128 470"
                                 }
                             }
                         ]
@@ -41062,7 +41062,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "212 86 184 470"
+                                    "bounds": "292 86 128 470"
                                 }
                             },
                             {
@@ -41099,7 +41099,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "104 370 184 188"
+                                    "bounds": "426 86 128 470"
                                 }
                             },
                             {
@@ -41136,7 +41136,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "428 86 184 470"
+                                    "bounds": "560 86 128 470"
                                 }
                             },
                             {
@@ -41173,7 +41173,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "644 86 184 470"
+                                    "bounds": "828 86 128 470"
                                 }
                             },
                             {
@@ -41210,7 +41210,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 86 184 470"
+                                    "bounds": "962 86 128 470"
                                 }
                             },
                             {
@@ -41239,14 +41239,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "320 370 184 188"
+                                    "bounds": "24 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Attack Power",
+                                    "name": "Attack Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -41258,7 +41258,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Attack Power]/Parameter 916"
+                                            "value": "WithName[Attack Curve]/Parameter 916"
                                         }
                                     ]
                                 },
@@ -41268,14 +41268,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "536 370 184 188"
+                                    "bounds": "158 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Decay Power",
+                                    "name": "Decay Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -41287,7 +41287,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Decay Power]/Parameter 917"
+                                            "value": "WithName[Decay Curve]/Parameter 917"
                                         }
                                     ]
                                 },
@@ -41297,14 +41297,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "752 370 184 188"
+                                    "bounds": "694 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Release Power",
+                                    "name": "Release Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -41316,7 +41316,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Release Power]/Parameter 918"
+                                            "value": "WithName[Release Curve]/Parameter 918"
                                         }
                                     ]
                                 },
@@ -41326,7 +41326,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "968 370 184 188"
+                                    "bounds": "1096 86 128 470"
                                 }
                             }
                         ]
@@ -41513,7 +41513,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "212 86 184 470"
+                                    "bounds": "292 86 128 470"
                                 }
                             },
                             {
@@ -41550,7 +41550,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "104 370 184 188"
+                                    "bounds": "426 86 128 470"
                                 }
                             },
                             {
@@ -41587,7 +41587,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "428 86 184 470"
+                                    "bounds": "560 86 128 470"
                                 }
                             },
                             {
@@ -41624,7 +41624,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "644 86 184 470"
+                                    "bounds": "828 86 128 470"
                                 }
                             },
                             {
@@ -41661,7 +41661,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 86 184 470"
+                                    "bounds": "962 86 128 470"
                                 }
                             },
                             {
@@ -41690,14 +41690,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "320 370 184 188"
+                                    "bounds": "24 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Attack Power",
+                                    "name": "Attack Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -41709,7 +41709,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Attack Power]/Parameter 916"
+                                            "value": "WithName[Attack Curve]/Parameter 916"
                                         }
                                     ]
                                 },
@@ -41719,14 +41719,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "536 370 184 188"
+                                    "bounds": "158 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Decay Power",
+                                    "name": "Decay Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -41738,7 +41738,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Decay Power]/Parameter 917"
+                                            "value": "WithName[Decay Curve]/Parameter 917"
                                         }
                                     ]
                                 },
@@ -41748,14 +41748,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "752 370 184 188"
+                                    "bounds": "694 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Release Power",
+                                    "name": "Release Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -41767,7 +41767,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Release Power]/Parameter 918"
+                                            "value": "WithName[Release Curve]/Parameter 918"
                                         }
                                     ]
                                 },
@@ -41777,7 +41777,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "968 370 184 188"
+                                    "bounds": "1096 86 128 470"
                                 }
                             }
                         ]
@@ -41964,7 +41964,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "212 86 184 470"
+                                    "bounds": "292 86 128 470"
                                 }
                             },
                             {
@@ -42001,7 +42001,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "104 370 184 188"
+                                    "bounds": "426 86 128 470"
                                 }
                             },
                             {
@@ -42038,7 +42038,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "428 86 184 470"
+                                    "bounds": "560 86 128 470"
                                 }
                             },
                             {
@@ -42075,7 +42075,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "644 86 184 470"
+                                    "bounds": "828 86 128 470"
                                 }
                             },
                             {
@@ -42112,7 +42112,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 86 184 470"
+                                    "bounds": "962 86 128 470"
                                 }
                             },
                             {
@@ -42141,14 +42141,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "320 370 184 188"
+                                    "bounds": "24 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Attack Power",
+                                    "name": "Attack Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -42160,7 +42160,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Attack Power]/Parameter 916"
+                                            "value": "WithName[Attack Curve]/Parameter 916"
                                         }
                                     ]
                                 },
@@ -42170,14 +42170,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "536 370 184 188"
+                                    "bounds": "158 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Decay Power",
+                                    "name": "Decay Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -42189,7 +42189,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Decay Power]/Parameter 917"
+                                            "value": "WithName[Decay Curve]/Parameter 917"
                                         }
                                     ]
                                 },
@@ -42199,14 +42199,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "752 370 184 188"
+                                    "bounds": "694 86 128 470"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Release Power",
+                                    "name": "Release Curve",
                                     "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
@@ -42218,7 +42218,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Release Power]/Parameter 918"
+                                            "value": "WithName[Release Curve]/Parameter 918"
                                         }
                                     ]
                                 },
@@ -42228,7 +42228,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "968 370 184 188"
+                                    "bounds": "1096 86 128 470"
                                 }
                             }
                         ]

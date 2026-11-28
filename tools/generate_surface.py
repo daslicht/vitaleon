@@ -337,10 +337,10 @@ for color in COLORS:
 
 # The second ENV row uses smaller touch-only rotary controls. Their Data handle
 # stays on the underlying parameter rather than consuming an AHDSR Q-Link slot.
-mini_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),'0 0 184 188','No','Show','WhenFocussed'),
-    ent('name','Label',g.label_data('Name',TEXT,20,'horizontallyCentred verticallyCentred'),(0,0,184,28)),
-    ent('knob','Knob',g.knob_filmstrip_data(f'compact-env-knob{DEF_SUFFIX}.png',127,'Vertical'),(60,34,64,64)),
-    ent('value','Label',g.label_data('Value',COLORS['env'],22,'horizontallyCentred verticallyCentred'),(0,112,184,36))]
+mini_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),'0 0 128 470','No','Show','WhenFocussed'),
+    ent('name','Label',g.label_data('Name',TEXT,18,'horizontallyCentred verticallyCentred'),(0,0,128,30)),
+    ent('knob','Knob',g.knob_filmstrip_data(f'compact-env-knob{DEF_SUFFIX}.png',127,'Vertical'),(32,200,64,64)),
+    ent('value','Label',g.label_data('Value',COLORS['env'],21,'horizontallyCentred verticallyCentred'),(0,420,128,40))]
 definitions.append(g.obj(('key','env-mini-knob'),('value',g.component_definition(g.control_actions('value overlay'),mini_children,'00000000'))))
 
 # The standard Force fader frames are horizontal and 64 px tall. Rotate each
@@ -358,10 +358,10 @@ def make_env_long_fader():
     return name
 if FORCE:ENV_LONG_FADER=make_env_long_fader()
 else:ENV_LONG_FADER=''
-tall_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),'0 0 184 470','No','Show','WhenFocussed'),
-    ent('name','Label',g.label_data('Name',TEXT,23,'horizontallyCentred verticallyCentred'),(0,0,184,30)),
-    ent('fader','Knob',g.knob_filmstrip_data(ENV_LONG_FADER or 'home-fader-env.png',127,'Vertical'),(60,34,64,372)),
-    ent('value','Label',g.label_data('Value',COLORS['env'],25,'horizontallyCentred verticallyCentred'),(0,420,184,40))]
+tall_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),'0 0 128 470','No','Show','WhenFocussed'),
+    ent('name','Label',g.label_data('Name',TEXT,18,'horizontallyCentred verticallyCentred'),(0,0,128,30)),
+    ent('fader','Knob',g.knob_filmstrip_data(ENV_LONG_FADER or 'home-fader-env.png',127,'Vertical'),(32,34,64,372)),
+    ent('value','Label',g.label_data('Value',COLORS['env'],21,'horizontallyCentred verticallyCentred'),(0,420,128,40))]
 definitions.append(g.obj(('key','env-long-fader'),('value',g.component_definition(g.control_actions('value overlay'),tall_children,'00000000'))))
 
 def parameter(name):return params[index(name)]
@@ -461,7 +461,7 @@ def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,widt
         assert color=='osc',(name,role)
         key='knob-osc-small-bipolar' if role=='bipolar' else 'knob-osc-small'
     data=slot_data(title,name,slot) if slot is not None and role in ['knob','bipolar','fader'] else [('Data','WithName['+title+']/'+handle(name))]
-    entry_size='184 470' if tall else ('184 188' if compact or mini else f'{width or SLOT_W} {SLOT_H}')
+    entry_size='128 470' if tall or mini else ('184 188' if compact else f'{width or SLOT_W} {SLOT_H}')
     return g.entry(title,key,{'version':1,'handleName':'Data'},f'{x} {y} {entry_size}','Yes','Hide' if visible else 'Show','Always',data+([('Menu',handle(name))] if role=='menu' else []),invalidating=visible)
 
 def home_browser(children):
@@ -950,14 +950,12 @@ def cell_position(chart,section,slot):
         row,col=divmod(slot,3);return col_x(col),152+row*132
     if chart in ['env','lfo','curve']:
         if chart=='env' and FORCE:
-            if slot in (0,2,3,4):
-                col=(0,2,3,4).index(slot)
-                start=(SCREEN_RIGHT-4*184-3*32)//2
-                return start+col*216,150
-            mini_slots=(1,5,6,7,8)
-            col=mini_slots.index(slot)
-            start=(SCREEN_RIGHT-5*184-4*32)//2
-            return start+col*216,434
+            # Display order: Delay, Attack Curve, Attack, Hold, Decay,
+            # Decay Curve, Sustain, Release, Release Curve. Q-Link slot order
+            # remains AHDSR, independent of these visual positions.
+            visual_order={5:0,6:1,0:2,1:3,2:4,7:5,3:6,4:7,8:8}
+            col=visual_order[slot]
+            return 24+col*((SCREEN_RIGHT-48)//9),150
         assert slot<3,(chart,slot)
         return col_x(slot),ROW2 if FORCE else 364
     if isinstance(chart,int) and section==0:
@@ -1110,7 +1108,7 @@ for i,view in enumerate(VIEWS):
                 # 'Phase', the same caption as the plain phase control).
                 for prefix in ['Osc '+str(view['member'])+' ','Filter 1 ','Filter 2 ','Env ','Lfo ','Random ']:
                     if caption.startswith(prefix):caption=caption[len(prefix):];break
-                caption=caption.replace('Spectral Amount','Spectral Amt').replace('Warp Amount','Warp Amount').replace('Unison Detune','Detune').replace('Smooth Interpolation','Smooth Frames').replace('Keytrack','Key Track').replace('Transpose Quantize','Pitch Quantize').replace('Lower Threshold','Lower Thresh.').replace('Upper Threshold','Upper Thresh.').replace('Dry Wet','Mix').replace('Home ','').replace('Macro Control','Macro')
+                caption=caption.replace('Attack Power','Attack Curve').replace('Decay Power','Decay Curve').replace('Release Power','Release Curve').replace('Spectral Amount','Spectral Amt').replace('Warp Amount','Warp Amount').replace('Unison Detune','Detune').replace('Smooth Interpolation','Smooth Frames').replace('Keytrack','Key Track').replace('Transpose Quantize','Pitch Quantize').replace('Lower Threshold','Lower Thresh.').replace('Upper Threshold','Upper Thresh.').replace('Dry Wet','Mix').replace('Home ','').replace('Macro Control','Macro')
                 # 0.3.46 (user request): name the source of the chain. "Filter Input" on
                 # both pages never said which filter feeds which; these captions do.
                 if name=='filter_1_filter_input':caption='INPUT F2'
