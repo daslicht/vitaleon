@@ -94,6 +94,23 @@ public:
     void testSeedRandom(uint32_t seed){randomRng_.seed(seed);randomDeck_.clear();randomDeckStamp_=0;randomDrawn_=0;}
     // Re-read the favourites file, for the checks: same path as a fresh instance.
     void testReloadFavourites(){loadFavourites();refreshLibrary();}
+    int testFocusedFile(){
+        if(favouritesFiltered()){
+            std::lock_guard<std::mutex> lock(favouritesMutex_);
+            return favouriteCursor_>=0&&favouriteCursor_<int(favouritesFiles_.size())?favouritesFiles_[size_t(favouriteCursor_)]:-1;
+        }
+        std::lock_guard<std::mutex> lock(browserMutex_);
+        const std::string label=browserCursor_>=0&&browserCursor_<int(browser_.entries.size())?browserEntryLabel(browserCursor_):std::string();
+        if(label.empty())return -1;
+        for(size_t i=1;i<assets_[0].size();++i)if(assets_[0][i].label==label)return int(i);
+        return -1;
+    }
+    int testLoadedFile(){
+        std::lock_guard<std::mutex> lock(stateMutex_);
+        for(size_t i=1;i<assets_[0].size();++i)
+            if(assets_[0][i].path==selectedAsset_.path&&assets_[0][i].entry==selectedAsset_.entry)return int(i);
+        return -1;
+    }
     std::string testFavouritesPath()const{return favouritesPath();}
     // A fresh instance starts with the parameters at their default and fills the learned
     // keys from MidiLearn.json, exactly like the constructor does.
@@ -119,6 +136,8 @@ private:
     std::mutex browserMutex_;
     std::deque<BrowserJob> browserJobs_;
     std::atomic<int> browserPending_{0};
+    std::atomic<int> libraryFocusPending_{-1};
+    std::atomic<bool> libraryFocusRequested_{false},hostProgramSelection_{false};
     int storageCommands_=-1,storageRows_=-1,storagePath_=-1,storageStatus_=-1,storagePage_=-1,activeBankText_=-1;
     int storageAvailable_=-1;
     int uiGroup_=-1,uiPage_=-1,uiSection_=-1,uiKnobs_=-1,uiBank_=-1;
@@ -191,6 +210,7 @@ private:
     void publishBrowserHearts(); // caller holds browserMutex_
     void publishHeartState(int row,const std::string& label);
     std::string browserFavouriteLabel(int row); // caller holds browserMutex_
+    std::string browserEntryLabel(int at); // caller holds browserMutex_
     std::string favouriteLabelForRow(int row);  // the row's key in the view that is on screen
     static std::string presetLabelKey(const std::string& path,const std::string& entry);
     // The wheel of the plugin list loads the entry it lands on once it rests, the same
@@ -549,6 +569,7 @@ private:
     int libraryFile(int row)const;
     int libraryPageCount()const;
     void loadFileIndex(int file);
+    void focusLibraryOnFile(int file);
     void pointProgramAtFile(int file);
     int drawRandomFile();
     void flashRandomPress();

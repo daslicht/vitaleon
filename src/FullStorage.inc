@@ -32,7 +32,7 @@ inline void Vitaleon::setProgram(int i){
     beginStateTransaction(true);
     struct EndTransaction{Vitaleon* p;~EndTransaction(){p->endStateTransaction(true);}} transaction{this};
     auto c=std::atomic_load(&activeCatalog_);if(!c||i>=int(c->names.size())||c->files.at(i-factoryProgramCount_).path.empty())return;
-    if(c==initialCatalog_){currentProgram_=i;programSelected(i);stateLoadPending_.store(true);return;}
+    if(c==initialCatalog_){currentProgram_=i;hostProgramSelection_.store(true,std::memory_order_relaxed);programSelected(i);hostProgramSelection_.store(false,std::memory_order_relaxed);stateLoadPending_.store(true);return;}
     {std::lock_guard<std::mutex> state(stateMutex_);pendingAsset_=c->files.at(i-factoryProgramCount_);externalPresetPending_=true;stagedState_=Json();}
     currentProgram_=i;requestService();browserDisplayDirty_.store(true);stateLoadPending_.store(true);
 }
@@ -68,6 +68,7 @@ inline void Vitaleon::loadFavouriteAt(int at){
     if(at<0||at>=int(files.size()))return;
     const int file=files[size_t(at)];
     favouriteCursor_=at;publishList(presetSelect_,float(file));
+    libraryFocusRequested_.store(true,std::memory_order_relaxed);
     pendingPreset_.store(file);for(int i=0;i<4;++i)publishNormalised(loadText_+i,.25f);
     requestService();refreshLibrary();browserDisplayDirty_.store(true);
 }
@@ -144,10 +145,13 @@ inline std::string Vitaleon::presetLabelKey(const std::string& path,const std::s
     return std::filesystem::path(path).lexically_normal().generic_string()+"\n"+entry;
 }
 inline std::string Vitaleon::browserFavouriteLabel(int row){
+    // Caller holds browserMutex_.
+    return browserEntryLabel(browser_.page*6+row);
+}
+inline std::string Vitaleon::browserEntryLabel(int at){
     // Caller holds browserMutex_. A heart belongs to a preset, so only a sound row can
     // carry one: its key is the Asset::label the LIBRARY heart stores (the path inside
     // Content/Presets, or "<bank> / <entry>"), which keeps both views on the same set.
-    const int at=browser_.page*6+row;
     if(at<0||at>=int(browser_.entries.size()))return std::string();
     const auto& entry=browser_.entries[size_t(at)];
     if(entry.program>=0){
@@ -309,6 +313,37 @@ inline void Vitaleon::serviceBrowser(){
             auto c=indexFolder(std::filesystem::path(job.path).parent_path().string());installCatalog(c);
             auto active=std::atomic_load(&activeCatalog_);
             for(size_t i=0;i<active->files.size();++i)if(active->files[i].path==job.path){setProgram(factoryProgramCount_+int(i));break;}
+        }else if(job.command==16){
+            // Reveal a loose sound without loading it again. Keep the current browser
+            // boundary when it contains the sound; otherwise make its folder the root.
+            namespace fs=std::filesystem;
+            const fs::path folder=fs::path(job.path).parent_path().lexically_normal();
+            fs::path root=fs::path(job.root).lexically_normal();
+            const auto relative=folder.lexically_relative(root);
+            if(root.empty()||relative.empty()||*relative.begin()=="..")root=folder;
+            auto entries=vitaleon_storage::list(folder.string(),root.string());
+            int cursor=-1;
+            for(size_t i=0;i<entries.size();++i)
+                if(entries[i].sound&&presetLabelKey(entries[i].path,std::string())==presetLabelKey(job.path,std::string())){cursor=int(i);break;}
+            if(cursor<0)throw std::runtime_error("Could not find the loaded preset in its folder");
+            std::lock_guard<std::mutex> lock(browserMutex_);
+            browser_.entries=std::move(entries);browser_.path=folder.string();browser_.root=root.string();
+            browserCursor_=cursor;browser_.page=cursor/6;browser_.status="Preset shown. Tap LOAD to load another sound.";publishBrowser();
+        }else if(job.command==17){
+            // Reveal a bank sound. `program` indexes the installed asset list, which
+            // provides the archive entry independently of the currently open catalog.
+            if(job.program<=0||job.program>=int(assets_[0].size()))throw std::runtime_error("Loaded bank preset is no longer installed");
+            const Asset target=assets_[0][size_t(job.program)];
+            auto c=indexBank(job.path);installCatalog(c);
+            int cursor=-1;std::vector<vitaleon_storage::Entry> sounds;
+            for(size_t i=0;i<c->files.size();++i){
+                sounds.push_back({c->files[i].name,job.path,false,true,int(i)});
+                if(c->files[i].entry==target.entry)cursor=int(i);
+            }
+            if(cursor<0)throw std::runtime_error("Could not find the loaded preset in its bank");
+            std::lock_guard<std::mutex> lock(browserMutex_);
+            browser_.entries=std::move(sounds);browser_.path=job.path;browser_.root=job.root;
+            browserCursor_=cursor;browser_.page=cursor/6;browser_.status=std::to_string(c->files.size())+" sounds. Loaded sound focused.";publishBrowser();
         }else if(job.command==3||job.command==4){
             std::lock_guard<std::mutex> lock(browserMutex_);int last=std::max(0,(int(browser_.entries.size())-1)/6);browser_.page=mpc::clamp(browser_.page+(job.command==4?1:-1),0,last);browserCursor_=browser_.page*6;publishBrowser();
         }else{

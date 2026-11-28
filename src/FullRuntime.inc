@@ -112,10 +112,14 @@ inline void Vitaleon::serviceLoop(){
         bool rebuild=graphRebuild_.exchange(false),succeeded=true;
         try {serviceChanges(rebuild);}
         catch(const std::exception& e){succeeded=false;std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_=std::string("Load failed: ")+e.what();setLoadStatus(2);}
-        completed_.store(revision);if(rebuild&&succeeded)replayNotes_.store(true);gate_.store(3);
         // serviceChanges released the state lock; lifecycle is still held here, so
         // installCatalog takes only its flag and finds the sound via selectedAsset_.
         if(programListHome_.exchange(false)){auto all=std::atomic_load(&initialCatalog_);if(all)installCatalog(all,true);}
+        const int focus=libraryFocusPending_.exchange(-1);
+        if(succeeded&&focus>=0)focusLibraryOnFile(focus);
+        // A load is not settled until its library focus has either been published or
+        // queued for the browser worker. Keep busy() true through that handoff.
+        completed_.store(revision);if(rebuild&&succeeded)replayNotes_.store(true);gate_.store(3);
     }
 }
 // The audio thread writes the graph readouts into read-only parameters and
@@ -279,7 +283,7 @@ inline void Vitaleon::parkEngine(){
     }
     fxWaitIdle(); // the effect worker may still be finishing the last chunk
 }
-inline void Vitaleon::beginStateTransaction(bool writing){lifecycleMutex_.lock();parkEngine();if(writing){startSound_.store(false);pendingPreset_.store(-1);externalPresetPending_=false;programReset_.store(false);}else {refreshLibrary();publishLoadedName();refreshHome();} }
+inline void Vitaleon::beginStateTransaction(bool writing){lifecycleMutex_.lock();parkEngine();if(writing){startSound_.store(false);pendingPreset_.store(-1);libraryFocusRequested_.store(false);externalPresetPending_=false;programReset_.store(false);}else {refreshLibrary();publishLoadedName();refreshHome();} }
 inline void Vitaleon::endStateTransaction(bool writing){
     // Restore remains parked until the worker has rebuilt routes and assets.
     if(writing)requestService();else gate_.store(3);
@@ -289,6 +293,7 @@ inline void Vitaleon::serviceChanges(bool rebuild){
     std::lock_guard<std::mutex> lock(stateMutex_);
     if(!rebuild){loadSelections();editLfo();captureAssets();refreshProxies();fxPlanDirty_.store(true);return;}
     int requestedPreset=pendingPreset_.exchange(-1);
+    const bool requestLibraryFocus=requestedPreset>=0&&libraryFocusRequested_.exchange(false,std::memory_order_relaxed);
     bool loaded=false;
     if(externalPresetPending_){
         externalPresetPending_=false;setLoadStatus(1);loadPreset(readAsset(pendingAsset_));selectedAsset_=pendingAsset_;loadedName_=pendingAsset_.name;savedAssets_["preset_name"]=loadedName_;loaded=true;
@@ -305,6 +310,8 @@ inline void Vitaleon::serviceChanges(bool rebuild){
     // sets it in setProgram(); the LIBRARY, the dice and FAVS load from the index
     // and must point it at the sound that just loaded.
     if(requestedPreset>=0&&loaded)pointProgramAtFile(requestedPreset);
+    if(requestedPreset>=0&&loaded&&requestLibraryFocus)
+        libraryFocusPending_.store(requestedPreset,std::memory_order_relaxed);
     engine_->allSoundsOff();publish(FullMode,1);
     {
         if(programReset_.exchange(false)){
@@ -565,6 +572,7 @@ inline void Vitaleon::loadFileIndex(int file){
     publishList(presetSelect_,float(file));
     for(int bank=1;bank<int(libraryBanks_.size());++bank)if(libraryBanks_[bank].name==assets_[0][file].bank){publish(libraryBank_,float(bank));break;}
     publish(libraryPage_,0);refreshLibrary();
+    if(!hostProgramSelection_.load(std::memory_order_relaxed))libraryFocusRequested_.store(true,std::memory_order_relaxed);
     pendingPreset_.store(file);
     requestService();browserDisplayDirty_.store(true);
 }

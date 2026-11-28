@@ -219,6 +219,28 @@ inline void Vitaleon::refreshLibrary(){
     }
     publishNormalised(libraryPageText_,float(getInt(libraryBank_)*683+getInt(libraryPage_))/2800000);
 }
+inline void Vitaleon::focusLibraryOnFile(int file){
+    if(file<=0||file>=int(assets_[0].size()))return;
+    const Asset& asset=assets_[0][size_t(file)];
+    if(favouritesFiltered()){
+        int at=-1;
+        {std::lock_guard<std::mutex> lock(favouritesMutex_);
+            auto found=std::find(favouritesFiles_.begin(),favouritesFiles_.end(),file);
+            if(found!=favouritesFiles_.end())at=int(found-favouritesFiles_.begin());}
+        // FAVS only displays hearted sounds. Leave it as-is when the loaded sound
+        // is not a favourite rather than switching the user to a different view.
+        if(at>=0){favouriteCursor_=at;refreshLibrary();browserDisplayDirty_.store(true);}
+        return;
+    }
+    std::lock_guard<std::mutex> lock(browserMutex_);
+    for(size_t at=0;at<browser_.entries.size();++at){
+        if(browserEntryLabel(int(at))!=asset.label)continue;
+        browserCursor_=int(at);browser_.page=int(at)/6;publishBrowser();return;
+    }
+    if(browserJobs_.size()>=16)return;
+    BrowserJob job{asset.entry.empty()?16:17,asset.path,browser_.root,file};
+    browserJobs_.push_back(std::move(job));browserPending_.fetch_add(1);
+}
 inline void Vitaleon::publishLoadedName(){
     if(libraryLoadedText_<0)return;
     float marker=float(std::hash<std::string>{}(loadedName_)&0xffffff)/16777216.0f;
@@ -333,7 +355,7 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
         else browserLoadDue_.store(0,std::memory_order_relaxed);
         return true;
     }
-    if(index==libraryLoad_){pendingPreset_.store(getInt(presetSelect_));for(int i=0;i<4;++i)publishNormalised(loadText_+i,.25f);requestService();browserDisplayDirty_.store(true);return true;}
+    if(index==libraryLoad_){libraryFocusRequested_.store(true,std::memory_order_relaxed);pendingPreset_.store(getInt(presetSelect_));for(int i=0;i<4;++i)publishNormalised(loadText_+i,.25f);requestService();browserDisplayDirty_.store(true);return true;}
     if(index==libraryRandomLearn_){
         // One-shot like the dice. Arming clears the old note, so LEARN twice always
         // ends at "off" and there is no extra button that only means "forget".

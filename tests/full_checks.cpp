@@ -236,6 +236,7 @@ int main(int argc,char** argv){
   check(synth->displayText(id("library_selected_0"))=="01 Import Test","touch row selects actual indexed filename");
   check(chooseFile("03 Unsupported")&&synth->getBool(Vitaleon::FullMode),"unsupported preset preserves current engine");
   check(chooseFile("01 Import Test")&&synth->get(synth->controlIndex("filter_1_cutoff"))==60,"Content folder preset loads through worker");
+  check(synth->testFocusedFile()==synth->testLoadedFile(),"LIBRARY LOAD focuses the successfully loaded browser row");
   check(synth->getBool(Vitaleon::FullMode),"valid import remains on the single engine");
   check(synth->displayText(id("library_loaded_0"))=="01 Import Test","loaded label identifies actual successful import");
   check(chooseFile("02 Bank Test")&&synth->get(synth->controlIndex("filter_1_cutoff"))==77,"compressed bank preset loads through worker");
@@ -258,11 +259,21 @@ int main(int argc,char** argv){
   synth->testSeedRandom(7);
   const int randomButton=id("library_random"),installed=int(synth->param(selector).max);
   auto pressRandom=[&]{synth->set(randomButton,1);settle();synth->set(randomButton,0);settle();};
-  std::vector<int> dealt;
-  for(int n=0;n<installed;++n){pressRandom();dealt.push_back(synth->getInt(selector));}
+  std::vector<int> dealt;bool randomFocusFollowsLoad=true;
+  for(int n=0;n<installed;++n){
+   pressRandom();const int file=synth->getInt(selector);dealt.push_back(file);
+   int framed=0,focusedRow=-1;bool soundRow=false;
+   for(int row=0;row<6;++row)if(synth->getNormalised(id("library_favourite_row_state_"+std::to_string(row)))>.9f){++framed;focusedRow=row;}
+   if(focusedRow>=0)soundRow=synth->getNormalised(id("storage_available_"+std::to_string(focusedRow)))>.9f;
+   const int focusFile=synth->testFocusedFile(),loadedFile=synth->testLoadedFile();
+   const int status=synth->getInt(id("load_status"));
+   if(focusFile!=loadedFile||framed!=1||!soundRow||(status==2?loadedFile==file:loadedFile!=file))std::cout<<"RANDOM_FOCUS_DETAIL request="<<file<<" loaded="<<loadedFile<<" focus="<<focusFile<<" status="<<status<<" framed="<<framed<<" row="<<focusedRow<<" sound="<<soundRow<<std::endl;
+   randomFocusFollowsLoad&=focusFile==loadedFile&&framed==1&&soundRow&&(status==2?loadedFile!=file:loadedFile==file);
+  }
   int duplicates=0,smallest=installed+1;
   for(size_t a=0;a<dealt.size();++a){smallest=std::min(smallest,dealt[a]);for(size_t b=a+1;b<dealt.size();++b)if(dealt[a]==dealt[b])++duplicates;}
   check(installed>2&&int(dealt.size())==installed&&!duplicates&&smallest>0&&!synth->busy(),"random preset deals every installed sound once per cycle");
+  check(randomFocusFollowsLoad,"the library reveals and frames the exact sound loaded by every dice press");
   // The header above the plugin prints the host's current program. The dice loads
   // straight from the index, so the load must also move that program slot to the
   // sound it dealt (this fixture has no built-in programs, so the map is 1:1).
@@ -439,7 +450,7 @@ int main(int argc,char** argv){
    check(synth->displayText(favStep)=="7/7","the wheel shows the position in the favourites list");
    const std::string seventh=synth->displayText(id("library_name_0"));
    synth->set(id("storage_command_6"),1);settle();
-   check(!seventh.empty()&&synth->displayText(id("library_selected_0"))==seventh,"a row tap loads the favourite the cursor shows");
+   check(!seventh.empty()&&synth->displayText(id("library_selected_0"))==seventh&&synth->testFocusedFile()==synth->testLoadedFile(),"a row tap loads and focuses the favourite the cursor shows");
    synth->set(id("library_favourite_row_0"),1);settle();
    check(synth->displayText(id("library_page_text"))=="6 favourites"&&synth->getInt(page)==0,"removing the last heart of a page follows the shorter list");
    synth->set(favsOnly,0);settle();
