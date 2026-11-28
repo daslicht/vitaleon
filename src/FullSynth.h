@@ -61,6 +61,15 @@ public:
         return getBool(visualEnabled_);
 #endif
     }
+    bool waveVisualsEnabled()const{
+#ifdef VITALEON_FORCE
+        if(uiPage_<0||surfaceViews_.empty())return false;
+        const int page=mpc::clamp(getInt(uiPage_),0,int(surfaceViews_.size())-1);
+        return surfaceViews_[size_t(page)].group==1;
+#else
+        return visualsEnabled();
+#endif
+    }
 #ifdef VITALEON_TEST
     std::array<double,6> testImportTimings(const nlohmann::json& data){
         std::lock_guard<std::mutex> life(lifecycleMutex_);std::lock_guard<std::mutex> state(stateMutex_);
@@ -153,7 +162,7 @@ private:
     std::atomic<bool> liveDirty_{false};             // a write arrived since the last live send
     std::atomic<int> trackDisplaySlot_{-1},trackEchoSlot_{-1};
     std::atomic<float> trackEchoValue_{0.0f};
-    std::atomic<long long> trackEchoUntilMs_{0},trackDisplaySentMs_{0};
+    std::atomic<long long> trackEchoUntilMs_{0},trackDisplaySentMs_{0},trackEditMs_{0};
     bool writingSlot_=false;                          // set only around applySlot's setNormalised
     static long long nowMs(){return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
     void noteLive(int proxy,int target,int group);

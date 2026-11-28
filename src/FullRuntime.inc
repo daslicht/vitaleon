@@ -120,14 +120,28 @@ inline void Vitaleon::serviceLoop(){
 }
 // The audio thread writes the graph readouts into read-only parameters and
 // counts changed pictures. This service thread, outside every lock, asks the
-// host for one display update per changed picture (at most 20 a second).
+// host for display updates. Force uses a slow heartbeat because its native tabs
+// do not reliably report page changes; other hosts redraw only changed pictures.
 // Without any refresh the MPC shows a static picture (user report, 0.3.x).
 inline void Vitaleon::notifyVisuals(){
 #ifdef VITALEON_GFXDIAG
     gfxReport();
 #endif
-    if(uiPage_<0||!visualsEnabled())return;
+#ifndef VITALEON_FORCE
+    if(uiPage_<0||!waveVisualsEnabled())return;
+#endif
     auto now=std::chrono::steady_clock::now();
+#ifdef VITALEON_FORCE
+    const long long trackEdit=trackEditMs_.load(std::memory_order_relaxed);
+    if(trackEdit&&nowMs()-trackEdit<kSlotRestMs)return;
+    // Native Force tabs do not reliably publish their current page. Keep a slow
+    // redraw heartbeat so a graph first shown after plugin startup gets painted
+    // even when its values were calculated before the tab was opened.
+    if(now-lastVisual_<std::chrono::seconds(1))return;
+    visualShown_=visualVersion_.load(std::memory_order_relaxed);lastVisual_=now;
+    requestDisplayUpdate();
+    return;
+#else
     if(now-lastVisual_<std::chrono::milliseconds(visualIntervalMs_.load(std::memory_order_relaxed)))return;
     const unsigned version=visualVersion_.load(std::memory_order_relaxed);if(version==visualShown_)return;
     visualShown_=version;lastVisual_=now;
@@ -137,6 +151,7 @@ inline void Vitaleon::notifyVisuals(){
      if(m>=0){auto& g=gfx_[size_t(m)];g.calls.fetch_add(1);g.callSumUs.fetch_add(us);if(us>g.callMaxUs.load())g.callMaxUs.store(us);}}
 #else
     requestDisplayUpdate();
+#endif
 #endif
 #ifdef VITALEON_DIAGNOSTIC
     diagReport();
@@ -452,8 +467,18 @@ inline void Vitaleon::handleFullMidi(const mpc::MidiEvent& e){
     }
 }
 inline void Vitaleon::updateDisplays(int frames){
-    displayCountdown_-=frames;if(displayCountdown_>0||!visualsEnabled())return;displayCountdown_=int(preparedRate_/30);
-    // Only a changed value of the graph that is on screen asks for a display update.
+    const bool waveOnly=!visualsEnabled();
+#ifdef VITALEON_FORCE
+    displayCountdown_-=frames;if(displayCountdown_>0)return;
+#else
+    displayCountdown_-=frames;if(displayCountdown_>0||!waveVisualsEnabled())return;
+#endif
+#ifdef VITALEON_FORCE
+    displayCountdown_=int(preparedRate_/10);
+#else
+    displayCountdown_=int(preparedRate_/30);
+#endif
+    // Readout writes are change-filtered so idle graphs do not churn parameters.
     bool changed=false;
     auto put=[&](int index,float value){if(getNormalised(index)!=value){publishNormalised(index,value);changed=true;}};
     // The control rate is 30 ticks a second at most.
@@ -468,8 +493,16 @@ inline void Vitaleon::updateDisplays(int frames){
     // tab the host shows and whichever table is selected.
     int plot[2]={-1,-1};
     if(visible.group==1&&visible.member>=1&&visible.member<=3)plot[0]=visible.member-1;
+#ifdef VITALEON_FORCE
+    // The Force's native tab bar does not publish its selected tab reliably,
+    // so keep the waveform values for every oscillator ready in the background.
+    plot[0]=0;plot[1]=1;
+    graphTurn_=(graphTurn_+1)%3;
+    if(graphTurn_!=0&&graphTurn_!=1)plot[1]=graphTurn_;
+#else
     graphTurn_=(graphTurn_+1)%3;
     if(plot[0]!=graphTurn_)plot[1]=graphTurn_;
+#endif
     for(int o=0;o<3;++o){auto* t=engine_->getWavetable(o);float position=wavePositionValue_[o]->value();
         if(waveMonoSwitch_[o]->value()!=0)position=waveMono_[o]->buffer[0][0];
         if(wavePolySwitch_[o]->value()!=0&&engine_->getNumActiveVoices())position+=wavePoly_[o]->buffer[0][0];
@@ -479,6 +512,7 @@ inline void Vitaleon::updateDisplays(int frames){
         for(int i=0;i<kWaveColumns;++i){int n=(i*(2048/kWaveColumns)+2048/kWaveColumns/2)%2048;float v=.5f+.5f*(wa[n]+blend*(wb[n]-wa[n]));
             put(waveColumn(o,i),std::round(mpc::clamp(v,0.0f,1.0f)*(kWaveLevels-1))/(kWaveLevels-1));}
     }
+    if(waveOnly){if(changed)visualVersion_.fetch_add(1,std::memory_order_relaxed);return;}
     auto* curve=selectedCurve();
     if(curveVisible)for(int i=0;i<kCurveColumns;++i)put(curveColumn(i),std::round(mpc::clamp(curve->valueAtPhase((i+.5f)/kCurveColumns),0.0f,1.0f)*(kCurveLevels-1))/(kCurveLevels-1));
     auto status=[](const vital::StatusOutput* p){float v=p?p->value()[0]:0;return std::isfinite(v)&&v!=vital::StatusOutput::kClearValue?mpc::clamp(v,0.0f,1.0f):0;};

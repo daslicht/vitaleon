@@ -423,6 +423,7 @@ inline void Vitaleon::parameterChanged(int index,float plain){
             trackEchoValue_.store(getNormalised(slot),std::memory_order_relaxed);
             trackEchoUntilMs_.store(nowMs()+500,std::memory_order_relaxed);
             trackDisplaySlot_.store(slot,std::memory_order_relaxed);
+            trackEditMs_.store(nowMs(),std::memory_order_relaxed);
         }
         // Publish all matching slot values locally. The service thread announces
         // only the selected slot, with its stale callback guarded above.
