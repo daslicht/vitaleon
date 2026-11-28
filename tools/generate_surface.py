@@ -465,6 +465,15 @@ def pretty(k):
     words=k.replace('_',' ').replace('spectral morph','spectral').replace('distortion','warp').replace('unison voices','unison').replace('keytrack transpose','key transpose').replace('keytrack tune','key tune').replace('detune range','detune scale')
     return words.title()
 from surface_spec import VIEWS,GROUPS,TARGET_GROUPS,write_header
+# Force ENV pages put the five routine AHDSR controls together. Delay and the
+# three curve powers stay in a secondary section. The MPC keeps its current map.
+if FORCE:
+    for view in VIEWS:
+        if view['group']==3:
+            view['sections']=[
+                {'title':'MAIN','items':['Env attack','Env hold','Env decay','Env sustain','Env release']},
+                {'title':'MORE','items':['Env delay','Env attack_power','Env decay_power','Env release_power']},
+            ]
 # A section button names its tab as group*8+section, so eight sections per page
 # is the space one tab owns.
 assert all(len(v['sections'])<=8 for v in VIEWS if not v.get('hidden')),max(len(v['sections']) for v in VIEWS)
@@ -908,6 +917,13 @@ def cell_position(chart,section,slot):
     if chart=='effects':
         row,col=divmod(slot,3);return col_x(col),152+row*132
     if chart in ['env','lfo','curve']:
+        if chart=='env' and FORCE:
+            if section==0:
+                if slot<3:
+                    return col_x(slot)+(SLOT_W-184)//2,166
+                return 24+(SCREEN_RIGHT-2*184-48)//2+(slot-3)*216,ROW2
+            row,col=divmod(slot,3)
+            return col_x(col),166+(ROW2-166)*row
         assert slot<3,(chart,slot)
         return col_x(slot),ROW2 if FORCE else 364
     if isinstance(chart,int) and section==0:
@@ -1021,7 +1037,7 @@ for i,view in enumerate(VIEWS):
         elif chart=='mxtable':matrix_table(children)
         elif chart=='pickgroup':pick_groups(children)
         elif chart=='picktarget':pick_targets(children)
-        elif chart=='env':
+        elif chart=='env' and not FORCE:
             envelope(children)
             # Preserve the editable stage controls, with space for the footer.
             for e in children:
@@ -1074,7 +1090,7 @@ for i,view in enumerate(VIEWS):
                         if name in ['Voices','Home Attack','Home Release']:control_color='env'
                         elif name.startswith('filter_') or name in ['Home Cutoff','Home Resonance','Home Filter']:control_color='fx'
                         elif name.startswith('macro_'):control_color='mod'
-                    cell=control(name,caption,x,y,control_color,visible=sec_show(section),slot=slot,width=WAVE_SLOT_W if narrow else (SMALL_W if small else None),narrow=narrow,small=small)
+                    cell=control(name,caption,x,y,control_color,visible=sec_show(section),slot=slot,width=WAVE_SLOT_W if narrow else (SMALL_W if small else None),narrow=narrow,small=small,compact=FORCE and chart=='env' and section==0)
                 dict(dict(cell)['handle remapping'])['map'].append(g.obj(('key','QTarget'),('value',handle(f'Group {GROUP_SLOT} Slot {slot+1}' if GROUP_SLOT is not None else f'UI Control {slot+1}'))))
                 cells.append(cell)
             # Frames first: they lie under the controls and take no touch. The Force

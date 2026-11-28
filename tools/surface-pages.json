@@ -621,11 +621,11 @@
     "title": "Envelope 1",
     "items": [
       "Env attack",
+      "Env hold",
       "Env decay",
       "Env sustain",
       "Env release",
       "Env delay",
-      "Env hold",
       "Env attack_power",
       "Env decay_power",
       "Env release_power"
@@ -635,24 +635,19 @@
     "subtitle": "",
     "sections": [
       {
-        "title": "ADSR",
+        "title": "MAIN",
         "items": [
           "Env attack",
+          "Env hold",
           "Env decay",
-          "Env sustain"
+          "Env sustain",
+          "Env release"
         ]
       },
       {
-        "title": "TIME",
+        "title": "MORE",
         "items": [
-          "Env release",
           "Env delay",
-          "Env hold"
-        ]
-      },
-      {
-        "title": "CURVE",
-        "items": [
           "Env attack_power",
           "Env decay_power",
           "Env release_power"
@@ -666,11 +661,11 @@
     "title": "Envelope 2",
     "items": [
       "Env attack",
+      "Env hold",
       "Env decay",
       "Env sustain",
       "Env release",
       "Env delay",
-      "Env hold",
       "Env attack_power",
       "Env decay_power",
       "Env release_power"
@@ -680,24 +675,19 @@
     "subtitle": "",
     "sections": [
       {
-        "title": "ADSR",
+        "title": "MAIN",
         "items": [
           "Env attack",
+          "Env hold",
           "Env decay",
-          "Env sustain"
+          "Env sustain",
+          "Env release"
         ]
       },
       {
-        "title": "TIME",
+        "title": "MORE",
         "items": [
-          "Env release",
           "Env delay",
-          "Env hold"
-        ]
-      },
-      {
-        "title": "CURVE",
-        "items": [
           "Env attack_power",
           "Env decay_power",
           "Env release_power"
@@ -711,11 +701,11 @@
     "title": "Envelope 3",
     "items": [
       "Env attack",
+      "Env hold",
       "Env decay",
       "Env sustain",
       "Env release",
       "Env delay",
-      "Env hold",
       "Env attack_power",
       "Env decay_power",
       "Env release_power"
@@ -725,24 +715,19 @@
     "subtitle": "",
     "sections": [
       {
-        "title": "ADSR",
+        "title": "MAIN",
         "items": [
           "Env attack",
+          "Env hold",
           "Env decay",
-          "Env sustain"
+          "Env sustain",
+          "Env release"
         ]
       },
       {
-        "title": "TIME",
+        "title": "MORE",
         "items": [
-          "Env release",
           "Env delay",
-          "Env hold"
-        ]
-      },
-      {
-        "title": "CURVE",
-        "items": [
           "Env attack_power",
           "Env decay_power",
           "Env release_power"
@@ -756,11 +741,11 @@
     "title": "Envelope 4",
     "items": [
       "Env attack",
+      "Env hold",
       "Env decay",
       "Env sustain",
       "Env release",
       "Env delay",
-      "Env hold",
       "Env attack_power",
       "Env decay_power",
       "Env release_power"
@@ -770,24 +755,19 @@
     "subtitle": "",
     "sections": [
       {
-        "title": "ADSR",
+        "title": "MAIN",
         "items": [
           "Env attack",
+          "Env hold",
           "Env decay",
-          "Env sustain"
+          "Env sustain",
+          "Env release"
         ]
       },
       {
-        "title": "TIME",
+        "title": "MORE",
         "items": [
-          "Env release",
           "Env delay",
-          "Env hold"
-        ]
-      },
-      {
-        "title": "CURVE",
-        "items": [
           "Env attack_power",
           "Env decay_power",
           "Env release_power"
@@ -801,11 +781,11 @@
     "title": "Envelope 5",
     "items": [
       "Env attack",
+      "Env hold",
       "Env decay",
       "Env sustain",
       "Env release",
       "Env delay",
-      "Env hold",
       "Env attack_power",
       "Env decay_power",
       "Env release_power"
@@ -815,24 +795,19 @@
     "subtitle": "",
     "sections": [
       {
-        "title": "ADSR",
+        "title": "MAIN",
         "items": [
           "Env attack",
+          "Env hold",
           "Env decay",
-          "Env sustain"
+          "Env sustain",
+          "Env release"
         ]
       },
       {
-        "title": "TIME",
+        "title": "MORE",
         "items": [
-          "Env release",
           "Env delay",
-          "Env hold"
-        ]
-      },
-      {
-        "title": "CURVE",
-        "items": [
           "Env attack_power",
           "Env decay_power",
           "Env release_power"
@@ -846,11 +821,11 @@
     "title": "Envelope 6",
     "items": [
       "Env attack",
+      "Env hold",
       "Env decay",
       "Env sustain",
       "Env release",
       "Env delay",
-      "Env hold",
       "Env attack_power",
       "Env decay_power",
       "Env release_power"
@@ -860,24 +835,19 @@
     "subtitle": "",
     "sections": [
       {
-        "title": "ADSR",
+        "title": "MAIN",
         "items": [
           "Env attack",
+          "Env hold",
           "Env decay",
-          "Env sustain"
+          "Env sustain",
+          "Env release"
         ]
       },
       {
-        "title": "TIME",
+        "title": "MORE",
         "items": [
-          "Env release",
           "Env delay",
-          "Env hold"
-        ]
-      },
-      {
-        "title": "CURVE",
-        "items": [
           "Env attack_power",
           "Env decay_power",
           "Env release_power"
