@@ -339,9 +339,30 @@ for color in COLORS:
 # stays on the underlying parameter rather than consuming an AHDSR Q-Link slot.
 mini_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),'0 0 184 188','No','Show','WhenFocussed'),
     ent('name','Label',g.label_data('Name',TEXT,20,'horizontallyCentred verticallyCentred'),(0,0,184,28)),
-    ent('knob','Knob',g.knob_filmstrip_data(f'large-env-knob{DEF_SUFFIX}.png',127,'Vertical'),(60,34,64,64)),
+    ent('knob','Knob',g.knob_filmstrip_data(f'compact-env-knob{DEF_SUFFIX}.png',127,'Vertical'),(60,34,64,64)),
     ent('value','Label',g.label_data('Value',COLORS['env'],22,'horizontallyCentred verticallyCentred'),(0,112,184,36))]
 definitions.append(g.obj(('key','env-mini-knob'),('value',g.component_definition(g.control_actions('value overlay'),mini_children,'00000000'))))
+
+# The standard Force fader frames are horizontal and 64 px tall. Rotate each
+# frame so the primary AHDSR sliders use the full 372 px track vertically.
+def make_env_long_fader():
+    name=f'env-long-fader{DEF_SUFFIX}.png';path=skin/name
+    if path.exists():return name
+    source=Image.open(skin/f'compact-env-fader{DEF_SUFFIX}.png').convert('RGBA')
+    frames=127;frame_h=source.height//frames;frame_w=source.width
+    out=Image.new('RGBA',(frame_h,frame_w*frames),(0,0,0,0))
+    for i in range(frames):
+        frame=source.crop((0,i*frame_h,frame_w,(i+1)*frame_h)).transpose(Image.Transpose.ROTATE_90)
+        out.paste(frame,(0,i*frame_w))
+    out.save(path)
+    return name
+if FORCE:ENV_LONG_FADER=make_env_long_fader()
+else:ENV_LONG_FADER=''
+tall_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),'0 0 184 470','No','Show','WhenFocussed'),
+    ent('name','Label',g.label_data('Name',TEXT,23,'horizontallyCentred verticallyCentred'),(0,0,184,30)),
+    ent('fader','Knob',g.knob_filmstrip_data(ENV_LONG_FADER or 'home-fader-env.png',127,'Vertical'),(60,34,64,372)),
+    ent('value','Label',g.label_data('Value',COLORS['env'],25,'horizontallyCentred verticallyCentred'),(0,420,184,40))]
+definitions.append(g.obj(('key','env-long-fader'),('value',g.component_definition(g.control_actions('value overlay'),tall_children,'00000000'))))
 
 def parameter(name):return params[index(name)]
 
@@ -398,7 +419,7 @@ def page_nav(page):
         own=group_pages(VIEWS[page]['group']);return f"Group {VIEWS[page]['group']} Page",own.index(page),len(own)
     return 'UI Page',page,len(VIEWS)
 def slot_data(title,name,slot):return [('Data','WithName['+title+']/'+handle((f'Group {GROUP_SLOT} Slot' if GROUP_SLOT is not None else 'UI Control')+f' {slot+1}')),('Target',handle(name))]
-def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,width=None,narrow=False,small=False,mini=False):
+def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,width=None,narrow=False,small=False,mini=False,tall=False):
     p=parameter(name);choices=p.get('choices',[])
     if p['kind']=='bool':role='toggle'
     elif len(choices)>1:role='menu'
@@ -428,6 +449,7 @@ def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,widt
         elif name.startswith('macro_'):color='mod'
         key='home-'+role+'-'+color
     if mini:key='env-mini-knob'
+    if tall:key='env-long-fader'
     if narrow:
         # 0.3.34: the wave frame cell is narrower than a slot (the table knob shares
         # the row), so it uses its own definition with a trimmed readout box.
@@ -439,7 +461,8 @@ def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,widt
         assert color=='osc',(name,role)
         key='knob-osc-small-bipolar' if role=='bipolar' else 'knob-osc-small'
     data=slot_data(title,name,slot) if slot is not None and role in ['knob','bipolar','fader'] else [('Data','WithName['+title+']/'+handle(name))]
-    return g.entry(title,key,{'version':1,'handleName':'Data'},f'{x} {y} '+('184 188' if compact or mini else f'{width or SLOT_W} {SLOT_H}'),'Yes','Hide' if visible else 'Show','Always',data+([('Menu',handle(name))] if role=='menu' else []),invalidating=visible)
+    entry_size='184 470' if tall else ('184 188' if compact or mini else f'{width or SLOT_W} {SLOT_H}')
+    return g.entry(title,key,{'version':1,'handleName':'Data'},f'{x} {y} {entry_size}','Yes','Hide' if visible else 'Show','Always',data+([('Menu',handle(name))] if role=='menu' else []),invalidating=visible)
 
 def home_browser(children):
     # The Force is wider: the browser panel moves left and gains the space.
@@ -930,7 +953,7 @@ def cell_position(chart,section,slot):
             if slot in (0,2,3,4):
                 col=(0,2,3,4).index(slot)
                 start=(SCREEN_RIGHT-4*184-3*32)//2
-                return start+col*216,166
+                return start+col*216,150
             mini_slots=(1,5,6,7,8)
             col=mini_slots.index(slot)
             start=(SCREEN_RIGHT-5*184-4*32)//2
@@ -1103,7 +1126,7 @@ for i,view in enumerate(VIEWS):
                         if name in ['Voices','Home Attack','Home Release']:control_color='env'
                         elif name.startswith('filter_') or name in ['Home Cutoff','Home Resonance','Home Filter']:control_color='fx'
                         elif name.startswith('macro_'):control_color='mod'
-                    cell=control(name,caption,x,y,control_color,visible=sec_show(section),slot=qlink_slot,width=WAVE_SLOT_W if narrow else (SMALL_W if small else None),narrow=narrow,small=small,compact=envelope_force and slot in (0,2,3,4),mini=envelope_force and slot in (1,5,6,7,8))
+                    cell=control(name,caption,x,y,control_color,visible=sec_show(section),slot=qlink_slot,width=WAVE_SLOT_W if narrow else (SMALL_W if small else None),narrow=narrow,small=small,compact=envelope_force and slot in (0,2,3,4),mini=envelope_force and slot in (1,5,6,7,8),tall=envelope_force and slot in (0,2,3,4))
                 if qlink_slot is not None:
                     dict(dict(cell)['handle remapping'])['map'].append(g.obj(('key','QTarget'),('value',handle(f'Group {GROUP_SLOT} Slot {qlink_slot+1}' if GROUP_SLOT is not None else f'UI Control {qlink_slot+1}'))))
                 cells.append(cell)

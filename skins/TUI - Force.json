@@ -7334,7 +7334,7 @@
                                     "data": {
                                         "version": 3,
                                         "knobType": "FilmStrip",
-                                        "filmStrip": "large-env-knob-f.png",
+                                        "filmStrip": "compact-env-knob-f.png",
                                         "numFrames": 127,
                                         "invert": false,
                                         "dragOrientation": "Vertical",
@@ -7389,6 +7389,182 @@
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
                                     "bounds": "0 112 184 36"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "env-long-fader",
+                    "value": {
+                        "version": 2,
+                        "actions": [
+                            {
+                                "version": 1,
+                                "onAction": "Mouse Down",
+                                "handler": "Q-Link",
+                                "handleName": "QTarget",
+                                "additionalData": ""
+                            },
+                            {
+                                "version": 1,
+                                "onAction": "Double Click",
+                                "handler": "Show Overlay",
+                                "handleName": "Data",
+                                "additionalData": "value overlay"
+                            },
+                            {
+                                "version": 1,
+                                "onAction": "Enter Pressed",
+                                "handler": "Show Overlay",
+                                "handleName": "Data",
+                                "additionalData": "value overlay"
+                            }
+                        ],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": false,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "focus",
+                                    "type": "Focus",
+                                    "data": {
+                                        "version": 1,
+                                        "backgroundColour": "19ffffff",
+                                        "outlineColour": "ff64d9ba",
+                                        "backgroundInset": 4.0,
+                                        "outlineThickness": 1.0
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "WhenFocussed",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 184 470"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "name",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 23.0
+                                            },
+                                            "colour": "ffedf0f7",
+                                            "justification": "horizontallyCentred verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Name",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 184 30"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "fader",
+                                    "type": "Knob",
+                                    "data": {
+                                        "version": 3,
+                                        "knobType": "FilmStrip",
+                                        "filmStrip": "env-long-fader-f.png",
+                                        "numFrames": 127,
+                                        "invert": false,
+                                        "dragOrientation": "Vertical",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "60 34 64 372"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 25.0
+                                            },
+                                            "colour": "ff64d9ba",
+                                            "justification": "horizontallyCentred verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 420 184 40"
                                 }
                             }
                         ]
@@ -39504,7 +39680,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Attack",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -39533,7 +39709,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "212 102 184 188"
+                                    "bounds": "212 86 184 470"
                                 }
                             },
                             {
@@ -39578,7 +39754,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Decay",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -39607,7 +39783,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "428 102 184 188"
+                                    "bounds": "428 86 184 470"
                                 }
                             },
                             {
@@ -39615,7 +39791,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Sustain",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -39644,7 +39820,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "644 102 184 188"
+                                    "bounds": "644 86 184 470"
                                 }
                             },
                             {
@@ -39652,7 +39828,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Release",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -39681,7 +39857,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 102 184 188"
+                                    "bounds": "860 86 184 470"
                                 }
                             },
                             {
@@ -39955,7 +40131,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Attack",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -39984,7 +40160,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "212 102 184 188"
+                                    "bounds": "212 86 184 470"
                                 }
                             },
                             {
@@ -40029,7 +40205,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Decay",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40058,7 +40234,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "428 102 184 188"
+                                    "bounds": "428 86 184 470"
                                 }
                             },
                             {
@@ -40066,7 +40242,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Sustain",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40095,7 +40271,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "644 102 184 188"
+                                    "bounds": "644 86 184 470"
                                 }
                             },
                             {
@@ -40103,7 +40279,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Release",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40132,7 +40308,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 102 184 188"
+                                    "bounds": "860 86 184 470"
                                 }
                             },
                             {
@@ -40406,7 +40582,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Attack",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40435,7 +40611,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "212 102 184 188"
+                                    "bounds": "212 86 184 470"
                                 }
                             },
                             {
@@ -40480,7 +40656,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Decay",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40509,7 +40685,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "428 102 184 188"
+                                    "bounds": "428 86 184 470"
                                 }
                             },
                             {
@@ -40517,7 +40693,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Sustain",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40546,7 +40722,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "644 102 184 188"
+                                    "bounds": "644 86 184 470"
                                 }
                             },
                             {
@@ -40554,7 +40730,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Release",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40583,7 +40759,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 102 184 188"
+                                    "bounds": "860 86 184 470"
                                 }
                             },
                             {
@@ -40857,7 +41033,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Attack",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40886,7 +41062,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "212 102 184 188"
+                                    "bounds": "212 86 184 470"
                                 }
                             },
                             {
@@ -40931,7 +41107,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Decay",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40960,7 +41136,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "428 102 184 188"
+                                    "bounds": "428 86 184 470"
                                 }
                             },
                             {
@@ -40968,7 +41144,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Sustain",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40997,7 +41173,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "644 102 184 188"
+                                    "bounds": "644 86 184 470"
                                 }
                             },
                             {
@@ -41005,7 +41181,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Release",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41034,7 +41210,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 102 184 188"
+                                    "bounds": "860 86 184 470"
                                 }
                             },
                             {
@@ -41308,7 +41484,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Attack",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41337,7 +41513,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "212 102 184 188"
+                                    "bounds": "212 86 184 470"
                                 }
                             },
                             {
@@ -41382,7 +41558,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Decay",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41411,7 +41587,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "428 102 184 188"
+                                    "bounds": "428 86 184 470"
                                 }
                             },
                             {
@@ -41419,7 +41595,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Sustain",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41448,7 +41624,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "644 102 184 188"
+                                    "bounds": "644 86 184 470"
                                 }
                             },
                             {
@@ -41456,7 +41632,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Release",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41485,7 +41661,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 102 184 188"
+                                    "bounds": "860 86 184 470"
                                 }
                             },
                             {
@@ -41759,7 +41935,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Attack",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41788,7 +41964,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "212 102 184 188"
+                                    "bounds": "212 86 184 470"
                                 }
                             },
                             {
@@ -41833,7 +42009,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Decay",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41862,7 +42038,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "428 102 184 188"
+                                    "bounds": "428 86 184 470"
                                 }
                             },
                             {
@@ -41870,7 +42046,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Sustain",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41899,7 +42075,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "644 102 184 188"
+                                    "bounds": "644 86 184 470"
                                 }
                             },
                             {
@@ -41907,7 +42083,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Release",
-                                    "type": "home-fader-env",
+                                    "type": "env-long-fader",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41936,7 +42112,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 102 184 188"
+                                    "bounds": "860 86 184 470"
                                 }
                             },
                             {
