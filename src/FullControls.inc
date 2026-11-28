@@ -47,7 +47,13 @@ inline void Vitaleon::createControls(){
     sampleSelect_=selector("sample_select","Sample File",assets_[2]);
     lfoShapeSelect_=selector("lfo_file","LFO File",assets_[3]);
     loadStatus_=addParam(mpc::intParam("load_status","Load Status",0,2,0));
-    visualEnabled_=addParam(mpc::boolParam("visuals","Live Graphics",true));
+    visualEnabled_=addParam(mpc::boolParam("visuals","Live Graphics",
+#ifdef VITALEON_FORCE
+        false
+#else
+        true
+#endif
+    ));
     createBanks();createReadouts();
     advancedTargets_.reserve(bindings_.size());std::vector<std::string> names;
     for(const auto& b:bindings_){advancedTargets_.push_back(b.index);names.push_back(b.key);}
@@ -57,6 +63,9 @@ inline void Vitaleon::createControls(){
     effectSlot_=addParam(mpc::intParam("effect_slot","FX Position",1,9,1));
     effectType_=addParam(mpc::choiceParam("effect_type","FX At Position",{"Chorus","Compressor","Delay","Distortion","EQ","Filter","Flanger","Phaser","Reverb"}));
     effectOrder_=controlIndex("effect_chain_order");mpeEnabled_=controlIndex("mpe_enabled");
+    filterInput1_=controlIndex("filter_1_filter_input");filterInput2_=controlIndex("filter_2_filter_input");
+    filterOn1_=controlIndex("filter_1_on");filterOn2_=controlIndex("filter_2_on");
+    {const char* ids[4]={"osc_1_destination","osc_2_destination","osc_3_destination","sample_destination"};for(int i=0;i<4;++i)routeDestination_[i]=controlIndex(ids[i]);}
     mpeLower_=addParam(mpc::intParam("mpe_lower","Lower MPE Members",0,15,15));mpeUpper_=addParam(mpc::intParam("mpe_upper","Upper MPE Members",0,15,0));
     for(int o=0;o<3;++o){waveBankReadout_[o]=numParams();for(int i=0;i<96;++i)addReadout("display_wave_bank_"+std::to_string(o)+"_"+std::to_string(i));}
     curveBankReadout_=numParams();for(int i=0;i<96;++i)addReadout("display_lfo_bank_"+std::to_string(i));
@@ -130,6 +139,27 @@ inline void Vitaleon::createControls(){
     // button puts every control back to the Init program's values and resets tables,
     // sample and curves; see initSound().
     {auto p=mpc::boolParam("library_init","Init Sound",false);p.automatable=false;libraryInit_=addParam(p);}
+    // 0.3.46 (user request): the ROUTING page. Four one-shot buttons cycle a source's
+    // destination through FILTER 1, FILTER 2, FILTER 1+2 and FX; five readouts print
+    // the live destinations and the chain mode. Appended last, so no index moves.
+    {const char* ids[4]={"route_next_osc_1","route_next_osc_2","route_next_osc_3","route_next_sample"};
+     for(int i=0;i<4;++i){auto p=mpc::boolParam(ids[i],ids[i],false);p.automatable=false;routeNext_[i]=addParam(p);}}
+    routeText_=numParams();
+    for(const char* id:{"route_text_osc_1","route_text_osc_2","route_text_osc_3","route_text_sample"})addReadout(id);
+    routeModeText_=numParams();addReadout("route_mode_text");
+    // 0.3.47 (user report): the ROUTING page showed only two mode buttons and
+    // cycled the sources, so neither the parallel state nor a destination was
+    // visible. These are real radio buttons: PARALLEL is the third mode, and
+    // every source owns four destination switches. Appended last, as always.
+    {auto p=mpc::boolParam("route_mode_parallel","route_mode_parallel",false);p.automatable=false;routeParallel_=addParam(p);}
+    {const char* sources[4]={"osc_1","osc_2","osc_3","sample"};const char* targets[4]={"filter_1","filter_2","both","fx"};
+     for(int i=0;i<4;++i)for(int k=0;k<4;++k){const std::string id=std::string("route_pick_")+sources[i]+"_"+targets[k];
+        auto p=mpc::boolParam(id.c_str(),id.c_str(),false);p.automatable=false;routePick_[i][k]=addParam(p);}}
+    // The two chain buttons are display proxies too: the engine only runs a chain
+    // while the filter at its output is on. A stored switch with that filter off
+    // plays parallel, so the page must show parallel as well.
+    {auto p=mpc::boolParam("route_mode_f1f2","route_mode_f1f2",false);p.automatable=false;routeModeF1F2_=addParam(p);}
+    {auto p=mpc::boolParam("route_mode_f2f1","route_mode_f2f1",false);p.automatable=false;routeModeF2F1_=addParam(p);}
     // The learned MIDI keys are settings of the plugin, not of the project (user report: a
     // new instance started with MIDI off). Read them once both parameters exist, so every
     // instance starts with the same remote controls.
@@ -181,6 +211,37 @@ inline void Vitaleon::refreshProxies(){
     if(advancedSelector_>=0)publishNormalised(advancedValue_,getNormalised(advancedTargets_[getInt(advancedSelector_)]));
     if(effectSlot_>=0){int order[9];vital::utils::decodeFloatToOrder(order,get(effectOrder_),9);publish(effectType_,float(order[getInt(effectSlot_)-1]));}
     refreshNavigation();
+    refreshRouting();
+}
+inline void Vitaleon::refreshRouting(){
+    // Called after every preset, Q-Link write and page change (and once per render
+    // block), so the page follows the engine without a second copy of the state.
+    // publishNormalised only stores the value; a full display refresh announces it.
+    if(routeParallel_<0||routingSync_)return;
+    const bool first=filterInput1_>=0&&get(filterInput1_)>0.5f;
+    const bool second=filterInput2_>=0&&get(filterInput2_)>0.5f;
+    const bool on1=filterOn1_>=0&&get(filterOn1_)>0.5f;
+    const bool on2=filterOn2_>=0&&get(filterOn2_)>0.5f;
+    // The engine runs backward (F2 > F1) when filter 1 is on, forward (F1 > F2)
+    // when filter 2 is on, and parallel when neither output filter is on. Report
+    // that audible path, not the two stored flags: a preset with FILTER 2 off and
+    // F1 > F2 lit played parallel, which is exactly what looked broken.
+    const bool backward=first&&on1;
+    const bool forward=second&&on2&&!backward;
+    bool changed=false;
+    auto put=[&](int index,float value){if(index<0)return;
+        if(std::fabs(getNormalised(index)-value)>1e-6f){publishNormalised(index,value);changed=true;}};
+    put(routeModeF2F1_,backward?1.f:0.f);
+    put(routeModeF1F2_,forward?1.f:0.f);
+    put(routeParallel_,(!backward&&!forward)?1.f:0.f);
+    for(int i=0;i<4;++i){
+        const int value=routeDestination_[i]>=0?int(std::lround(get(routeDestination_[i]))):-1;
+        for(int k=0;k<4;++k)put(routePick_[i][k],value==k?1.f:0.f);
+    }
+    // The buttons paint from these proxies; one display update repaints the page.
+    // Only while ROUTING is on screen: a modulated destination elsewhere must not
+    // queue a display update every block.
+    if(changed&&routingView_>=0&&uiPage_>=0&&getInt(uiPage_)==routingView_)browserDisplayDirty_.store(true);
 }
 inline void Vitaleon::publishList(int index,float plain){
     // A selector written by the plugin itself (preset load, library browsing) must
@@ -231,6 +292,11 @@ inline void Vitaleon::listStep(int index,float plain){
 }
 inline void Vitaleon::parameterChanged(int index,float plain){
     if(!ready_)return;
+    const long long echoUntil=trackEchoUntilMs_.load(std::memory_order_relaxed);
+    if(index==trackEchoSlot_.load(std::memory_order_relaxed)&&nowMs()<=echoUntil){
+        publishNormalised(index,trackEchoValue_.load(std::memory_order_relaxed));
+        return;
+    }
     listStep(index,plain);
     fxPlanDirty_.store(true,std::memory_order_relaxed);
     if(navigationChanged(index,plain)||tableChanged(index,plain)||sampleChanged(index,plain)||storageChanged(index))return;
@@ -239,6 +305,72 @@ inline void Vitaleon::parameterChanged(int index,float plain){
     // never reread a proxy that may already have been refreshed to its old target.
     if(index>=homeControls_&&index<homeControls_+7){setNormalised(homeTarget(index-homeControls_),plain);return;}
     if(index==homeFilter_){set(controlIndex("filter_1_on"),plain);return;}
+    // 0.3.47 (user report): the ROUTING mode buttons are proxies for the path the
+    // engine actually plays. A chain needs both filters on; choosing one switches
+    // them on so the button can never light while the sound stays parallel.
+    if(index>=0&&(index==routeModeF1F2_||index==routeModeF2F1_||index==routeParallel_)){
+        if(routingSync_)return;
+        routingSync_=true;
+        if(plain>0.5f){
+            if(index==routeModeF1F2_){
+                set(filterInput2_,1);set(filterInput1_,0);
+                if(filterOn1_>=0)set(filterOn1_,1);
+                if(filterOn2_>=0)set(filterOn2_,1);
+            }else if(index==routeModeF2F1_){
+                set(filterInput1_,1);set(filterInput2_,0);
+                if(filterOn1_>=0)set(filterOn1_,1);
+                if(filterOn2_>=0)set(filterOn2_,1);
+            }else{
+                set(filterInput1_,0);set(filterInput2_,0);
+            }
+        }
+        // A tap on the lit button writes 0; the mode stays, refreshRouting
+        // relights the same radio. It is a choice, not a switch.
+        routingSync_=false;
+        refreshRouting();
+        browserDisplayDirty_.store(true);
+        return;
+    }
+    // The two engine switches remain reachable from FILTER 1 / FILTER 2 (INPUT
+    // F1 / INPUT F2). Turning one on also enables both filters, for the same reason.
+    if(index>=0&&(index==filterInput1_||index==filterInput2_)){
+        if(routingSync_)return;
+        routingSync_=true;
+        if(plain>0.5f){
+            const int other=index==filterInput1_?filterInput2_:filterInput1_;
+            if(other>=0)set(other,0);
+            if(filterOn1_>=0)set(filterOn1_,1);
+            if(filterOn2_>=0)set(filterOn2_,1);
+        }
+        routingSync_=false;
+        refreshRouting();
+        browserDisplayDirty_.store(true);
+        return;
+    }
+    // 0.3.47 (user request): one destination button per source. The engine
+    // destination parameter stays the truth; a tap writes it and relights the row.
+    for(int i=0;i<4;++i)for(int k=0;k<4;++k)if(index>=0&&index==routePick_[i][k]){
+        if(routingSync_)return;
+        routingSync_=true;
+        if(routeDestination_[i]>=0)set(routeDestination_[i],float(k));
+        routingSync_=false;
+        refreshRouting();refreshProxies();
+        browserDisplayDirty_.store(true);
+        return;
+    }
+    // A preset, a Q-Link or the oscillator page writes a destination directly:
+    // move that source's highlight with it.
+    for(int i=0;i<4;++i)if(index>=0&&index==routeDestination_[i]){if(!routingSync_)refreshRouting();}
+    // 0.3.46: the old cycle buttons remain parameters (index compatibility) and
+    // still walk the destination, in case a saved page still shows them.
+    for(int i=0;i<4;++i)if(index>=0&&index==routeNext_[i]){
+        if(routeDestination_[i]>=0){const int value=int(std::lround(get(routeDestination_[i])));
+            set(routeDestination_[i],float(value==0?1:value==1?2:value==2?3:0));}
+        publish(index,0);
+        refreshRouting();
+        browserDisplayDirty_.store(true);
+        return;
+    }
     if(libraryChanged(index,plain))return;
     for(const auto& b:banks_)for(size_t i=0;i<b.proxies.size();++i)if(index==b.proxies[i]){
         int sel=mpc::clamp(getInt(b.selector)-1,0,int(b.targets.size())-1);set(b.targets[sel][i],plain);
@@ -251,16 +383,49 @@ inline void Vitaleon::parameterChanged(int index,float plain){
     // screen; sync it before the proxies fill the visible slots.
     syncSectionFromStrip();
     refreshProxies();
-    // A Track QControl writes the sound parameter directly. The screen knob and a
-    // Screen-mode Q-Link are separate proxy parameters, so mirror the change into
-    // the visible ones and let the service thread announce them while it turns.
+    // A Track QControl writes the sound parameter directly. Keep the matching
+    // screen slots current locally, without sending automation back to the host:
+    // the Force can feed that echo into the mapped parameter after Note-On.
     if(!writingSlot_&&param(index).automatable){
-        int proxy=-1,group=-1;
-        for(int i=0;i<16;++i)if(uiTargets_[i].load()==index){proxy=uiKnobs_+i;break;}
+        std::array<int,kLiveGroups> slots{};int slotCount=0;
+        // The Force can paint a tab before the plugin sees its page callback, so
+        // uiPage_ may still name the previous tab. Worse, the groupTargets_ cache
+        // can still hold the previous page while the host's Group N Page/Section
+        // handles already name the page on screen. Search the page each group's
+        // handles name, visible group first.
+        //
+        // The same engine parameter can legitimately sit in more than one group:
+        // filter_1_cutoff is HOME/Cutoff (group 0) and FILTER 1/Cutoff (group 2).
+        // Keep every matching slot current locally, then announce only the first
+        // match from the visible group so the Force repaints without a full refresh.
         const int page=uiPage_>=0?mpc::clamp(getInt(uiPage_),0,int(surfaceViews_.size())-1):-1;
-        if(page>=0){const int g=mpc::clamp(surfaceViews_[page].group,0,6);const int bank=g==6?4:g;
-            if(groupSlot_[bank]>=0)for(int i=0;i<9;++i)if(groupTargets_[size_t(bank)][size_t(i)].load()==index){group=groupSlot_[bank]+i;break;}}
-        if(proxy>=0||group>=0)noteLive(proxy,-1,group);
+        const int visible=page>=0?mpc::clamp(surfaceViews_[size_t(page)].group,0,6):-1;
+        for(int pass=0;pass<2;++pass)for(int g=0;g<7;++g){
+            if((pass==0&&g!=visible)||(pass==1&&g==visible))continue;
+            if(groupSlot_[g]<0||groupPage_[g]<0)continue;
+            const int last=std::max(0,int(param(groupPage_[g]).max));
+            const int shownPage=groupMemberPage(g,mpc::clamp(getInt(groupPage_[g]),0,last));
+            const auto& sections=surfaceViews_[size_t(shownPage)].sections;if(sections.empty())continue;
+            const int shown=groupSection_[g]>=0?getInt(groupSection_[g]):(size_t(shownPage)<rememberedSections_.size()?rememberedSections_[size_t(shownPage)]:0);
+            const int section=mpc::clamp(shown,0,int(sections.size())-1);
+            const auto& targets=sections[size_t(section)];
+            bool found=false;
+            for(int i=0;i<9;++i)if(i<int(targets.size())&&targets[i]==index){
+                if(slotCount<kLiveGroups)slots[size_t(slotCount++)]=groupSlot_[g]+i;
+                found=true;
+            }
+            if(found)for(int i=0;i<16;++i)groupTargets_[size_t(g)][size_t(i)].store(i<int(targets.size())?targets[i]:-1,std::memory_order_relaxed);
+        }
+        for(int i=0;i<slotCount;++i)publishNormalised(slots[size_t(i)],getNormalised(index));
+        if(slotCount>0){
+            const int slot=slots[0];
+            trackEchoSlot_.store(slot,std::memory_order_relaxed);
+            trackEchoValue_.store(getNormalised(slot),std::memory_order_relaxed);
+            trackEchoUntilMs_.store(nowMs()+500,std::memory_order_relaxed);
+            trackDisplaySlot_.store(slot,std::memory_order_relaxed);
+        }
+        // Publish all matching slot values locally. The service thread announces
+        // only the selected slot, with its stale callback guarded above.
     }
     if(index==curveTarget_||index==routeSelect_||index==pointSelect_||index==lfoSelect_){
         // Selecting a view is read-only: it must never stop/retrigger held notes.
@@ -291,6 +456,7 @@ inline bool Vitaleon::formatValue(int index,float plain,std::string& out){
         const int n=mpc::clamp(int(plain),0,int(list.size())-1);if(n==0){out="None";return true;}
         const int named=controlIndex(list[size_t(n)]);
         out=named>=0?param(named).name:list[size_t(n)];return true;}
+    if(formatRouting(index,out))return true;
     if(formatStorage(index,out))return true;
     if(homeControls_>=0&&index>=homeControls_&&index<homeControls_+7){
         int target=homeTarget(index-homeControls_);float value=param(target).toPlain(plain);

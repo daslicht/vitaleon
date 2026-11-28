@@ -12142,5 +12142,173 @@
   "index": 2023,
   "name": "Init Sound",
   "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2024,
+  "name": "route_next_osc_1",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2025,
+  "name": "route_next_osc_2",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2026,
+  "name": "route_next_osc_3",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2027,
+  "name": "route_next_sample",
+  "value": 0.0
+ },
+ {
+  "display": "FILTER 1",
+  "index": 2028,
+  "name": "route_text_osc_1",
+  "value": 0.0
+ },
+ {
+  "display": "FILTER 2",
+  "index": 2029,
+  "name": "route_text_osc_2",
+  "value": 0.0
+ },
+ {
+  "display": "FX (NO FILTER)",
+  "index": 2030,
+  "name": "route_text_osc_3",
+  "value": 0.0
+ },
+ {
+  "display": "FX (NO FILTER)",
+  "index": 2031,
+  "name": "route_text_sample",
+  "value": 0.0
+ },
+ {
+  "display": "PARALLEL",
+  "index": 2032,
+  "name": "route_mode_text",
+  "value": 0.0
+ },
+ {
+  "display": "On",
+  "index": 2033,
+  "name": "route_mode_parallel",
+  "value": 1.0
+ },
+ {
+  "display": "On",
+  "index": 2034,
+  "name": "route_pick_osc_1_filter_1",
+  "value": 1.0
+ },
+ {
+  "display": "Off",
+  "index": 2035,
+  "name": "route_pick_osc_1_filter_2",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2036,
+  "name": "route_pick_osc_1_both",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2037,
+  "name": "route_pick_osc_1_fx",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2038,
+  "name": "route_pick_osc_2_filter_1",
+  "value": 0.0
+ },
+ {
+  "display": "On",
+  "index": 2039,
+  "name": "route_pick_osc_2_filter_2",
+  "value": 1.0
+ },
+ {
+  "display": "Off",
+  "index": 2040,
+  "name": "route_pick_osc_2_both",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2041,
+  "name": "route_pick_osc_2_fx",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2042,
+  "name": "route_pick_osc_3_filter_1",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2043,
+  "name": "route_pick_osc_3_filter_2",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2044,
+  "name": "route_pick_osc_3_both",
+  "value": 0.0
+ },
+ {
+  "display": "On",
+  "index": 2045,
+  "name": "route_pick_osc_3_fx",
+  "value": 1.0
+ },
+ {
+  "display": "Off",
+  "index": 2046,
+  "name": "route_pick_sample_filter_1",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2047,
+  "name": "route_pick_sample_filter_2",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2048,
+  "name": "route_pick_sample_both",
+  "value": 0.0
+ },
+ {
+  "display": "On",
+  "index": 2049,
+  "name": "route_pick_sample_fx",
+  "value": 1.0
+ },
+ {
+  "display": "Off",
+  "index": 2050,
+  "name": "route_mode_f1f2",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2051,
+  "name": "route_mode_f2f1",
+  "value": 0.0
  }
 ]

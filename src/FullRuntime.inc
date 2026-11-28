@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 inline Vitaleon::Vitaleon(){
-    for(auto& key:held_)key.store(0);
+    for(auto& key:held_)key.store(0);for(auto& group:liveGroups_)group.store(-1);
     rpnMsb_.fill(127);rpnLsb_.fill(127);memberBendRange_.fill(48);
     createControls();defaultTables();syncFullControls(true,true);captureAssets();editLfo();refreshProxies();
     refreshLibrary();publishLoadedName();
@@ -126,7 +126,7 @@ inline void Vitaleon::notifyVisuals(){
 #ifdef VITALEON_GFXDIAG
     gfxReport();
 #endif
-    if(uiPage_<0||!getBool(visualEnabled_))return;
+    if(uiPage_<0||!visualsEnabled())return;
     auto now=std::chrono::steady_clock::now();
     if(now-lastVisual_<std::chrono::milliseconds(visualIntervalMs_.load(std::memory_order_relaxed)))return;
     const unsigned version=visualVersion_.load(std::memory_order_relaxed);if(version==visualShown_)return;
@@ -394,7 +394,7 @@ inline void Vitaleon::process(mpc::ProcessContext& ctx){
     recordKeys();refreshProxies();expected=4;if(!gate_.compare_exchange_strong(expected,0)&&expected==1)gate_.store(2);
 }
 inline void Vitaleon::renderBlock(mpc::ProcessContext& ctx){
-    engine_->setStatusUpdatesEnabled(getBool(visualEnabled_));
+    engine_->setStatusUpdatesEnabled(visualsEnabled());
     if(ctx.transport.tempoValid&&ctx.transport.bpm>0)engine_->setBpm(float(ctx.transport.bpm));
     if(ctx.transport.ppqValid&&ctx.transport.bpm>0){double t=ctx.transport.ppqPos*60/ctx.transport.bpm;
         if(lastTimeline_<0||std::abs(t-lastTimeline_)>2*ctx.numFrames/ctx.sampleRate)engine_->correctToTime(t);
@@ -452,7 +452,7 @@ inline void Vitaleon::handleFullMidi(const mpc::MidiEvent& e){
     }
 }
 inline void Vitaleon::updateDisplays(int frames){
-    displayCountdown_-=frames;if(displayCountdown_>0||!getBool(visualEnabled_))return;displayCountdown_=int(preparedRate_/30);
+    displayCountdown_-=frames;if(displayCountdown_>0||!visualsEnabled())return;displayCountdown_=int(preparedRate_/30);
     // Only a changed value of the graph that is on screen asks for a display update.
     bool changed=false;
     auto put=[&](int index,float value){if(getNormalised(index)!=value){publishNormalised(index,value);changed=true;}};

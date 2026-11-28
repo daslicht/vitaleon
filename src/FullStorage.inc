@@ -320,6 +320,23 @@ inline void Vitaleon::serviceBrowser(){
     }catch(const std::exception& e){std::lock_guard<std::mutex> lock(browserMutex_);browser_.status=std::string("Cannot open: ")+e.what();publishBrowser();}
     browserPending_.fetch_sub(1);
 }
+inline bool Vitaleon::formatRouting(int index,std::string& out){
+    // 0.3.46: the ROUTING page reads the engine live, so a preset, a Q-Link write or a
+    // tap on an oscillator page shows up here without keeping another copy of the state.
+    if(index<routeText_||index>routeModeText_)return false;
+    if(index==routeModeText_){
+        const bool first=filterInput1_>=0&&get(filterInput1_)>0.5f;
+        const bool second=filterInput2_>=0&&get(filterInput2_)>0.5f;
+        out=first&&second?"BOTH (F1 WINS)":first?"F2 > F1":second?"F1 > F2":"PARALLEL";
+        return true;
+    }
+    static const char* ids[4]={"osc_1_destination","osc_2_destination","osc_3_destination","sample_destination"};
+    static const char* names[14]={"FILTER 1","FILTER 2","FILTER 1+2","FX (NO FILTER)","DIRECT OUT","CHORUS","COMPRESSOR","DELAY","DISTORTION","EQ","FX FILTER","FLANGER","PHASER","REVERB"};
+    const int target=controlIndex(ids[index-routeText_]);
+    const int value=target>=0?int(std::lround(get(target))):0;
+    out=names[value>=0&&value<14?value:0];
+    return true;
+}
 inline bool Vitaleon::formatStorage(int index,std::string& out){
     if(index<storageRows_||index>activeBankText_+1)return false;
     if(index>=activeBankText_){auto c=std::atomic_load(&activeCatalog_);out=textPart(c?c->name:"Installed banks",index-activeBankText_);return true;}

@@ -54,6 +54,13 @@ public:
     int controlIndex(const std::string& name)const { auto i=indices_.find(name);return i==indices_.end()?-1:i->second; }
     // Direct integration tests may wait for asynchronous graph/asset edits here.
     bool busy() const {return gate_.load()!=0 || inspectCurve_.load() || browserPending_.load()!=0 || requested_.load()!=completed_.load();}
+    bool visualsEnabled()const{
+#ifdef VITALEON_FORCE
+        return false;
+#else
+        return getBool(visualEnabled_);
+#endif
+    }
 #ifdef VITALEON_TEST
     std::array<double,6> testImportTimings(const nlohmann::json& data){
         std::lock_guard<std::mutex> life(lifecycleMutex_);std::lock_guard<std::mutex> state(stateMutex_);
@@ -134,14 +141,26 @@ private:
     // Track QControl must move the screen knob. These are sent throttled from the
     // service thread while the control turns, not only after it rests.
     std::atomic<int> liveProxy_{-1},liveTarget_{-1},liveGroup_{-1};
+    // One engine parameter can sit in more than one group: filter_1_cutoff is both
+    // HOME/Cutoff (group 0) and FILTER 1/Cutoff (group 2). The mirror must announce
+    // every matching screen slot, not only the first group it finds, or the visible
+    // FILTER knob never receives audioMasterAutomate. The service thread sends this
+    // short list throttled, like the single liveGroup_ before it.
+    static constexpr int kLiveGroups=16;
+    std::array<std::atomic<int>,kLiveGroups> liveGroups_{};
+    std::atomic<int> liveGroupCount_{0};
     std::atomic<long long> liveWriteMs_{0},liveSentMs_{0};
     std::atomic<bool> liveDirty_{false};             // a write arrived since the last live send
+    std::atomic<int> trackDisplaySlot_{-1},trackEchoSlot_{-1};
+    std::atomic<float> trackEchoValue_{0.0f};
+    std::atomic<long long> trackEchoUntilMs_{0},trackDisplaySentMs_{0};
     bool writingSlot_=false;                          // set only around applySlot's setNormalised
     static long long nowMs(){return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
     void noteLive(int proxy,int target,int group);
+    void noteLiveGroups(int proxy,int target,const int* groups,int count);
     void flushSlotNotifications();
     // Matrix table and its two-step target picker (helper views are hidden).
-    int matrixView_=-1,pickGroupView_=-1,pickTargetView_=-1,routeTargetProxy_=-1,uiPick_=-1;
+    int matrixView_=-1,pickGroupView_=-1,pickTargetView_=-1,routeTargetProxy_=-1,uiPick_=-1,routingView_=-1;
     void navigateTo(int page,int section);
     struct SurfaceView {int group,member;std::vector<std::vector<int>> sections;bool hidden=false;};
     std::vector<SurfaceView> surfaceViews_;
@@ -152,6 +171,7 @@ private:
     void createStorage();
     bool storageChanged(int index);
     bool formatStorage(int index,std::string& out);
+    bool formatRouting(int index,std::string& out);
     void serviceBrowser();
     void publishBrowser();
     void publishBrowserFocus(); // caller holds browserMutex_
@@ -177,7 +197,7 @@ private:
     void createNavigation();
     void updateNavigation();
     void syncSlotNames();
-    bool applySlot(int slot,float plain);
+    bool applySlot(int slot,float plain,int group=-1);
     int groupMemberPage(int group,int member);
     int tabMemberIndex(int page);
     bool navigationChanged(int index,float plain);
@@ -303,6 +323,16 @@ private:
     // LIBRARY > INIT (0.3.45, user request): a one-shot button that restores the Init
     // sound. Appended after every other parameter, so no existing index moves.
     int libraryInit_=-1;
+    int routeNext_[4]={-1,-1,-1,-1},routeText_=-1,routeModeText_=-1;
+    // 0.3.47 (user report): the ROUTING page is a radio now. One button per
+    // source and destination plus the third mode button; the destination
+    // parameters stay the engine's truth and these proxies only carry the light.
+    int routePick_[4][4]={{-1,-1,-1,-1},{-1,-1,-1,-1},{-1,-1,-1,-1},{-1,-1,-1,-1}};
+    int routeDestination_[4]={-1,-1,-1,-1};
+    int routeParallel_=-1,routeModeF1F2_=-1,routeModeF2F1_=-1;
+    int filterOn1_=-1,filterOn2_=-1;
+    bool routingSync_=false;
+    void refreshRouting();
     void initSound();
     void loadFavouriteAt(int at);
     // Focus of the plugin list (user report): the drive browser carries the same row
@@ -474,13 +504,16 @@ public:
 #ifdef VITALEON_TEST
     const std::string& testDeclaredName(int i)const{return declaredNames_[size_t(i)];}
 #endif
-    void testClearLive(){liveProxy_=-1;liveTarget_=-1;liveGroup_=-1;liveWriteMs_=0;liveDirty_=false;}
+    void testClearLive(){liveProxy_=-1;liveTarget_=-1;liveGroup_=-1;liveGroupCount_=0;for(auto& g:liveGroups_)g.store(-1);liveWriteMs_=0;liveDirty_=false;}
+    void testSetGroupTarget(int g,int i,int t){if(g>=0&&g<7&&i>=0&&i<16)groupTargets_[size_t(g)][size_t(i)].store(t,std::memory_order_relaxed);}
+    void testRefreshNavigation(){refreshNavigation();}
 private:
     int displayCountdown_=0,lastPreset_=0,lastSample_=0,lastShape_=0;
     std::array<int,3> lastTable_{{0,0,0}};
     double preparedRate_=44100,lastTimeline_=-1;
     int advancedSelector_=-1,advancedValue_=-1;
     int curveTarget_=-1,effectSlot_=-1,effectType_=-1,effectOrder_=-1,mpeEnabled_=-1,mpeLower_=-1,mpeUpper_=-1;
+    int filterInput1_=-1,filterInput2_=-1;
     std::array<int,16> rpnMsb_{},rpnLsb_{};
     std::array<float,16> memberBendRange_{};
     std::vector<int> advancedTargets_;

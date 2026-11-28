@@ -720,6 +720,24 @@ def add_sample_list(c):
             remap=[('Data','WithName[Sample Step]/'+handle('Sample Step'))]),show))
     assert top+rows*step<=bottom,(SAMPLE_ROWS,'sample rows do not fit the content area')
 
+def add_routing(c):
+    # 0.3.47 (user report): the page was too abstract. It now reads like the signal
+    # path: one mode row on top, then one row per source with four explicit
+    # destinations. Every button is bound to its own switch, so the host paints the
+    # chosen one; there is no readout that can keep an old value.
+    c.append(label('MODE',(24,157,full(96),26),MUTED,18))
+    bx=24+full(112);bw=full(190);bh=52;gap=full(8)
+    for n,(caption,param) in enumerate([('F1 > F2','route_mode_f1f2'),
+                                        ('F2 > F1','route_mode_f2f1'),
+                                        ('PARALLEL','route_mode_parallel')]):
+        c.append(nav_button(caption,bx+n*(bw+gap),144,bw,bh,param,color='fx'))
+    for n,(caption,source) in enumerate([('OSC 1','osc_1'),('OSC 2','osc_2'),('OSC 3','osc_3'),('SAMPLE','sample')]):
+        y=232+64*n
+        c.append(label(caption,(24,y+13,full(100),26),TEXT,22))
+        for k,(dest,key) in enumerate([('FILTER 1','filter_1'),('FILTER 2','filter_2'),
+                                       ('FILTER 1+2','both'),('FX','fx')]):
+            c.append(nav_button(dest,bx+k*(bw+gap),y,bw,bh,f'route_pick_{source}_{key}',color='mod'))
+    c.append(label('CHOOSE A MODE, THEN A DESTINATION FOR EVERY SOURCE.',(24,496,full(620),24),MUTED,16))
 def add_library(c):
     # 0.3.19 layout: place line, three commands, six rows of KIND | NAME | button.
     # A row offers OPEN for a drive, folder or bank and LOAD for a sound (state 1 / 2
@@ -1043,6 +1061,10 @@ for i,view in enumerate(VIEWS):
                 for prefix in ['Osc '+str(view['member'])+' ','Filter 1 ','Filter 2 ','Env ','Lfo ','Random ']:
                     if caption.startswith(prefix):caption=caption[len(prefix):];break
                 caption=caption.replace('Spectral Amount','Spectral Amt').replace('Warp Amount','Warp Amount').replace('Unison Detune','Detune').replace('Smooth Interpolation','Smooth Frames').replace('Keytrack','Key Track').replace('Transpose Quantize','Pitch Quantize').replace('Lower Threshold','Lower Thresh.').replace('Upper Threshold','Upper Thresh.').replace('Dry Wet','Mix').replace('Home ','').replace('Macro Control','Macro')
+                # 0.3.46 (user request): name the source of the chain. "Filter Input" on
+                # both pages never said which filter feeds which; these captions do.
+                if name=='filter_1_filter_input':caption='INPUT F2'
+                elif name=='filter_2_filter_input':caption='INPUT F1'
                 if chart=='effects' and section==0:
                     row,col=divmod(slot,3);caption=name[:-3].replace('_',' ').title()
                     cell=g.entry(caption,'effect-toggle',{'version':1,'handleName':'Data'},f'{col_x(col)} {152+row*132} {SLOT_W} 112','Yes','Hide','Always',[('Data','WithName['+caption+']/'+handle(name))],invalidating=sec_show(section))
@@ -1065,6 +1087,8 @@ for i,view in enumerate(VIEWS):
             add_table(children)
         elif chart=='sample':
             add_sample_list(children)
+        elif chart=='routing':
+            add_routing(children)
         if chart=='home':
             # Below the second control row (ends at y = 512), like every page.
             # On the Force the second row owns the bottom band, so the bank line

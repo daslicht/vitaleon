@@ -8,7 +8,7 @@ inline void Vitaleon::createNavigation(){
     rememberedPages_.fill(-1);
     for(const auto& page:specification){SurfaceView view{page.at("group"),page.at("member"),{}};view.hidden=page.value("hidden",false);
         if(page.at("chart").is_string()){const std::string chart=page.at("chart");const int at=int(surfaceViews_.size());
-            if(chart=="mxtable")matrixView_=at;else if(chart=="pickgroup")pickGroupView_=at;else if(chart=="picktarget")pickTargetView_=at;}for(const auto& section:page.at("sections")){std::vector<int> row;for(const auto& item:section.at("items"))row.push_back(find(item));view.sections.push_back(std::move(row));}if(rememberedPages_[view.group]<0&&!view.hidden)rememberedPages_[view.group]=int(surfaceViews_.size());surfaceViews_.push_back(std::move(view));}
+            if(chart=="mxtable")matrixView_=at;else if(chart=="pickgroup")pickGroupView_=at;else if(chart=="picktarget")pickTargetView_=at;else if(chart=="routing")routingView_=at;}for(const auto& section:page.at("sections")){std::vector<int> row;for(const auto& item:section.at("items"))row.push_back(find(item));view.sections.push_back(std::move(row));}if(rememberedPages_[view.group]<0&&!view.hidden)rememberedPages_[view.group]=int(surfaceViews_.size());surfaceViews_.push_back(std::move(view));}
     rememberedSections_.assign(surfaceViews_.size(),0);
     auto integer=[&](const char* id,const char* name,int max){auto p=mpc::intParam(id,name,0,max,0);p.automatable=false;return addParam(p);};
     uiGroup_=integer("ui_group","UI Group",6);uiPage_=integer("ui_page","UI Page",int(surfaceViews_.size())-1);uiSection_=integer("ui_section","UI Section",31);
@@ -32,7 +32,12 @@ inline void Vitaleon::createNavigation(){
         int pages=0;for(const auto& view:surfaceViews_)if(view.group==g)++pages;
         auto p=mpc::intParam(("ui_gpage_"+std::to_string(g)).c_str(),("Group "+std::to_string(g)+" Page").c_str(),0,std::max(1,pages)-1,0);p.automatable=false;groupPage_[g]=addParam(p);
         for(int i=0;i<9;++i){
-            auto s=mpc::floatParam(("ui_g"+std::to_string(g)+"_slot_"+std::to_string(i)).c_str(),("Group "+std::to_string(g)+" Slot "+std::to_string(i+1)).c_str(),0,1,0);s.automatable=false;
+            // A Track Q-Link writes the sound parameter, but the Force's screen knob
+            // is bound to this slot. The host only accepts audioMasterAutomate for
+            // automatable parameters, so these proxies must answer yes; otherwise
+            // the mirrored value is ignored and the knob stays at 0. UI knobs stay
+            // non-automatable: no screen binds them on the Force.
+            auto s=mpc::floatParam(("ui_g"+std::to_string(g)+"_slot_"+std::to_string(i)).c_str(),("Group "+std::to_string(g)+" Slot "+std::to_string(i+1)).c_str(),0,1,0);s.automatable=true;
             const int at=addParam(s);if(i==0)groupSlot_[g]=at;
         }
     }
@@ -200,7 +205,11 @@ inline void Vitaleon::syncGroupTargets(int group){
     // still be -1 while the first page fills its slots.
     const int shown=groupSection_[group]>=0?getInt(groupSection_[group]):(size_t(page)<rememberedSections_.size()?rememberedSections_[size_t(page)]:0);
     const int section=mpc::clamp(shown,0,int(sections.size())-1);
-    if(groupPageSeen_[size_t(group)].load(std::memory_order_relaxed)==page&&groupSectionSeen_[size_t(group)].load(std::memory_order_relaxed)==section)return;
+    // Do not skip when the page/section looks unchanged. Another path
+    // (updateNavigation, a preset restore) can have rewritten groupTargets_
+    // without touching these seen values; the Force then resets a Q-Link slot
+    // from the stale target as soon as audio starts after a note. Recompute
+    // every time: seven groups of sixteen atomics are cheap next to a block.
     groupPageSeen_[size_t(group)].store(page,std::memory_order_relaxed);groupSectionSeen_[size_t(group)].store(section,std::memory_order_relaxed);
     const auto& targets=sections[size_t(section)];
     for(int i=0;i<16;++i)groupTargets_[size_t(group)][size_t(i)].store(i<int(targets.size())?targets[i]:-1,std::memory_order_relaxed);
@@ -218,11 +227,17 @@ inline int Vitaleon::slotDisplayTarget(int group,int slot)const{
     if(group==bank)return shared?uiTargets_[size_t(slot)].load():groupTargets_[size_t(group)][size_t(slot)].load();
     return groupTargets_[size_t(group)][size_t(slot)].load();
 }
-inline bool Vitaleon::applySlot(int slot,float plain){
+inline bool Vitaleon::applySlot(int slot,float plain,int group){
     // A section the host switched without calling back would still hold the old
     // section here and the knob would edit that section's parameter.
     syncSectionFromStrip();
-    int target=uiTargets_[slot].load();if(target<0)return true;
+    // A group's slot follows exactly the target its own display uses. For every
+    // tab except MOD that is the group's own page/section handle; on MOD group 4
+    // and 6 share the visible bank, where the page on screen wins. Using the
+    // stale uiTargets_ here made HOME/MACROS write Home Master and snap the
+    // macro slot back to 0 (user report).
+    int target=group>=0?slotDisplayTarget(group,slot):uiTargets_[size_t(slot)].load();
+    if(target<0)return true;
     // Record the stable sound parameter, never a page-dependent UI slot.
     int automated=target;
     if(target>=homeControls_&&target<homeControls_+7)automated=homeTarget(target-homeControls_);
@@ -285,7 +300,10 @@ inline bool Vitaleon::navigationChanged(int index,float plain){
                     publish(uiGroup_,float(g));publish(uiPage_,float(page));publish(uiSection_,float(section));
                     rememberedSections_[size_t(page)]=section;updateNavigation();}
             }
-            return applySlot(index-groupSlot_[g],plain);}
+            // Resolve this group's targets now: the host may have moved the
+            // section handle without a callback before the knob was touched.
+            syncGroupTargets(g);
+            return applySlot(index-groupSlot_[g],plain,g);}
     }
     if(index==uiPick_){const int route=int(std::lround(plain));
         if(route>0&&matrixView_>=0&&getInt(uiPage_)==matrixView_){publish(uiPick_,0);set(routeSelect_,float(route));navigateTo(pickGroupView_,0);}
@@ -352,26 +370,48 @@ inline void Vitaleon::refreshNavigation(){
             publishNormalised(groupSlot_[bank]+i,target<0?0.0f:getNormalised(target));}}
 }
 inline void Vitaleon::noteLive(int proxy,int target,int group){
-    if(proxy<0&&target<0&&group<0)return;
+    noteLiveGroups(proxy,target,&group,group>=0?1:0);
+}
+inline void Vitaleon::noteLiveGroups(int proxy,int target,const int* groups,int count){
+    if(proxy<0&&target<0&&count<=0)return;
     liveProxy_.store(proxy,std::memory_order_relaxed);liveTarget_.store(target,std::memory_order_relaxed);
-    liveGroup_.store(group,std::memory_order_relaxed);liveWriteMs_.store(nowMs(),std::memory_order_relaxed);
+    const int n=mpc::clamp(count,0,kLiveGroups);
+    for(int i=0;i<kLiveGroups;++i)liveGroups_[size_t(i)].store(i<n?groups[i]:-1,std::memory_order_relaxed);
+    liveGroupCount_.store(n,std::memory_order_relaxed);
+    liveGroup_.store(n>0?groups[0]:-1,std::memory_order_relaxed);
+    liveWriteMs_.store(nowMs(),std::memory_order_relaxed);
     liveDirty_.store(true,std::memory_order_relaxed);
 }
 // Service thread, no lock held. See slotAutomated_.
 inline void Vitaleon::flushSlotNotifications(){
     if(uiKnobs_<0)return;
+    const long long trackNow=nowMs();
+    const int pendingTrackSlot=trackDisplaySlot_.load(std::memory_order_relaxed);
+    if(pendingTrackSlot>=0&&trackNow-trackDisplaySentMs_.load(std::memory_order_relaxed)>=kSlotLiveMs){
+        const int trackSlot=trackDisplaySlot_.exchange(-1,std::memory_order_relaxed);
+        if(trackSlot>=0){
+            trackEchoSlot_.store(trackSlot,std::memory_order_relaxed);
+            trackEchoValue_.store(getNormalised(trackSlot),std::memory_order_relaxed);
+            trackEchoUntilMs_.store(trackNow+500,std::memory_order_relaxed);
+            notifyHostParameterChanged(trackSlot);
+            trackDisplaySentMs_.store(trackNow,std::memory_order_relaxed);
+        }
+    }
     // A turning control follows on the host at a bounded rate. The page-change
     // announcements (0.3.34) are gone: Q-Link Learn treats every automate message
     // while it is armed as another parameter to add.
     const long long liveAt=liveWriteMs_.load(std::memory_order_relaxed);
     if(liveAt!=0){const long long now=nowMs();
-        if(now-liveAt>2000){liveProxy_.store(-1,std::memory_order_relaxed);liveTarget_.store(-1,std::memory_order_relaxed);liveGroup_.store(-1,std::memory_order_relaxed);liveWriteMs_.store(0,std::memory_order_relaxed);liveDirty_.store(false,std::memory_order_relaxed);}
+        if(now-liveAt>2000){liveProxy_.store(-1,std::memory_order_relaxed);liveTarget_.store(-1,std::memory_order_relaxed);liveGroup_.store(-1,std::memory_order_relaxed);liveGroupCount_.store(0,std::memory_order_relaxed);for(auto& g:liveGroups_)g.store(-1,std::memory_order_relaxed);liveWriteMs_.store(0,std::memory_order_relaxed);liveDirty_.store(false,std::memory_order_relaxed);}
         else if(now-liveSentMs_.load(std::memory_order_relaxed)>=kSlotLiveMs&&liveDirty_.exchange(false,std::memory_order_relaxed)){
             const int target=liveTarget_.load(std::memory_order_relaxed);if(target>=0)notifyHostParameterChanged(target);
             const int proxy=liveProxy_.load(std::memory_order_relaxed);if(proxy>=0)notifyHostParameterChanged(proxy);
-            const int group=liveGroup_.load(std::memory_order_relaxed);if(group>=0)notifyHostParameterChanged(group);
+            const int count=liveGroupCount_.load(std::memory_order_relaxed);
+            for(int i=0;i<count;++i){const int group=liveGroups_[size_t(i)].load(std::memory_order_relaxed);if(group>=0)notifyHostParameterChanged(group);}
             liveSentMs_.store(now,std::memory_order_relaxed);
-            if(proxy>=0||group>=0)browserDisplayDirty_.store(true,std::memory_order_relaxed);
+            // No page rebuild here. The comment in FullControls.inc says a display
+            // update per Track step flooded the Force's UI; the group automation is
+            // what moves the screen knob. Page changes still request their own redraw.
         }}
     const int stepped=slotStepped_.exchange(-1,std::memory_order_relaxed);if(stepped>=0)notifyHostParameterChanged(stepped);
     // One parameter, not the page: the frame follows at once where the host redraws

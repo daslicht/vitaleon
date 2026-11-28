@@ -13,13 +13,13 @@ static std::atomic<size_t> selectedCache{0},loadedCache{0};
 static std::atomic<bool> displayOnAudio{false};
 static std::atomic<int> automatedTarget{-1};
 static std::atomic<unsigned> readoutUpdates{0};
-static std::atomic<unsigned> proxyAnnouncements{0},displayAnnouncements{0};
+static std::atomic<unsigned> proxyAnnouncements{0},slotAnnouncements{0},displayAnnouncements{0};
 static std::atomic<unsigned> automateCalls{0}; // every audioMasterAutomate, whatever the parameter
 static std::atomic<int> cachedProgramCount{0};
 static std::atomic<bool> validReentrantNames{true};
 static AEffect displayEffect{};
 static VstIntPtr displayHost(AEffect* effect,VstInt32 opcode,VstInt32 index,VstIntPtr,void*,float){
- if(opcode==audioMasterAutomate){automateCalls.fetch_add(1);const auto& p=static_cast<mpc::Plugin*>(effect->object)->param(index);if(p.automatable)automatedTarget.store(index);else{readoutUpdates.fetch_add(1);if(p.id.rfind("ui_knob_",0)==0||p.id.find("_slot_")!=std::string::npos)proxyAnnouncements.fetch_add(1);if(p.id.rfind("display_",0)==0)displayAnnouncements.fetch_add(1);}}
+   if(opcode==audioMasterAutomate){automateCalls.fetch_add(1);const auto& p=static_cast<mpc::Plugin*>(effect->object)->param(index);if(p.id.find("_slot_")!=std::string::npos)slotAnnouncements.fetch_add(1);if(p.automatable)automatedTarget.store(index);else{readoutUpdates.fetch_add(1);if(p.id.rfind("ui_knob_",0)==0)proxyAnnouncements.fetch_add(1);if(p.id.rfind("display_",0)==0)displayAnnouncements.fetch_add(1);}}
  if(opcode==audioMasterUpdateDisplay){
   if(audit)displayOnAudio.store(true);
   auto* plugin=static_cast<mpc::Plugin*>(effect->object);
@@ -725,12 +725,69 @@ int main(int argc,char** argv){
    // A Program/Track QControl writes the sound parameter directly (Q-Link 7 is
    // filter 2 cutoff by default). The page's slot must mirror that write.
    native->publishNormalised(id("ui_gsec_2"),native->param(id("ui_gsec_2")).toNormalised(0));
-   native->testClearLive();const unsigned proxies=proxyAnnouncements.load();
+   const unsigned slots=slotAnnouncements.load();
    native->setNormalised(c2,.81f);
-   for(int i=0;i<100&&proxyAnnouncements.load()==proxies;++i)std::this_thread::sleep_for(std::chrono::milliseconds(2));
-   check(proxyAnnouncements.load()>proxies,"a Track QControl is mirrored to the visible screen and Q-Link proxies in real time");
+   for(int i=0;i<100&&slotAnnouncements.load()==slots;++i)std::this_thread::sleep_for(std::chrono::milliseconds(2));
+   check(slotAnnouncements.load()>slots,
+         "a Track QControl announces the automatable screen slot");
    check(std::abs(native->getNormalised(id("ui_g2_slot_0"))-.81f)<1e-6&&native->displayText(id("ui_g2_slot_0"))==native->displayText(c2),
          "a Track QControl on filter 2 cutoff moves the FILTER 2 screen knob and its display");
+   // 0.3.48 (user report): the Force paints FILTER 1 before the plugin sees the
+   // tab callback, so ui_page still says HOME. A Track QControl on filter 1
+   // cutoff must still tell the FILTER screen knob (Group 2 Slot 1) about the
+   // change; otherwise the knob stays at 0 while the sound follows the Q-Link.
+   {const int c1=native->controlIndex("filter_1_cutoff");
+    native->set(id("ui_page"),0);native->set(id("ui_section"),0);native->set(id("ui_group"),0);
+    native->publishNormalised(id("ui_gpage_2"),native->param(id("ui_gpage_2")).toNormalised(0));
+    native->publishNormalised(id("ui_gsec_2"),native->param(id("ui_gsec_2")).toNormalised(1));waitNative();
+    native->publishNormalised(id("ui_gsec_2"),native->param(id("ui_gsec_2")).toNormalised(0));waitNative();
+    const unsigned slots=slotAnnouncements.load();automatedTarget.store(-1);
+    native->setNormalised(c1,.57f);
+    for(int i=0;i<100&&(slotAnnouncements.load()==slots||automatedTarget.load()!=id("ui_g2_slot_0"));++i)std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    check(slotAnnouncements.load()>slots&&automatedTarget.load()==id("ui_g2_slot_0"),
+          "a Track QControl tells the FILTER 1 screen knob, not the HOME duplicate of filter 1 cutoff");
+    check(std::abs(native->getNormalised(id("ui_g2_slot_0"))-.57f)<1e-6&&native->displayText(id("ui_g2_slot_0"))==native->displayText(c1),
+          "the stale-page filter knob shows the value the Track QControl wrote");}
+   // The cached group targets can also be stale while the host's Group 2 Page
+   // and Section handles already name FILTER 1 SOUND. Rebuild the mapping from
+   // those handles before looking for the screen slot.
+   {const int c1=native->controlIndex("filter_1_cutoff");
+    native->set(id("ui_page"),0);native->set(id("ui_section"),0);native->set(id("ui_group"),0);
+    native->publishNormalised(id("ui_gpage_2"),native->param(id("ui_gpage_2")).toNormalised(0));
+    native->publishNormalised(id("ui_gsec_2"),native->param(id("ui_gsec_2")).toNormalised(0));waitNative();
+    native->testSetGroupTarget(2,0,native->controlIndex("filter_2_blend"));
+    const unsigned slots=slotAnnouncements.load();
+    native->setNormalised(c1,.63f);
+    for(int i=0;i<100&&slotAnnouncements.load()==slots;++i)std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    check(slotAnnouncements.load()>slots&&std::abs(native->getNormalised(id("ui_g2_slot_0"))-.63f)<1e-6,
+          "a stale cached group target is rebuilt from the host page before the screen knob is notified");
+    // The audio refresh itself must repair the target even when no parameter
+    // changes (a note starts the audio thread after the Force painted the page).
+    native->testSetGroupTarget(2,0,native->controlIndex("filter_2_blend"));
+    native->testRefreshNavigation();
+    check(std::abs(native->getNormalised(id("ui_g2_slot_0"))-native->getNormalised(c1))<1e-6,
+          "the audio refresh repairs a stale group target without a parameter change");}
+   // 0.3.48 (user report): a preset restores ui_page/ui_section without a
+   // callback, so uiTargets_ can still hold HOME/PLAY while the host's section
+   // handle already shows HOME/MACROS. The group Q-Link must use the group's
+   // targets; before this fix it wrote Home Master and the macro slot snapped
+   // back to 0.
+   {const int macro=native->controlIndex("macro_control_1"),volume=native->controlIndex("volume");
+    check(macro>=0&&volume>=0,"the home macro and master controls exist");
+    native->set(id("ui_page"),0);native->set(id("ui_section"),0);native->set(id("ui_group"),0);
+    native->publishNormalised(id("ui_gpage_0"),0);
+    native->publishNormalised(id("ui_gsec_0"),0);waitNative();
+    native->setNormalised(macro,0);native->setNormalised(volume,.25f);waitNative();
+    // The restore writes the section parameters only; the host's own handle
+    // already says MACROS (2).
+    native->publishNormalised(id("ui_section"),native->param(id("ui_section")).toNormalised(2));
+    native->publishNormalised(id("ui_gsec_0"),native->param(id("ui_gsec_0")).toNormalised(2));waitNative();
+    const float masterBefore=native->getNormalised(volume);
+    native->setNormalised(id("ui_g0_slot_0"),.7f);
+    check(std::abs(native->getNormalised(macro)-.7f)<1e-5&&std::abs(native->getNormalised(volume)-masterBefore)<1e-6,
+          "a group Q-Link follows the host section even when the restored UI section is stale");
+    check(std::abs(native->getNormalised(id("ui_g0_slot_0"))-.7f)<1e-5,
+          "the group Q-Link slot shows the macro value it just wrote");}
    // The MOD tab's bank belongs to group 4 even while the matrix (group 6) is on
    // screen, so its slot must show the matrix amount rather than the LFO's value.
    native->set(id("ui_page"),34);native->set(id("ui_section"),0);
@@ -1055,6 +1112,78 @@ int main(int argc,char** argv){
     check(std::abs(native->get(cutoffId)-cutoffInit)<1e-4&&std::abs(native->get(levelId)-levelInit)<1e-4&&native->get(Vitaleon::Voices)==8,"INIT puts every control back to its Init value");
     check(native->getInt(id("sample_select"))==0&&native->displayText(id("library_loaded_0"))=="Init","INIT resets the sample and names the sound Init");
   }
+  // 0.3.46: the two filter-input switches are one routing choice. Turning one on clears
+  // the other, so the screen can never show the silent both-on state.
+  {const int in1=native->controlIndex("filter_1_filter_input"),in2=native->controlIndex("filter_2_filter_input");
+   check(in1>=0&&in2>=0,"the filter input controls exist");
+   native->set(in1,1);waitNative();
+   check(native->getBool(in1)==1&&native->getBool(in2)==0,"the F1 input switch leaves the F2 switch off");
+   native->set(in2,1);waitNative();
+   check(native->getBool(in2)==1&&native->getBool(in1)==0,"the F2 input switch clears the F1 switch");
+   native->set(in2,0);waitNative();
+   check(native->getBool(in1)==0&&native->getBool(in2)==0,"turning the lit switch off returns to parallel");}
+  // 0.3.46: the ROUTING page cycles each source and prints the live path.
+  {const int destination=native->controlIndex("osc_1_destination"),cycle=id("route_next_osc_1");
+   native->set(destination,0);waitNative();
+   const char* steps[4]={"FILTER 2","FILTER 1+2","FX (NO FILTER)","FILTER 1"};
+   for(const char* step:steps){
+     native->set(cycle,1);waitNative();
+     check(native->displayText(id("route_text_osc_1"))==step,"the routing page cycles the source destination");
+     check(native->getBool(cycle)==0,"the routing cycle button returns to 0");}
+   const int mode=id("route_mode_text"),first=native->controlIndex("filter_1_filter_input"),second=native->controlIndex("filter_2_filter_input");
+   native->set(first,0);native->set(second,0);waitNative();
+   check(native->displayText(mode)=="PARALLEL","the routing page names the parallel path");
+   native->set(second,1);waitNative();
+   check(native->displayText(mode)=="F1 > F2","the routing page names F1 into F2");
+   native->set(first,1);waitNative();
+   check(native->displayText(mode)=="F2 > F1","the routing page names F2 into F1");
+   native->set(first,0);waitNative();}
+  // 0.3.47 (user report): the ROUTING page is a radio. The three modes and the
+  // four destinations per source light exactly the chosen state, a direct engine
+  // write moves the highlight, and tapping the lit choice leaves it lit.
+  {const int parallel=id("route_mode_parallel"),f1f2=id("route_mode_f1f2"),f2f1=id("route_mode_f2f1");
+   const int filterOn1=native->controlIndex("filter_1_on"),filterOn2=native->controlIndex("filter_2_on");
+   const int picks[4][4]={
+     {id("route_pick_osc_1_filter_1"),id("route_pick_osc_1_filter_2"),id("route_pick_osc_1_both"),id("route_pick_osc_1_fx")},
+     {id("route_pick_osc_2_filter_1"),id("route_pick_osc_2_filter_2"),id("route_pick_osc_2_both"),id("route_pick_osc_2_fx")},
+     {id("route_pick_osc_3_filter_1"),id("route_pick_osc_3_filter_2"),id("route_pick_osc_3_both"),id("route_pick_osc_3_fx")},
+     {id("route_pick_sample_filter_1"),id("route_pick_sample_filter_2"),id("route_pick_sample_both"),id("route_pick_sample_fx")}};
+   const int destinations[4]={native->controlIndex("osc_1_destination"),native->controlIndex("osc_2_destination"),
+                              native->controlIndex("osc_3_destination"),native->controlIndex("sample_destination")};
+   check(parallel>=0&&f1f2>=0&&f2f1>=0&&destinations[0]>=0&&filterOn1>=0&&filterOn2>=0,"the routing radio controls exist");
+   for(int i=0;i<4;++i)for(int k=0;k<4;++k)check(picks[i][k]>=0,"every source has four destination buttons");
+   native->set(destinations[0],0);waitNative();
+   check(native->getBool(picks[0][0])==1&&native->getBool(picks[0][1])==0&&native->getBool(picks[0][2])==0&&native->getBool(picks[0][3])==0,
+         "the routing page lights the destination the engine plays");
+   native->set(picks[0][1],1);waitNative();
+   check(native->getInt(destinations[0])==1&&native->getBool(picks[0][1])==1&&native->getBool(picks[0][0])==0,
+         "a destination button sets the engine destination and clears its siblings");
+   native->set(destinations[0],2);waitNative();
+   check(native->getBool(picks[0][2])==1&&native->getBool(picks[0][1])==0,
+         "a preset or Q-Link destination moves the routing highlight");
+   native->set(picks[0][2],0);waitNative();
+   check(native->getBool(picks[0][2])==1&&native->getInt(destinations[0])==2,
+         "tapping the lit routing choice keeps it lit");
+   native->set(picks[0][3],1);waitNative();
+   check(native->getBool(picks[0][3])==1&&native->getInt(destinations[0])==3,"the FX destination button reaches the engine");
+   const int first=native->controlIndex("filter_1_filter_input"),second=native->controlIndex("filter_2_filter_input");
+   native->set(parallel,1);waitNative();
+   check(native->getBool(parallel)==1&&native->getBool(f1f2)==0&&native->getBool(f2f1)==0,"PARALLEL lights alone");
+   native->set(f1f2,1);waitNative();
+   check(native->getBool(f1f2)==1&&native->getBool(parallel)==0&&native->getBool(second)==1&&native->getBool(first)==0,"F1 > F2 sets the engine and lights alone");
+   check(native->getBool(filterOn1)==1&&native->getBool(filterOn2)==1,"a chain mode switches both filters on");
+   native->set(filterOn2,0);waitNative();
+   check(native->getBool(parallel)==1&&native->getBool(f1f2)==0,"with FILTER 2 off the page shows PARALLEL, as the engine plays");
+   native->set(f1f2,1);waitNative();
+   check(native->getBool(filterOn2)==1&&native->getBool(f1f2)==1&&native->getBool(parallel)==0,"choosing F1 > F2 again switches FILTER 2 back on");
+   native->set(f2f1,1);waitNative();
+   check(native->getBool(f2f1)==1&&native->getBool(f1f2)==0&&native->getBool(first)==1&&native->getBool(second)==0,"F2 > F1 sets the other engine switch");
+   native->set(f2f1,0);waitNative();
+   check(native->getBool(f2f1)==1,"tapping the lit chain mode keeps it lit");
+   native->set(parallel,1);waitNative();
+   check(native->getBool(parallel)==1&&native->getBool(first)==0&&native->getBool(second)==0&&native->getBool(f1f2)==0&&native->getBool(f2f1)==0,"PARALLEL clears both chain switches");
+   native->set(parallel,0);waitNative();
+   check(native->getBool(parallel)==1,"tapping the lit PARALLEL mode keeps it lit");}
   dispatch(effMainsChanged,0,0);dispatch(effClose);
  }
  return failures?1:0;
