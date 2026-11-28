@@ -635,18 +635,13 @@
     "subtitle": "",
     "sections": [
       {
-        "title": "MAIN",
+        "title": "ENVELOPE",
         "items": [
           "Env attack",
           "Env hold",
           "Env decay",
           "Env sustain",
-          "Env release"
-        ]
-      },
-      {
-        "title": "MORE",
-        "items": [
+          "Env release",
           "Env delay",
           "Env attack_power",
           "Env decay_power",
@@ -675,18 +670,13 @@
     "subtitle": "",
     "sections": [
       {
-        "title": "MAIN",
+        "title": "ENVELOPE",
         "items": [
           "Env attack",
           "Env hold",
           "Env decay",
           "Env sustain",
-          "Env release"
-        ]
-      },
-      {
-        "title": "MORE",
-        "items": [
+          "Env release",
           "Env delay",
           "Env attack_power",
           "Env decay_power",
@@ -715,18 +705,13 @@
     "subtitle": "",
     "sections": [
       {
-        "title": "MAIN",
+        "title": "ENVELOPE",
         "items": [
           "Env attack",
           "Env hold",
           "Env decay",
           "Env sustain",
-          "Env release"
-        ]
-      },
-      {
-        "title": "MORE",
-        "items": [
+          "Env release",
           "Env delay",
           "Env attack_power",
           "Env decay_power",
@@ -755,18 +740,13 @@
     "subtitle": "",
     "sections": [
       {
-        "title": "MAIN",
+        "title": "ENVELOPE",
         "items": [
           "Env attack",
           "Env hold",
           "Env decay",
           "Env sustain",
-          "Env release"
-        ]
-      },
-      {
-        "title": "MORE",
-        "items": [
+          "Env release",
           "Env delay",
           "Env attack_power",
           "Env decay_power",
@@ -795,18 +775,13 @@
     "subtitle": "",
     "sections": [
       {
-        "title": "MAIN",
+        "title": "ENVELOPE",
         "items": [
           "Env attack",
           "Env hold",
           "Env decay",
           "Env sustain",
-          "Env release"
-        ]
-      },
-      {
-        "title": "MORE",
-        "items": [
+          "Env release",
           "Env delay",
           "Env attack_power",
           "Env decay_power",
@@ -835,18 +810,13 @@
     "subtitle": "",
     "sections": [
       {
-        "title": "MAIN",
+        "title": "ENVELOPE",
         "items": [
           "Env attack",
           "Env hold",
           "Env decay",
           "Env sustain",
-          "Env release"
-        ]
-      },
-      {
-        "title": "MORE",
-        "items": [
+          "Env release",
           "Env delay",
           "Env attack_power",
           "Env decay_power",

@@ -7219,6 +7219,182 @@
                     }
                 },
                 {
+                    "key": "env-mini-knob",
+                    "value": {
+                        "version": 2,
+                        "actions": [
+                            {
+                                "version": 1,
+                                "onAction": "Mouse Down",
+                                "handler": "Q-Link",
+                                "handleName": "QTarget",
+                                "additionalData": ""
+                            },
+                            {
+                                "version": 1,
+                                "onAction": "Double Click",
+                                "handler": "Show Overlay",
+                                "handleName": "Data",
+                                "additionalData": "value overlay"
+                            },
+                            {
+                                "version": 1,
+                                "onAction": "Enter Pressed",
+                                "handler": "Show Overlay",
+                                "handleName": "Data",
+                                "additionalData": "value overlay"
+                            }
+                        ],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": false,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "focus",
+                                    "type": "Focus",
+                                    "data": {
+                                        "version": 1,
+                                        "backgroundColour": "19ffffff",
+                                        "outlineColour": "ff64d9ba",
+                                        "backgroundInset": 4.0,
+                                        "outlineThickness": 1.0
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "WhenFocussed",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 184 188"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "name",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 20.0
+                                            },
+                                            "colour": "ffedf0f7",
+                                            "justification": "horizontallyCentred verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Name",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 184 28"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "knob",
+                                    "type": "Knob",
+                                    "data": {
+                                        "version": 3,
+                                        "knobType": "FilmStrip",
+                                        "filmStrip": "large-env-knob-f.png",
+                                        "numFrames": 127,
+                                        "invert": false,
+                                        "dragOrientation": "Vertical",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "60 34 64 64"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 22.0
+                                            },
+                                            "colour": "ff64d9ba",
+                                            "justification": "horizontallyCentred verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 112 184 36"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
                     "key": "knob-osc-small",
                     "value": {
                         "version": 2,
@@ -39327,74 +39503,6 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "MAIN",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-bdbab56f39f2acc7-on.png",
-                                        "offImage": "nav-bdbab56f39f2acc7-off.png",
-                                        "buttonId": 0,
-                                        "numButtonsInGroup": 8,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1959"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "988 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "MORE",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-bd5420dd897c3da2-on.png",
-                                        "offImage": "nav-bd5420dd897c3da2-off.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 8,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1959"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "1120 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "Attack",
                                     "type": "home-fader-env",
                                     "data": {
@@ -39420,15 +39528,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "129 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "212 102 184 188"
                                 }
                             },
                             {
@@ -39436,7 +39541,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Hold",
-                                    "type": "home-fader-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -39460,15 +39565,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "547 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "104 370 184 188"
                                 }
                             },
                             {
@@ -39500,15 +39602,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "965 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "428 102 184 188"
                                 }
                             },
                             {
@@ -39540,15 +39639,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "444 370 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "644 102 184 188"
                                 }
                             },
                             {
@@ -39580,15 +39676,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "660 370 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "860 102 184 188"
                                 }
                             },
                             {
@@ -39596,7 +39689,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Delay",
-                                    "type": "fader-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -39607,28 +39700,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Delay]/Parameter 1914"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 910"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1914"
+                                            "value": "WithName[Delay]/Parameter 910"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "320 370 184 188"
                                 }
                             },
                             {
@@ -39636,7 +39718,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Attack Power",
-                                    "type": "bipolar-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -39647,28 +39729,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Attack Power]/Parameter 1915"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 916"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1915"
+                                            "value": "WithName[Attack Power]/Parameter 916"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "442 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "536 370 184 188"
                                 }
                             },
                             {
@@ -39676,7 +39747,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Decay Power",
-                                    "type": "knob-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -39687,28 +39758,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Decay Power]/Parameter 1916"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 917"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1916"
+                                            "value": "WithName[Decay Power]/Parameter 917"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "752 370 184 188"
                                 }
                             },
                             {
@@ -39716,7 +39776,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Release Power",
-                                    "type": "knob-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -39727,28 +39787,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Release Power]/Parameter 1917"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 918"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1917"
+                                            "value": "WithName[Release Power]/Parameter 918"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 370 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "968 370 184 188"
                                 }
                             }
                         ]
@@ -39905,74 +39954,6 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "MAIN",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-bdbab56f39f2acc7-on.png",
-                                        "offImage": "nav-bdbab56f39f2acc7-off.png",
-                                        "buttonId": 0,
-                                        "numButtonsInGroup": 8,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1959"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "988 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "MORE",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-bd5420dd897c3da2-on.png",
-                                        "offImage": "nav-bd5420dd897c3da2-off.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 8,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1959"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "1120 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "Attack",
                                     "type": "home-fader-env",
                                     "data": {
@@ -39998,15 +39979,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "129 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "212 102 184 188"
                                 }
                             },
                             {
@@ -40014,7 +39992,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Hold",
-                                    "type": "home-fader-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40038,15 +40016,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "547 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "104 370 184 188"
                                 }
                             },
                             {
@@ -40078,15 +40053,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "965 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "428 102 184 188"
                                 }
                             },
                             {
@@ -40118,15 +40090,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "444 370 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "644 102 184 188"
                                 }
                             },
                             {
@@ -40158,15 +40127,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "660 370 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "860 102 184 188"
                                 }
                             },
                             {
@@ -40174,7 +40140,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Delay",
-                                    "type": "fader-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40185,28 +40151,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Delay]/Parameter 1914"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 910"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1914"
+                                            "value": "WithName[Delay]/Parameter 910"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "320 370 184 188"
                                 }
                             },
                             {
@@ -40214,7 +40169,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Attack Power",
-                                    "type": "bipolar-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40225,28 +40180,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Attack Power]/Parameter 1915"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 916"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1915"
+                                            "value": "WithName[Attack Power]/Parameter 916"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "442 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "536 370 184 188"
                                 }
                             },
                             {
@@ -40254,7 +40198,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Decay Power",
-                                    "type": "knob-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40265,28 +40209,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Decay Power]/Parameter 1916"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 917"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1916"
+                                            "value": "WithName[Decay Power]/Parameter 917"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "752 370 184 188"
                                 }
                             },
                             {
@@ -40294,7 +40227,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Release Power",
-                                    "type": "knob-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40305,28 +40238,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Release Power]/Parameter 1917"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 918"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1917"
+                                            "value": "WithName[Release Power]/Parameter 918"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 370 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "968 370 184 188"
                                 }
                             }
                         ]
@@ -40483,74 +40405,6 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "MAIN",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-bdbab56f39f2acc7-on.png",
-                                        "offImage": "nav-bdbab56f39f2acc7-off.png",
-                                        "buttonId": 0,
-                                        "numButtonsInGroup": 8,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1959"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "988 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "MORE",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-bd5420dd897c3da2-on.png",
-                                        "offImage": "nav-bd5420dd897c3da2-off.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 8,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1959"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "1120 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "Attack",
                                     "type": "home-fader-env",
                                     "data": {
@@ -40576,15 +40430,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "129 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "212 102 184 188"
                                 }
                             },
                             {
@@ -40592,7 +40443,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Hold",
-                                    "type": "home-fader-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40616,15 +40467,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "547 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "104 370 184 188"
                                 }
                             },
                             {
@@ -40656,15 +40504,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "965 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "428 102 184 188"
                                 }
                             },
                             {
@@ -40696,15 +40541,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "444 370 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "644 102 184 188"
                                 }
                             },
                             {
@@ -40736,15 +40578,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "660 370 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "860 102 184 188"
                                 }
                             },
                             {
@@ -40752,7 +40591,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Delay",
-                                    "type": "fader-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40763,28 +40602,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Delay]/Parameter 1914"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 910"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1914"
+                                            "value": "WithName[Delay]/Parameter 910"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "320 370 184 188"
                                 }
                             },
                             {
@@ -40792,7 +40620,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Attack Power",
-                                    "type": "bipolar-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40803,28 +40631,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Attack Power]/Parameter 1915"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 916"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1915"
+                                            "value": "WithName[Attack Power]/Parameter 916"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "442 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "536 370 184 188"
                                 }
                             },
                             {
@@ -40832,7 +40649,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Decay Power",
-                                    "type": "knob-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40843,28 +40660,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Decay Power]/Parameter 1916"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 917"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1916"
+                                            "value": "WithName[Decay Power]/Parameter 917"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "752 370 184 188"
                                 }
                             },
                             {
@@ -40872,7 +40678,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Release Power",
-                                    "type": "knob-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -40883,28 +40689,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Release Power]/Parameter 1917"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 918"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1917"
+                                            "value": "WithName[Release Power]/Parameter 918"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 370 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "968 370 184 188"
                                 }
                             }
                         ]
@@ -41061,74 +40856,6 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "MAIN",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-bdbab56f39f2acc7-on.png",
-                                        "offImage": "nav-bdbab56f39f2acc7-off.png",
-                                        "buttonId": 0,
-                                        "numButtonsInGroup": 8,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1959"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "988 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "MORE",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-bd5420dd897c3da2-on.png",
-                                        "offImage": "nav-bd5420dd897c3da2-off.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 8,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1959"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "1120 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "Attack",
                                     "type": "home-fader-env",
                                     "data": {
@@ -41154,15 +40881,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "129 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "212 102 184 188"
                                 }
                             },
                             {
@@ -41170,7 +40894,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Hold",
-                                    "type": "home-fader-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41194,15 +40918,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "547 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "104 370 184 188"
                                 }
                             },
                             {
@@ -41234,15 +40955,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "965 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "428 102 184 188"
                                 }
                             },
                             {
@@ -41274,15 +40992,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "444 370 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "644 102 184 188"
                                 }
                             },
                             {
@@ -41314,15 +41029,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "660 370 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "860 102 184 188"
                                 }
                             },
                             {
@@ -41330,7 +41042,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Delay",
-                                    "type": "fader-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41341,28 +41053,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Delay]/Parameter 1914"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 910"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1914"
+                                            "value": "WithName[Delay]/Parameter 910"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "320 370 184 188"
                                 }
                             },
                             {
@@ -41370,7 +41071,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Attack Power",
-                                    "type": "bipolar-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41381,28 +41082,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Attack Power]/Parameter 1915"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 916"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1915"
+                                            "value": "WithName[Attack Power]/Parameter 916"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "442 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "536 370 184 188"
                                 }
                             },
                             {
@@ -41410,7 +41100,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Decay Power",
-                                    "type": "knob-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41421,28 +41111,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Decay Power]/Parameter 1916"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 917"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1916"
+                                            "value": "WithName[Decay Power]/Parameter 917"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "752 370 184 188"
                                 }
                             },
                             {
@@ -41450,7 +41129,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Release Power",
-                                    "type": "knob-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41461,28 +41140,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Release Power]/Parameter 1917"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 918"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1917"
+                                            "value": "WithName[Release Power]/Parameter 918"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 370 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "968 370 184 188"
                                 }
                             }
                         ]
@@ -41639,74 +41307,6 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "MAIN",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-bdbab56f39f2acc7-on.png",
-                                        "offImage": "nav-bdbab56f39f2acc7-off.png",
-                                        "buttonId": 0,
-                                        "numButtonsInGroup": 8,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1959"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "988 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "MORE",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-bd5420dd897c3da2-on.png",
-                                        "offImage": "nav-bd5420dd897c3da2-off.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 8,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1959"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "1120 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "Attack",
                                     "type": "home-fader-env",
                                     "data": {
@@ -41732,15 +41332,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "129 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "212 102 184 188"
                                 }
                             },
                             {
@@ -41748,7 +41345,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Hold",
-                                    "type": "home-fader-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41772,15 +41369,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "547 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "104 370 184 188"
                                 }
                             },
                             {
@@ -41812,15 +41406,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "965 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "428 102 184 188"
                                 }
                             },
                             {
@@ -41852,15 +41443,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "444 370 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "644 102 184 188"
                                 }
                             },
                             {
@@ -41892,15 +41480,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "660 370 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "860 102 184 188"
                                 }
                             },
                             {
@@ -41908,7 +41493,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Delay",
-                                    "type": "fader-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41919,28 +41504,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Delay]/Parameter 1914"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 910"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1914"
+                                            "value": "WithName[Delay]/Parameter 910"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "320 370 184 188"
                                 }
                             },
                             {
@@ -41948,7 +41522,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Attack Power",
-                                    "type": "bipolar-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41959,28 +41533,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Attack Power]/Parameter 1915"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 916"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1915"
+                                            "value": "WithName[Attack Power]/Parameter 916"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "442 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "536 370 184 188"
                                 }
                             },
                             {
@@ -41988,7 +41551,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Decay Power",
-                                    "type": "knob-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -41999,28 +41562,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Decay Power]/Parameter 1916"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 917"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1916"
+                                            "value": "WithName[Decay Power]/Parameter 917"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "752 370 184 188"
                                 }
                             },
                             {
@@ -42028,7 +41580,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Release Power",
-                                    "type": "knob-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -42039,28 +41591,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Release Power]/Parameter 1917"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 918"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1917"
+                                            "value": "WithName[Release Power]/Parameter 918"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 370 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "968 370 184 188"
                                 }
                             }
                         ]
@@ -42217,74 +41758,6 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "MAIN",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-bdbab56f39f2acc7-on.png",
-                                        "offImage": "nav-bdbab56f39f2acc7-off.png",
-                                        "buttonId": 0,
-                                        "numButtonsInGroup": 8,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1959"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "988 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "MORE",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-bd5420dd897c3da2-on.png",
-                                        "offImage": "nav-bd5420dd897c3da2-off.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 8,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1959"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "1120 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "Attack",
                                     "type": "home-fader-env",
                                     "data": {
@@ -42310,15 +41783,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "129 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "212 102 184 188"
                                 }
                             },
                             {
@@ -42326,7 +41796,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Hold",
-                                    "type": "home-fader-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -42350,15 +41820,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "547 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "104 370 184 188"
                                 }
                             },
                             {
@@ -42390,15 +41857,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "965 102 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "428 102 184 188"
                                 }
                             },
                             {
@@ -42430,15 +41894,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "444 370 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "644 102 184 188"
                                 }
                             },
                             {
@@ -42470,15 +41931,12 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "660 370 184 188",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1959"
-                                    ]
+                                    "bounds": "860 102 184 188"
                                 }
                             },
                             {
@@ -42486,7 +41944,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Delay",
-                                    "type": "fader-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -42497,28 +41955,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Delay]/Parameter 1914"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 910"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1914"
+                                            "value": "WithName[Delay]/Parameter 910"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "320 370 184 188"
                                 }
                             },
                             {
@@ -42526,7 +41973,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Attack Power",
-                                    "type": "bipolar-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -42537,28 +41984,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Attack Power]/Parameter 1915"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 916"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1915"
+                                            "value": "WithName[Attack Power]/Parameter 916"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "442 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "536 370 184 188"
                                 }
                             },
                             {
@@ -42566,7 +42002,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Decay Power",
-                                    "type": "knob-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -42577,28 +42013,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Decay Power]/Parameter 1916"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 917"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1916"
+                                            "value": "WithName[Decay Power]/Parameter 917"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 102 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "752 370 184 188"
                                 }
                             },
                             {
@@ -42606,7 +42031,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Release Power",
-                                    "type": "knob-env",
+                                    "type": "env-mini-knob",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -42617,28 +42042,17 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Release Power]/Parameter 1917"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 918"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1917"
+                                            "value": "WithName[Release Power]/Parameter 918"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 370 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1959"
-                                    ]
+                                    "bounds": "968 370 184 188"
                                 }
                             }
                         ]

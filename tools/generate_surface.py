@@ -335,6 +335,14 @@ for color in COLORS:
         actions=g.control_actions('bipolar overlay' if role=='bipolar' else 'value overlay') if role!='toggle' else [g.action('Mouse Down','Q-Link','Data','')]
         definitions.append(g.obj(('key','home-'+role+'-'+color),('value',g.component_definition(actions,children,'00000000'))))
 
+# The second ENV row uses smaller touch-only rotary controls. Their Data handle
+# stays on the underlying parameter rather than consuming an AHDSR Q-Link slot.
+mini_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),'0 0 184 188','No','Show','WhenFocussed'),
+    ent('name','Label',g.label_data('Name',TEXT,20,'horizontallyCentred verticallyCentred'),(0,0,184,28)),
+    ent('knob','Knob',g.knob_filmstrip_data(f'large-env-knob{DEF_SUFFIX}.png',127,'Vertical'),(60,34,64,64)),
+    ent('value','Label',g.label_data('Value',COLORS['env'],22,'horizontallyCentred verticallyCentred'),(0,112,184,36))]
+definitions.append(g.obj(('key','env-mini-knob'),('value',g.component_definition(g.control_actions('value overlay'),mini_children,'00000000'))))
+
 def parameter(name):return params[index(name)]
 
 # Q-Link frame (0.3.22, user request): a thin outline around the four controls of the
@@ -390,7 +398,7 @@ def page_nav(page):
         own=group_pages(VIEWS[page]['group']);return f"Group {VIEWS[page]['group']} Page",own.index(page),len(own)
     return 'UI Page',page,len(VIEWS)
 def slot_data(title,name,slot):return [('Data','WithName['+title+']/'+handle((f'Group {GROUP_SLOT} Slot' if GROUP_SLOT is not None else 'UI Control')+f' {slot+1}')),('Target',handle(name))]
-def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,width=None,narrow=False,small=False):
+def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,width=None,narrow=False,small=False,mini=False):
     p=parameter(name);choices=p.get('choices',[])
     if p['kind']=='bool':role='toggle'
     elif len(choices)>1:role='menu'
@@ -419,6 +427,7 @@ def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,widt
         elif name.startswith('filter_') or name in ['Home Cutoff','Home Resonance']:color='fx'
         elif name.startswith('macro_'):color='mod'
         key='home-'+role+'-'+color
+    if mini:key='env-mini-knob'
     if narrow:
         # 0.3.34: the wave frame cell is narrower than a slot (the table knob shares
         # the row), so it uses its own definition with a trimmed readout box.
@@ -430,7 +439,7 @@ def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,widt
         assert color=='osc',(name,role)
         key='knob-osc-small-bipolar' if role=='bipolar' else 'knob-osc-small'
     data=slot_data(title,name,slot) if slot is not None and role in ['knob','bipolar','fader'] else [('Data','WithName['+title+']/'+handle(name))]
-    return g.entry(title,key,{'version':1,'handleName':'Data'},f'{x} {y} '+('184 188' if compact else f'{width or SLOT_W} {SLOT_H}'),'Yes','Hide' if visible else 'Show','Always',data+([('Menu',handle(name))] if role=='menu' else []),invalidating=visible)
+    return g.entry(title,key,{'version':1,'handleName':'Data'},f'{x} {y} '+('184 188' if compact or mini else f'{width or SLOT_W} {SLOT_H}'),'Yes','Hide' if visible else 'Show','Always',data+([('Menu',handle(name))] if role=='menu' else []),invalidating=visible)
 
 def home_browser(children):
     # The Force is wider: the browser panel moves left and gains the space.
@@ -465,14 +474,14 @@ def pretty(k):
     words=k.replace('_',' ').replace('spectral morph','spectral').replace('distortion','warp').replace('unison voices','unison').replace('keytrack transpose','key transpose').replace('keytrack tune','key tune').replace('detune range','detune scale')
     return words.title()
 from surface_spec import VIEWS,GROUPS,TARGET_GROUPS,write_header
-# Force ENV pages put the five routine AHDSR controls together. Delay and the
-# three curve powers stay in a secondary section. The MPC keeps its current map.
+# The Force ENV page shows all controls together: four ADSR faders above, then
+# Hold, Delay and the three curve powers as small knobs. Q-Links target AHDSR.
+# The MPC keeps its current page and Q-Link map.
 if FORCE:
     for view in VIEWS:
         if view['group']==3:
             view['sections']=[
-                {'title':'MAIN','items':['Env attack','Env hold','Env decay','Env sustain','Env release']},
-                {'title':'MORE','items':['Env delay','Env attack_power','Env decay_power','Env release_power']},
+                {'title':'ENVELOPE','items':['Env attack','Env hold','Env decay','Env sustain','Env release','Env delay','Env attack_power','Env decay_power','Env release_power']},
             ]
 # A section button names its tab as group*8+section, so eight sections per page
 # is the space one tab owns.
@@ -918,12 +927,14 @@ def cell_position(chart,section,slot):
         row,col=divmod(slot,3);return col_x(col),152+row*132
     if chart in ['env','lfo','curve']:
         if chart=='env' and FORCE:
-            if section==0:
-                if slot<3:
-                    return col_x(slot)+(SLOT_W-184)//2,166
-                return 24+(SCREEN_RIGHT-2*184-48)//2+(slot-3)*216,ROW2
-            row,col=divmod(slot,3)
-            return col_x(col),166+(ROW2-166)*row
+            if slot in (0,2,3,4):
+                col=(0,2,3,4).index(slot)
+                start=(SCREEN_RIGHT-4*184-3*32)//2
+                return start+col*216,166
+            mini_slots=(1,5,6,7,8)
+            col=mini_slots.index(slot)
+            start=(SCREEN_RIGHT-5*184-4*32)//2
+            return start+col*216,434
         assert slot<3,(chart,slot)
         return col_x(slot),ROW2 if FORCE else 364
     if isinstance(chart,int) and section==0:
@@ -1081,6 +1092,8 @@ for i,view in enumerate(VIEWS):
                 # both pages never said which filter feeds which; these captions do.
                 if name=='filter_1_filter_input':caption='INPUT F2'
                 elif name=='filter_2_filter_input':caption='INPUT F1'
+                envelope_force=FORCE and chart=='env'
+                qlink_slot=slot if not envelope_force or slot<5 else None
                 if chart=='effects' and section==0:
                     row,col=divmod(slot,3);caption=name[:-3].replace('_',' ').title()
                     cell=g.entry(caption,'effect-toggle',{'version':1,'handleName':'Data'},f'{col_x(col)} {152+row*132} {SLOT_W} 112','Yes','Hide','Always',[('Data','WithName['+caption+']/'+handle(name))],invalidating=sec_show(section))
@@ -1090,8 +1103,9 @@ for i,view in enumerate(VIEWS):
                         if name in ['Voices','Home Attack','Home Release']:control_color='env'
                         elif name.startswith('filter_') or name in ['Home Cutoff','Home Resonance','Home Filter']:control_color='fx'
                         elif name.startswith('macro_'):control_color='mod'
-                    cell=control(name,caption,x,y,control_color,visible=sec_show(section),slot=slot,width=WAVE_SLOT_W if narrow else (SMALL_W if small else None),narrow=narrow,small=small,compact=FORCE and chart=='env' and section==0)
-                dict(dict(cell)['handle remapping'])['map'].append(g.obj(('key','QTarget'),('value',handle(f'Group {GROUP_SLOT} Slot {slot+1}' if GROUP_SLOT is not None else f'UI Control {slot+1}'))))
+                    cell=control(name,caption,x,y,control_color,visible=sec_show(section),slot=qlink_slot,width=WAVE_SLOT_W if narrow else (SMALL_W if small else None),narrow=narrow,small=small,compact=envelope_force and slot in (0,2,3,4),mini=envelope_force and slot in (1,5,6,7,8))
+                if qlink_slot is not None:
+                    dict(dict(cell)['handle remapping'])['map'].append(g.obj(('key','QTarget'),('value',handle(f'Group {GROUP_SLOT} Slot {qlink_slot+1}' if GROUP_SLOT is not None else f'UI Control {qlink_slot+1}'))))
                 cells.append(cell)
             # Frames first: they lie under the controls and take no touch. The Force
             # has eight Q-Links in two banks, so its knobs address the eight visible
@@ -1173,8 +1187,9 @@ if FORCE:
         # The Force has eight knobs, and the schema requires all sixteen keys:
         # with Row its first bank is Q-Links 1..8, the second bank stays unassigned.
         bank=groups[0]
-        gm={f'Q-Link {slot+1}':index(f'Group {bank} Slot {slot+1}') for slot in range(8)}
-        gm.update({f'Q-Link {slot+1}':-1 for slot in range(8,16)})
+        qlink_count=5 if tab_name=='ENV' else 8
+        gm={f'Q-Link {slot+1}':index(f'Group {bank} Slot {slot+1}') for slot in range(qlink_count)}
+        gm.update({f'Q-Link {slot+1}':-1 for slot in range(qlink_count,16)})
         maps.append({'Tab':t+1,'SubTab':1,'Bank Direction':'Row','Q-Links':gm})
 else:maps=[{'Tab':1,'SubTab':1,'Bank Direction':'RowTopDown','Q-Links':q}]
 replacements=[{'key':'Parameter '+str(p['index']),'value':p['choices']} for p in params if p['name']!='Full Engine' and len(p.get('choices',[]))>1]
