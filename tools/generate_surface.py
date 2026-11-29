@@ -567,6 +567,17 @@ def nav_button(text,x,y,w,h,param,value=1,count=1,color='osc',focus=True,steady=
     # looked switched on, then disabled). Both states now use the same neutral image.
     data={'version':2,'onImage':f'nav-{key}-{"off" if steady else "on"}.png','offImage':f'nav-{key}-off.png','buttonId':value,'numButtonsInGroup':count,'handleName':handle(param),'gestureBehaviour':'Instant'}
     return ent(text[0] if isinstance(text,tuple) else text,'Button',data,(x,y,w,h),focus)
+def effect_checkbox(children,x,y,slot):
+    filename_on='fx-checkbox-on-f.png';filename_off='fx-checkbox-off-f.png'
+    data=g.button_data(filename_on,filename_off,1,1)
+    children.append(ent('Effect enabled','Button',data,(x,y,30,30),remap=[('Data',handle(f'Effect Enabled {slot+1}'))]))
+def make_effect_checkbox_images():
+    for filename,checked in [('fx-checkbox-off-f.png',False),('fx-checkbox-on-f.png',True)]:
+        image=Image.new('RGBA',(30,30),'#222531');draw=ImageDraw.Draw(image)
+        accent='#'+COLORS['fx'][2:]
+        draw.rounded_rectangle((2,2,27,27),radius=5,fill=accent if checked else '#222531',outline=accent if checked else '#596071',width=2)
+        if checked:draw.line((7,15,12,20,23,9),fill='#181a23',width=3,joint='curve')
+        image.save(skin/filename)
 def dice_tile(w,h,pressed):
     # The random command is the only LIBRARY button that reads better as a glyph than
     # as a word: a die with pips, same frame and colours as every nav button. Pressed
@@ -1139,17 +1150,31 @@ for i,view in enumerate(VIEWS):
             # they are append-only parameters and must not enter SurfaceMap/Q-Link
             # slot discovery, which runs before late parameters are declared.
             if chart=='effects':
-                item_width=(SCREEN_RIGHT-64)//9
-                for position in range(9):
-                    x=28+position*(item_width+4)
-                    children.append(nav_button(str(position+1),x,156,item_width,52,'Effect Position',position,9,'fx'))
-                    children.append(label('Effect name',(x,210,item_width,40),COLORS['fx'],18,value=f'FX Name {position+1}'))
-                children.append(label('MOVE SELECTED EFFECT',(28,322,SCREEN_RIGHT-56,28),MUTED,20))
-                move_width=min(300,(SCREEN_RIGHT-88)//2)
-                move_gap=16
-                move_x=(SCREEN_RIGHT-(move_width*2+move_gap))//2
-                children.append(nav_button('<',move_x,360,move_width,64,'Earlier',1,1,'fx'))
-                children.append(nav_button('>',move_x+move_width+move_gap,360,move_width,64,'Later',1,1,'fx'))
+                if FORCE:
+                    make_effect_checkbox_images()
+                    for position in range(9):
+                        y=156+position*37
+                        children.append(nav_button(str(position+1),32,y,58,32,'Effect Position',position,9,'fx'))
+                        effect_checkbox(children,112,y+1,position)
+                        children.append(label('Effect name',(176,y,780,32),COLORS['fx'],22,value=f'FX Name {position+1}'))
+                    children.append(label('MOVE SELECTED EFFECT',(32,490,SCREEN_RIGHT-64,22),MUTED,16))
+                    move_width=min(300,(SCREEN_RIGHT-88)//2)
+                    move_gap=16
+                    move_x=(SCREEN_RIGHT-(move_width*2+move_gap))//2
+                    children.append(nav_button('<',move_x,516,move_width,40,'Earlier',1,1,'fx'))
+                    children.append(nav_button('>',move_x+move_width+move_gap,516,move_width,40,'Later',1,1,'fx'))
+                else:
+                    item_width=(SCREEN_RIGHT-64)//9
+                    for position in range(9):
+                        x=28+position*(item_width+4)
+                        children.append(nav_button(str(position+1),x,156,item_width,52,'Effect Position',position,9,'fx'))
+                        children.append(label('Effect name',(x,210,item_width,40),COLORS['fx'],18,value=f'FX Name {position+1}'))
+                    children.append(label('MOVE SELECTED EFFECT',(28,322,SCREEN_RIGHT-56,28),MUTED,20))
+                    move_width=min(300,(SCREEN_RIGHT-88)//2)
+                    move_gap=16
+                    move_x=(SCREEN_RIGHT-(move_width*2+move_gap))//2
+                    children.append(nav_button('<',move_x,360,move_width,64,'Earlier',1,1,'fx'))
+                    children.append(nav_button('>',move_x+move_width+move_gap,360,move_width,64,'Later',1,1,'fx'))
 
         if isinstance(chart,int):
             add_table(children)

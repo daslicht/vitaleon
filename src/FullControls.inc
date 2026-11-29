@@ -62,6 +62,8 @@ inline void Vitaleon::createControls(){
     curveTarget_=addParam(mpc::choiceParam("curve_target","Curve Target",{"Selected LFO","Selected Route"}));
     effectSlot_=addParam(mpc::intParam("effect_slot","FX Position",1,9,1));
     const std::vector<std::string> effectChoices={"Chorus","Compressor","Delay","Distortion","EQ","Filter","Flanger","Phaser","Reverb"};
+    const char* effectIds[]={"chorus","compressor","delay","distortion","eq","filter_fx","flanger","phaser","reverb"};
+    for(int i=0;i<9;++i){effectSwitches_[size_t(i)]=controlIndex(std::string(effectIds[i])+"_on");}
     effectType_=addParam(mpc::choiceParam("effect_type","FX At Position",effectChoices));
     effectOrder_=controlIndex("effect_chain_order");mpeEnabled_=controlIndex("mpe_enabled");
     filterInput1_=controlIndex("filter_1_filter_input");filterInput2_=controlIndex("filter_2_filter_input");
@@ -168,6 +170,7 @@ inline void Vitaleon::createControls(){
     {auto p=mpc::intParam("effect_move","Effect Move",0,2,0);p.automatable=false;effectMove_=addParam(p);}
     for(int i=0;i<9;++i){const auto id="effect_name_"+std::to_string(i+1),name="FX Name "+std::to_string(i+1);auto p=mpc::choiceParam(id.c_str(),name.c_str(),effectChoices);p.automatable=false;effectNames_[size_t(i)]=addParam(p);}
     {auto p=mpc::intParam("effect_position","Effect Position",0,8,0);p.automatable=false;effectPosition_=addParam(p);}
+    for(int i=0;i<9;++i){const auto id="effect_enabled_"+std::to_string(i+1),name="Effect Enabled "+std::to_string(i+1);auto p=mpc::boolParam(id.c_str(),name.c_str(),false);p.automatable=false;effectEnabled_[size_t(i)]=addParam(p);}
     // The learned MIDI keys are settings of the plugin, not of the project (user report: a
     // new instance started with MIDI off). Read them once both parameters exist, so every
     // instance starts with the same remote controls.
@@ -217,7 +220,7 @@ inline void Vitaleon::refreshProxies(){
     for(const auto& bank:banks_){int sel=mpc::clamp(getInt(bank.selector)-1,0,int(bank.targets.size())-1);
         for(size_t i=0;i<bank.proxies.size();++i)publishNormalised(bank.proxies[i],getNormalised(bank.targets[sel][i]));}
     if(advancedSelector_>=0)publishNormalised(advancedValue_,getNormalised(advancedTargets_[getInt(advancedSelector_)]));
-    if(effectSlot_>=0){int order[9];vital::utils::decodeFloatToOrder(order,get(effectOrder_),9);publish(effectType_,float(order[mpc::clamp(getInt(effectSlot_)-1,0,8)]));for(int i=0;i<9;++i)publish(effectNames_[size_t(i)],float(order[i]));}
+    if(effectSlot_>=0){int order[9];vital::utils::decodeFloatToOrder(order,get(effectOrder_),9);publish(effectType_,float(order[mpc::clamp(getInt(effectSlot_)-1,0,8)]));for(int i=0;i<9;++i){publish(effectNames_[size_t(i)],float(order[i]));if(effectSwitches_[size_t(order[i])]>=0)publishNormalised(effectEnabled_[size_t(i)],getNormalised(effectSwitches_[size_t(order[i])]));}}
     if(effectPosition_>=0)publish(effectPosition_,float(mpc::clamp(getInt(effectSlot_)-1,0,8)));
     refreshNavigation();
     refreshRouting();
@@ -308,6 +311,12 @@ inline void Vitaleon::parameterChanged(int index,float plain){
     }
     listStep(index,plain);
     fxPlanDirty_.store(true,std::memory_order_relaxed);
+    for(int i=0;i<9;++i)if(index==effectEnabled_[size_t(i)]){
+        int order[9];vital::utils::decodeFloatToOrder(order,get(effectOrder_),9);
+        const int effect=order[i],target=effectSwitches_[size_t(effect)];
+        if(target>=0){set(target,plain);notifyHostParameterChanged(target);}
+        refreshProxies();browserDisplayDirty_.store(true,std::memory_order_relaxed);return;
+    }
     if(navigationChanged(index,plain)||tableChanged(index,plain)||sampleChanged(index,plain)||storageChanged(index))return;
     if(index==FullMode){publish(FullMode,1);return;}
     // The audio thread refreshes proxy readouts. Use the host callback's value,
@@ -416,6 +425,7 @@ inline void Vitaleon::parameterChanged(int index,float plain){
     // screen; sync it before the proxies fill the visible slots.
     syncSectionFromStrip();
     refreshProxies();
+    for(int i=0;i<9;++i)if(index==effectSwitches_[size_t(i)]){browserDisplayDirty_.store(true,std::memory_order_relaxed);break;}
     // A Track QControl writes the sound parameter directly. Keep the matching
     // screen slots current locally, without sending automation back to the host:
     // the Force can feed that echo into the mapped parameter after Note-On.

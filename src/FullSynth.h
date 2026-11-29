@@ -543,6 +543,8 @@ private:
     int advancedSelector_=-1,advancedValue_=-1;
     int curveTarget_=-1,effectSlot_=-1,effectType_=-1,effectOrder_=-1,effectEarlier_=-1,effectLater_=-1,effectMove_=-1,effectPosition_=-1,mpeEnabled_=-1,mpeLower_=-1,mpeUpper_=-1;
     std::array<int,9> effectNames_{{-1,-1,-1,-1,-1,-1,-1,-1,-1}};
+    std::array<int,9> effectSwitches_{{-1,-1,-1,-1,-1,-1,-1,-1,-1}};
+    std::array<int,9> effectEnabled_{{-1,-1,-1,-1,-1,-1,-1,-1,-1}};
     int filterInput1_=-1,filterInput2_=-1;
     std::array<int,16> rpnMsb_{},rpnLsb_{};
     std::array<float,16> memberBendRange_{};

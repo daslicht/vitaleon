@@ -12388,5 +12388,59 @@
   "index": 2064,
   "name": "Effect Position",
   "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2065,
+  "name": "Effect Enabled 1",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2066,
+  "name": "Effect Enabled 2",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2067,
+  "name": "Effect Enabled 3",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2068,
+  "name": "Effect Enabled 4",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2069,
+  "name": "Effect Enabled 5",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2070,
+  "name": "Effect Enabled 6",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2071,
+  "name": "Effect Enabled 7",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2072,
+  "name": "Effect Enabled 8",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2073,
+  "name": "Effect Enabled 9",
+  "value": 0.0
  }
 ]
