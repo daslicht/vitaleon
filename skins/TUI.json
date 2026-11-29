@@ -4335,6 +4335,67 @@
                     }
                 },
                 {
+                    "key": "osc-switch-fx",
+                    "value": {
+                        "version": 2,
+                        "actions": [
+                            {
+                                "version": 1,
+                                "onAction": "Mouse Down",
+                                "handler": "Q-Link",
+                                "handleName": "QTarget",
+                                "additionalData": ""
+                            }
+                        ],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": false,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "switch",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "small-fx-on.png",
+                                        "offImage": "small-fx-off.png",
+                                        "buttonId": 1,
+                                        "numButtonsInGroup": 1,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 120 52"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
                     "key": "value overlay",
                     "value": {
                         "version": 2,
@@ -40563,7 +40624,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 8 440 38"
+                                    "bounds": "160 8 440 38"
                                 }
                             },
                             {
@@ -40605,7 +40666,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 46 260 24"
+                                    "bounds": "160 46 200 24"
                                 }
                             },
                             {
@@ -40708,6 +40769,38 @@
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
                                     "bounds": "864 12 124 52"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Filter 1 on",
+                                    "type": "osc-switch-fx",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "WithName[Filter 1 On]/Parameter 137"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 12 120 52",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/0/32/Parameter 1864"
+                                    ]
                                 }
                             },
                             {
@@ -40835,7 +40928,7 @@
                                     "data": {
                                         "version": 1,
                                         "colour": "0",
-                                        "image": "qframe-316x164-fx.png"
+                                        "image": "qframe-320x168-fx.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -40848,36 +40941,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "352 288 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864",
-                                        "IndexedEnabling/1/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-fx.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "684 288 316 164",
+                                    "bounds": "682 286 320 168",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/32/Parameter 1864",
                                         "IndexedEnabling/1/4/Parameter 1882"
@@ -41039,42 +41103,6 @@
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
                                     "bounds": "24 292 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "On",
-                                    "type": "toggle-fx",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[On]/Parameter 137"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1869"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "356 292 308 156",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/32/Parameter 1864"
                                     ]
@@ -41804,7 +41832,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 8 440 38"
+                                    "bounds": "160 8 440 38"
                                 }
                             },
                             {
@@ -41846,7 +41874,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 46 260 24"
+                                    "bounds": "160 46 200 24"
                                 }
                             },
                             {
@@ -41949,6 +41977,38 @@
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
                                     "bounds": "864 12 124 52"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Filter 2 on",
+                                    "type": "osc-switch-fx",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "WithName[Filter 2 On]/Parameter 153"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 12 120 52",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/0/32/Parameter 1864"
+                                    ]
                                 }
                             },
                             {
@@ -42076,7 +42136,7 @@
                                     "data": {
                                         "version": 1,
                                         "colour": "0",
-                                        "image": "qframe-316x164-fx.png"
+                                        "image": "qframe-320x168-fx.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -42089,36 +42149,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "352 288 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864",
-                                        "IndexedEnabling/1/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-fx.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "684 288 316 164",
+                                    "bounds": "682 286 320 168",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/32/Parameter 1864",
                                         "IndexedEnabling/1/4/Parameter 1882"
@@ -42280,42 +42311,6 @@
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
                                     "bounds": "24 292 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "On",
-                                    "type": "toggle-fx",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[On]/Parameter 153"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1869"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "356 292 308 156",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/32/Parameter 1864"
                                     ]
@@ -112309,7 +112304,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 8 440 38"
+                                    "bounds": "160 8 440 38"
                                 }
                             },
                             {
@@ -112351,7 +112346,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 46 260 24"
+                                    "bounds": "160 46 200 24"
                                 }
                             },
                             {

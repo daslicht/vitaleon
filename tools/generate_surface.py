@@ -308,7 +308,7 @@ for color,accent in COLORS.items():
         definitions.append(g.obj(('key',role+'-'+color),('value',g.component_definition(actions,children,'00000000'))))
 # 0.3.34 (user request): the oscillator on/off switch left the SOUND grid for the free
 # band at the top left of the oscillator pages, where the page title used to be.
-for color in ['osc']:
+for color in ['osc','fx']:
     definitions.append(g.obj(('key','osc-switch-'+color),('value',g.component_definition(
         [g.action('Mouse Down','Q-Link','Data','')],
         [ent('switch','Button',g.button_data(f'small-{color}-on{DEF_SUFFIX}.png',f'small-{color}-off{DEF_SUFFIX}.png',1,1),(0,0,SWITCH_W,SWITCH_H))],'00000000'))))
@@ -1038,11 +1038,15 @@ for i,view in enumerate(VIEWS):
         # line only pushed the graph down.
         if view['group'] in [3,4]:
             children.append(label('ENVELOPE' if view['group']==3 else 'LFO',(24,72,296,38),TEXT,30))
+        elif view['group']==2:
+            children.append(label(title.upper(),(160,72,title_room,38),TEXT,30))
         elif view['group']!=1 and chart not in ['effects','home']:
             children.append(label(title.upper() if chart not in ['pickgroup','picktarget'] else 'CHOOSE TARGET',(24,72,title_room,38),TEXT,30))
         if view['group']!=1 and chart!='effects':
             if chart=='home':
                 children.append(label('VITALEON '+version,(SCREEN_RIGHT-204,72,180,24),MUTED,17,justification='right verticallyCentred'))
+            elif view['group']==2:
+                children.append(label('VITALEON '+version,(160,110,200,24),MUTED,17))
             else:
                 children.append(label('VITALEON '+version,(24,110,150 if view['group'] in [3,4] else (min(260,section_buttons[0][1]-32) if section_buttons else 260),24),MUTED,17))
         if view['group'] in [3,4]:
@@ -1111,6 +1115,11 @@ for i,view in enumerate(VIEWS):
                     # The switch is drawn in the header band, not in the SOUND grid.
                     children.append(conditional(ent('Oscillator on','osc-switch-'+color,{'version':1,'handleName':'Data'},
                         (24,76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName[Oscillator On]/'+handle(name))]),sec_show(0)))
+                    continue
+                if view['group']==2 and section==0 and name in ['filter_1_on','filter_2_on']:
+                    filter_name='Filter 1' if name=='filter_1_on' else 'Filter 2'
+                    children.append(conditional(ent(filter_name+' on','osc-switch-fx',{'version':1,'handleName':'Data'},
+                        (24,76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName['+filter_name+' On]/'+handle(name))]),sec_show(0)))
                     continue
                 x,y=cell_position(chart,section,slot)
                 home_width=((SCREEN_RIGHT-48-36)//4 if slot<4 else SLOT_W) if chart=='home' else None
@@ -1345,8 +1354,8 @@ for color,argb in COLORS.items():
         d.rounded_rectangle((2,2,133,69),radius=34,fill=rgb if state=='on' else '#454c61')
         x=100 if state=='on' else 36;d.ellipse((x-25,11,x+25,61),fill='#181a23' if state=='on' else '#edf0f7')
         img.save(skin/f'large-{color}-{state}.png')
-        if color=='osc':
-            # Only the oscillator switch is drawn at header size.
+        if color in ['osc','fx']:
+            # Oscillator and filter switches share the compact header size.
             small=Image.new('RGBA',(SWITCH_W,SWITCH_H));d=ImageDraw.Draw(small)
             d.rounded_rectangle((1,1,SWITCH_W-2,SWITCH_H-2),radius=(SWITCH_H-2)//2,fill=rgb if state=='on' else '#454c61')
             x=SWITCH_W-32 if state=='on' else 32;d.ellipse((x-19,8,x+19,SWITCH_H-8),fill='#181a23' if state=='on' else '#edf0f7')
@@ -1374,7 +1383,7 @@ if FORCE:
             variant(f'large-{color}-{state}.png',(TOGGLE_W,TOGGLE_H))
             variant(f'segment-choice-{color}-{state}.png',(SEG_W,SEG_H))
             variant(f'large-fx-{state}.png',(TOGGLE_W,TOGGLE_H))
-            if color=='osc':variant(f'small-{color}-{state}.png',(SWITCH_W,SWITCH_H))
+            if color in ['osc','fx']:variant(f'small-{color}-{state}.png',(SWITCH_W,SWITCH_H))
 (root/'surface-pages.json').write_text(json.dumps([{k:p[k] for k in ['family','sub','title','items','chart','color','subtitle','sections']} for p in pages],indent=2))
 strip=Image.new('RGBA',(1216,4*512))
 for frame in range(512):
