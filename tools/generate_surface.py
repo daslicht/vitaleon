@@ -163,8 +163,8 @@ def conditional(entry,handles):
     data['additionalInvalidatingHandles']=data.get('additionalInvalidatingHandles',[])+handles
     bounds[:]=list(data.items())
     return entry
-def label(text,bounds,color=TEXT,size=22,value=None):
-    return ent(text,'Label',g.label_data('Value' if value else 'Text',color,size,'left verticallyCentred',None if value else text),bounds,remap=[('Data',handle(value))] if value else [])
+def label(text,bounds,color=TEXT,size=22,value=None,justification='left verticallyCentred'):
+    return ent(text,'Label',g.label_data('Value' if value else 'Text',color,size,justification,None if value else text),bounds,remap=[('Data',handle(value))] if value else [])
 def rect(name,bounds,color):return ent(name,'Image',{'version':1,'colour':color,'image':''},bounds)
 def film(name,bounds,param,color,bank,bankparam):
     data={'version':2,'imageType':'FilmStrip','colour':'0','image':f'segment-{color}-{bank}.png','numFrames':256,'handleName':handle(param),'animated':False}
@@ -549,7 +549,7 @@ definitions.append(g.obj(('key','effect-toggle'),('value',g.component_definition
     ent('Effect state','Label',g.label_data('Value',COLORS['fx'],SLOT_FONT),(TOGGLE_W+8,28,SLOT_W-TOGGLE_W-8,52)),
 ],'00000000'))))
 pages=[]
-def nav_button(text,x,y,w,h,param,value=1,count=1,color='osc',focus=True,steady=False):
+def nav_button(text,x,y,w,h,param,value=1,count=1,color='osc',focus=True,steady=False,font_size=22):
     # Native-sized caption assets; no text widget ever covers a button.
     key=hashlib.sha256(f'{text}:{w}:{h}:{color}'.encode()).hexdigest()[:16]
     for state in ['off','on']:
@@ -557,7 +557,7 @@ def nav_button(text,x,y,w,h,param,value=1,count=1,color='osc',focus=True,steady=
         filename=f'nav-{key}-{state}.png'
         im=Image.new('RGBA',(w,h),'#373045' if state=='on' else '#222531');d=ImageDraw.Draw(im)
         d.rectangle((0,0,w-1,h-1),outline='#'+(COLORS[color] if state=='on' else LINE)[2:],width=2 if state=='on' else 1)
-        size=22;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
+        size=font_size;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
         while d.textlength(caption,font=font)>w-12 and size>13:size-=1;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
         assert d.textlength(caption,font=font)<=w-10,(caption,w)
         bb=d.textbbox((0,0),caption,font=font);d.text(((w-d.textlength(caption,font=font))/2,(h-(bb[3]-bb[1]))/2-bb[1]),caption,font=font,fill='#edf0f7');im.save(skin/filename)
@@ -1155,10 +1155,10 @@ for i,view in enumerate(VIEWS):
                     item_width=(SCREEN_RIGHT-64)//9
                     for position in range(9):
                         x=28+position*(item_width+4)
-                        selector_w=52
-                        children.append(nav_button(str(position+1),x+(item_width-selector_w)//2,220,selector_w,42,'Effect Position',position,9,'fx'))
+                        selector_w=84
+                        children.append(nav_button(str(position+1),x+(item_width-selector_w)//2,220,selector_w,42,'Effect Position',position,9,'fx',font_size=26))
                         effect_checkbox(children,x+(item_width-84)//2,278,position)
-                        children.append(label('Effect name',(x,372,item_width,38),COLORS['fx'],18,value=f'FX Name {position+1}'))
+                        children.append(label('Effect name',(x,372,item_width,38),COLORS['fx'],22,value=f'FX Name {position+1}',justification='horizontallyCentred verticallyCentred'))
                     children.append(label('MOVE SELECTED EFFECT',(32,530,SCREEN_RIGHT-64,22),MUTED,16))
                     move_width=min(300,(SCREEN_RIGHT-88)//2)
                     move_gap=16
