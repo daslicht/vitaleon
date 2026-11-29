@@ -1158,7 +1158,7 @@ for i,view in enumerate(VIEWS):
                         selector_w=84
                         children.append(nav_button(str(position+1),x+(item_width-selector_w)//2,220,selector_w,42,'Effect Position',position,9,'fx',font_size=26))
                         effect_checkbox(children,x+(item_width-84)//2,278,position)
-                        children.append(label('Effect name',(x,372,item_width,38),COLORS['fx'],22,value=f'FX Name {position+1}',justification='horizontallyCentred verticallyCentred'))
+                        children.append(label('Effect name',(x,372,item_width,38),COLORS['fx'],23,value=f'FX Name {position+1}',justification='horizontallyCentred verticallyCentred'))
                     children.append(label('MOVE SELECTED EFFECT',(32,530,SCREEN_RIGHT-64,22),MUTED,16))
                     move_width=min(300,(SCREEN_RIGHT-88)//2)
                     move_gap=16
