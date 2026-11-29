@@ -1033,9 +1033,9 @@ for i,view in enumerate(VIEWS):
         # line only pushed the graph down.
         if view['group'] in [3,4]:
             children.append(label('ENVELOPE' if view['group']==3 else 'LFO',(24,72,296,38),TEXT,30))
-        elif view['group']!=1:
+        elif view['group']!=1 and chart!='effects':
             children.append(label(title.upper() if chart not in ['pickgroup','picktarget'] else 'CHOOSE TARGET',(24,72,title_room,38),TEXT,30))
-        if view['group']!=1:
+        if view['group']!=1 and chart!='effects':
             children.append(label('VITALEON '+version,(24,110,150 if view['group'] in [3,4] else (min(260,section_buttons[0][1]-32) if section_buttons else 260),24),MUTED,17))
         if view['group'] in [3,4]:
             children.append(label('Selected module',(190,110,130,24),MUTED,20,value='Env Select' if view['group']==3 else 'LFO Select'))
@@ -1156,10 +1156,9 @@ for i,view in enumerate(VIEWS):
                     for position in range(9):
                         x=28+position*(item_width+4)
                         selector_w=84
-                        children.append(nav_button(str(position+1),x+(item_width-selector_w)//2,220,selector_w,42,'Effect Position',position,9,'fx',font_size=26))
-                        effect_checkbox(children,x+(item_width-84)//2,278,position)
-                        children.append(label('Effect name',(x,372,item_width,38),COLORS['fx'],23,value=f'FX Name {position+1}',justification='horizontallyCentred verticallyCentred'))
-                    children.append(label('MOVE SELECTED EFFECT',(32,530,SCREEN_RIGHT-64,22),MUTED,16))
+                        children.append(nav_button(str(position+1),x+(item_width-selector_w)//2,156,selector_w,42,'Effect Position',position,9,'fx',font_size=26))
+                        effect_checkbox(children,x+(item_width-84)//2,214,position)
+                        children.append(label('Effect name',(x,308,item_width,38),COLORS['fx'],23,value=f'FX Name {position+1}',justification='horizontallyCentred verticallyCentred'))
                     move_width=min(300,(SCREEN_RIGHT-88)//2)
                     move_gap=16
                     move_x=(SCREEN_RIGHT-(move_width*2+move_gap))//2

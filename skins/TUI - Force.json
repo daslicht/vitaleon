@@ -104387,90 +104387,6 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "EFFECTS OVERVIEW",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Roboto",
-                                                "style": "Regular",
-                                                "height": 30.0
-                                            },
-                                            "colour": "ffedf0f7",
-                                            "justification": "left verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Name",
-                                        "handleName": "BoundhandleName"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "WithName[EFFECTS OVERVIEW]/Parameter 0"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "24 8 440 38"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "VITALEON 0.3.34",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Roboto",
-                                                "style": "Regular",
-                                                "height": 17.0
-                                            },
-                                            "colour": "ffa0a7b7",
-                                            "justification": "left verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Name",
-                                        "handleName": "BoundhandleName"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "WithName[VITALEON 0.3.34]/Parameter 0"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "24 46 260 24"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "1",
                                     "type": "Button",
                                     "data": {
@@ -104498,7 +104414,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "52 156 84 42"
+                                    "bounds": "52 92 84 42"
                                 }
                             },
                             {
@@ -104532,7 +104448,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "52 214 84 84"
+                                    "bounds": "52 150 84 84"
                                 }
                             },
                             {
@@ -104574,7 +104490,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "28 308 132 38"
+                                    "bounds": "28 244 132 38"
                                 }
                             },
                             {
@@ -104608,7 +104524,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "188 156 84 42"
+                                    "bounds": "188 92 84 42"
                                 }
                             },
                             {
@@ -104642,7 +104558,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "188 214 84 84"
+                                    "bounds": "188 150 84 84"
                                 }
                             },
                             {
@@ -104684,7 +104600,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "164 308 132 38"
+                                    "bounds": "164 244 132 38"
                                 }
                             },
                             {
@@ -104718,7 +104634,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "324 156 84 42"
+                                    "bounds": "324 92 84 42"
                                 }
                             },
                             {
@@ -104752,7 +104668,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "324 214 84 84"
+                                    "bounds": "324 150 84 84"
                                 }
                             },
                             {
@@ -104794,7 +104710,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "300 308 132 38"
+                                    "bounds": "300 244 132 38"
                                 }
                             },
                             {
@@ -104828,7 +104744,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "460 156 84 42"
+                                    "bounds": "460 92 84 42"
                                 }
                             },
                             {
@@ -104862,7 +104778,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "460 214 84 84"
+                                    "bounds": "460 150 84 84"
                                 }
                             },
                             {
@@ -104904,7 +104820,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "436 308 132 38"
+                                    "bounds": "436 244 132 38"
                                 }
                             },
                             {
@@ -104938,7 +104854,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "596 156 84 42"
+                                    "bounds": "596 92 84 42"
                                 }
                             },
                             {
@@ -104972,7 +104888,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "596 214 84 84"
+                                    "bounds": "596 150 84 84"
                                 }
                             },
                             {
@@ -105014,7 +104930,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "572 308 132 38"
+                                    "bounds": "572 244 132 38"
                                 }
                             },
                             {
@@ -105048,7 +104964,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "732 156 84 42"
+                                    "bounds": "732 92 84 42"
                                 }
                             },
                             {
@@ -105082,7 +104998,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "732 214 84 84"
+                                    "bounds": "732 150 84 84"
                                 }
                             },
                             {
@@ -105124,7 +105040,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "708 308 132 38"
+                                    "bounds": "708 244 132 38"
                                 }
                             },
                             {
@@ -105158,7 +105074,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "868 156 84 42"
+                                    "bounds": "868 92 84 42"
                                 }
                             },
                             {
@@ -105192,7 +105108,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "868 214 84 84"
+                                    "bounds": "868 150 84 84"
                                 }
                             },
                             {
@@ -105234,7 +105150,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "844 308 132 38"
+                                    "bounds": "844 244 132 38"
                                 }
                             },
                             {
@@ -105268,7 +105184,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "1004 156 84 42"
+                                    "bounds": "1004 92 84 42"
                                 }
                             },
                             {
@@ -105302,7 +105218,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "1004 214 84 84"
+                                    "bounds": "1004 150 84 84"
                                 }
                             },
                             {
@@ -105344,7 +105260,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "980 308 132 38"
+                                    "bounds": "980 244 132 38"
                                 }
                             },
                             {
@@ -105378,7 +105294,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "1140 156 84 42"
+                                    "bounds": "1140 92 84 42"
                                 }
                             },
                             {
@@ -105412,7 +105328,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "1140 214 84 84"
+                                    "bounds": "1140 150 84 84"
                                 }
                             },
                             {
@@ -105454,49 +105370,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "1116 308 132 38"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "MOVE SELECTED EFFECT",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Roboto",
-                                                "style": "Regular",
-                                                "height": 16.0
-                                            },
-                                            "colour": "ffa0a7b7",
-                                            "justification": "left verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Name",
-                                        "handleName": "BoundhandleName"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "WithName[MOVE SELECTED EFFECT]/Parameter 0"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "32 466 1192 22"
+                                    "bounds": "1116 244 132 38"
                                 }
                             },
                             {
