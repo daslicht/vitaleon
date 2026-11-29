@@ -955,8 +955,7 @@ def cell_position(chart,section,slot):
         if slot<4:
             macro_w=(SCREEN_RIGHT-48-36)//4
             return 24+slot*(macro_w+12),166
-        pair_x=(SCREEN_RIGHT-2*SLOT_W-24)//2
-        return pair_x+(slot-4)*(SLOT_W+24),ROW2
+        return (SCREEN_RIGHT-SLOT_W)//2,ROW2
     if chart=='sample' and section==0:
         # 0.3.44: the sample picker owns the right column. The four remaining PLAY
         # controls sit in two columns left of it (slots 0 and 1 are the file and the
@@ -1039,10 +1038,13 @@ for i,view in enumerate(VIEWS):
         # line only pushed the graph down.
         if view['group'] in [3,4]:
             children.append(label('ENVELOPE' if view['group']==3 else 'LFO',(24,72,296,38),TEXT,30))
-        elif view['group']!=1 and chart!='effects':
+        elif view['group']!=1 and chart not in ['effects','home']:
             children.append(label(title.upper() if chart not in ['pickgroup','picktarget'] else 'CHOOSE TARGET',(24,72,title_room,38),TEXT,30))
         if view['group']!=1 and chart!='effects':
-            children.append(label('VITALEON '+version,(24,110,150 if view['group'] in [3,4] else (min(260,section_buttons[0][1]-32) if section_buttons else 260),24),MUTED,17))
+            if chart=='home':
+                children.append(label('VITALEON '+version,(SCREEN_RIGHT-204,72,180,24),MUTED,17,justification='right verticallyCentred'))
+            else:
+                children.append(label('VITALEON '+version,(24,110,150 if view['group'] in [3,4] else (min(260,section_buttons[0][1]-32) if section_buttons else 260),24),MUTED,17))
         if view['group'] in [3,4]:
             children.append(label('Selected module',(190,110,130,24),MUTED,20,value='Env Select' if view['group']==3 else 'LFO Select'))
         if chart=='home':
@@ -1140,8 +1142,7 @@ for i,view in enumerate(VIEWS):
                 else:
                     control_color=color
                     if chart=='home':
-                        if name=='Voices':control_color='env'
-                        elif name.startswith('macro_'):control_color='mod'
+                        if name.startswith('macro_'):control_color='mod'
                     cell=control(name,caption,x,y,control_color,visible=sec_show(section),slot=qlink_slot,width=home_width if home_width else (WAVE_SLOT_W if narrow else (SMALL_W if small else None)),narrow=narrow,small=small,compact=envelope_force and slot in (0,2,3,4),mini=envelope_force and slot in (1,5,6,7,8),tall=envelope_force and slot in (0,2,3,4))
                 if qlink_slot is not None:
                     dict(dict(cell)['handle remapping'])['map'].append(g.obj(('key','QTarget'),('value',handle(f'Group {GROUP_SLOT} Slot {qlink_slot+1}' if GROUP_SLOT is not None else f'UI Control {qlink_slot+1}'))))

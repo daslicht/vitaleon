@@ -8675,48 +8675,6 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "HOME",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Roboto",
-                                                "style": "Regular",
-                                                "height": 30.0
-                                            },
-                                            "colour": "ffedf0f7",
-                                            "justification": "left verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Name",
-                                        "handleName": "BoundhandleName"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "WithName[HOME]/Parameter 0"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "24 8 440 38"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "VITALEON 0.3.34",
                                     "type": "Label",
                                     "data": {
@@ -8730,7 +8688,7 @@
                                                 "height": 17.0
                                             },
                                             "colour": "ffa0a7b7",
-                                            "justification": "left verticallyCentred",
+                                            "justification": "right verticallyCentred",
                                             "case": "Original"
                                         },
                                         "type": "Name",
@@ -8752,7 +8710,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 46 260 24"
+                                    "bounds": "1052 8 180 24"
                                 }
                             },
                             {
@@ -9105,44 +9063,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "222 370 394 156"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Voices",
-                                    "type": "knob-env",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Voices]/Parameter 1889"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 0"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1889"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "640 370 394 156"
+                                    "bounds": "431 370 394 156"
                                 }
                             },
                             {
