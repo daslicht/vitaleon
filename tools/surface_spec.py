@@ -1,7 +1,7 @@
 """One navigation/parameter model shared by native UI generation and Q-Link DSP.
 
 Rule (user request 2026-11-13): every sound parameter appears exactly once.
-Intended exceptions only: the HOME > PLAY shortcuts and the HOME filter button,
+Intended exception: the HOME Master shortcut,
 the FX overview switches, the wave-frame slider under each oscillator graph,
 and the curve point editor shared by LFO and modulation-route curves.
 tools/check_duplicates.py enforces this."""
@@ -41,7 +41,7 @@ def sections(items,name='DETAILS',size=6,first='SOUND'):
         part=n//size
         result.append((name if part==1 else name+' '+str(part),items[n:n+size]))
     return result
-add(0,'Home','HOME',[('PLAY',['Home Master','Voices','Home Cutoff','Home Resonance','Home Attack','Home Release']),('PLAY 2',['Home Unison','Home Detune']),('MACROS',['macro_control_1','macro_control_2','macro_control_3','macro_control_4'])],chart='home')
+add(0,'Home','HOME',[('PLAY',['macro_control_1','macro_control_2','macro_control_3','macro_control_4','Home Master','Voices'])],chart='home')
 add(0,'Voices','VOICES',[('PLAY',['Voices','voice_priority','voice_override','legato','portamento_time','portamento_force']),('PLAY 2',['portamento_scale','portamento_slope']),('EXPRESSION',['velocity_track','pitch_bend_range','mpe_enabled','Lower MPE Members','Upper MPE Members','oversampling']),('EXPRESSION 2',['stereo_mode','stereo_routing'])],'env')
 add(0,'Advanced','ADVANCED',[('PARAMETERS',['Parameter','Value','Live Graphics'])])
 add(0,'Library','LIBRARY',[('BANKS',[])],chart='library')

@@ -3,7 +3,7 @@ import collections,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from surface_spec import VIEWS,GROUPS
-alias={'Home Master':'volume','Home Cutoff':'filter_1_cutoff','Home Resonance':'filter_1_resonance','Home Attack':'env_1_attack','Home Release':'env_1_release','Home Unison':'osc_1_unison_voices','Home Detune':'osc_1_unison_detune','Home Filter':'filter_1_on'}
+alias={'Home Master':'volume'}
 use=collections.defaultdict(list)
 for v in VIEWS:
     if v['group'] in (3,4) and v['member']>1:continue  # ENV/LFO pages share one proxy view

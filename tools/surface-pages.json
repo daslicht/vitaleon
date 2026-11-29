@@ -4,18 +4,12 @@
     "sub": 0,
     "title": "Home",
     "items": [
-      "Home Master",
-      "Voices",
-      "Home Cutoff",
-      "Home Resonance",
-      "Home Attack",
-      "Home Release",
-      "Home Unison",
-      "Home Detune",
       "macro_control_1",
       "macro_control_2",
       "macro_control_3",
-      "macro_control_4"
+      "macro_control_4",
+      "Home Master",
+      "Voices"
     ],
     "chart": "home",
     "color": "osc",
@@ -24,28 +18,12 @@
       {
         "title": "PLAY",
         "items": [
-          "Home Master",
-          "Voices",
-          "Home Cutoff",
-          "Home Resonance",
-          "Home Attack",
-          "Home Release"
-        ]
-      },
-      {
-        "title": "PLAY 2",
-        "items": [
-          "Home Unison",
-          "Home Detune"
-        ]
-      },
-      {
-        "title": "MACROS",
-        "items": [
           "macro_control_1",
           "macro_control_2",
           "macro_control_3",
-          "macro_control_4"
+          "macro_control_4",
+          "Home Master",
+          "Voices"
         ]
       }
     ]

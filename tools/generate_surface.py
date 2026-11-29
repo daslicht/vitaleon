@@ -951,6 +951,12 @@ def pick_targets(children):
 # content area, so a section carries at most six controls. The oscillator's
 # sound section shows its 16:9 graph in the first cell row and four controls.
 def cell_position(chart,section,slot):
+    if chart=='home':
+        if slot<4:
+            macro_w=(SCREEN_RIGHT-48-36)//4
+            return 24+slot*(macro_w+12),166
+        pair_x=(SCREEN_RIGHT-2*SLOT_W-24)//2
+        return pair_x+(slot-4)*(SLOT_W+24),ROW2
     if chart=='sample' and section==0:
         # 0.3.44: the sample picker owns the right column. The four remaining PLAY
         # controls sit in two columns left of it (slots 0 and 1 are the file and the
@@ -1040,7 +1046,6 @@ for i,view in enumerate(VIEWS):
         if view['group'] in [3,4]:
             children.append(label('Selected module',(190,110,130,24),MUTED,20,value='Env Select' if view['group']==3 else 'LFO Select'))
         if chart=='home':
-            children.append(nav_button(('FILTER 1 OFF','FILTER 1 ON'),700,76,296,52,'Home Filter',color='fx'))
             for part in range(4):children.append(label('Import status',(24+part*244,134,236,26),COLORS['mod'],18,value=f'display_load_text_{part}'))
         for section,(title_text,button_x,button_w) in enumerate(section_buttons):
             # The Force's native tab bar writes no page, so the section button itself
@@ -1106,6 +1111,7 @@ for i,view in enumerate(VIEWS):
                         (24,76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName[Oscillator On]/'+handle(name))]),sec_show(0)))
                     continue
                 x,y=cell_position(chart,section,slot)
+                home_width=((SCREEN_RIGHT-48-36)//4 if slot<4 else SLOT_W) if chart=='home' else None
                 # 0.3.34: the wave frame cell shares its row with the table knob.
                 narrow=isinstance(chart,int) and section==0 and slot==0
                 small=isinstance(chart,int) and section==0 and slot>0
@@ -1134,10 +1140,9 @@ for i,view in enumerate(VIEWS):
                 else:
                     control_color=color
                     if chart=='home':
-                        if name in ['Voices','Home Attack','Home Release']:control_color='env'
-                        elif name.startswith('filter_') or name in ['Home Cutoff','Home Resonance','Home Filter']:control_color='fx'
+                        if name=='Voices':control_color='env'
                         elif name.startswith('macro_'):control_color='mod'
-                    cell=control(name,caption,x,y,control_color,visible=sec_show(section),slot=qlink_slot,width=WAVE_SLOT_W if narrow else (SMALL_W if small else None),narrow=narrow,small=small,compact=envelope_force and slot in (0,2,3,4),mini=envelope_force and slot in (1,5,6,7,8),tall=envelope_force and slot in (0,2,3,4))
+                    cell=control(name,caption,x,y,control_color,visible=sec_show(section),slot=qlink_slot,width=home_width if home_width else (WAVE_SLOT_W if narrow else (SMALL_W if small else None)),narrow=narrow,small=small,compact=envelope_force and slot in (0,2,3,4),mini=envelope_force and slot in (1,5,6,7,8),tall=envelope_force and slot in (0,2,3,4))
                 if qlink_slot is not None:
                     dict(dict(cell)['handle remapping'])['map'].append(g.obj(('key','QTarget'),('value',handle(f'Group {GROUP_SLOT} Slot {qlink_slot+1}' if GROUP_SLOT is not None else f'UI Control {qlink_slot+1}'))))
                 cells.append(cell)
