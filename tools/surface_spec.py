@@ -67,7 +67,10 @@ for o in range(1,4):
 add(1,'Sample','SAMPLE',[('PLAY',['Sample File','sample_on','sample_level','sample_pan','sample_transpose','sample_tune']),('PLAY 2',['sample_loop','sample_bounce']),('ROUTING',['sample_keytrack','sample_random_phase','sample_destination','sample_transpose_quantize'])],chart='sample')
 for f in range(1,3):
     p=f'filter_{f}_';main=[p+k for k in ['cutoff','resonance','drive','mix','on','model','style','blend']]
-    add(2,f'Filter {f}',f'FILTER {f}',sections(main+[k for k in keys(p) if k not in main],'ROUTING'),'fx')
+    formant=[k for k in keys(p) if k.startswith(p+'formant_')]
+    routing=[k for k in keys(p) if k not in main and k!=p+'filter_input' and k not in formant and k!=p+'keytrack']
+    routing.append(p+'keytrack')
+    add(2,f'Filter {f}',f'FILTER {f}',[('SOUND',main[:6]),('ROUTING',main[6:]+routing),('ROUTING 2',formant)],'fx')
 for e in range(1,7):add(3,f'Envelope {e}',f'ENV {e}',[('ADSR',['Env attack','Env decay','Env sustain']),('TIME',['Env release','Env delay','Env hold']),('CURVE',['Env attack_power','Env decay_power','Env release_power'])],'env','env',e)
 for l in range(1,9):add(4,f'LFO {l}',f'LFO {l}',[('TIMING',['LFO frequency','LFO sync','LFO tempo']),('SYNC',['LFO sync_type','LFO phase','LFO stereo']),('DELAY',['LFO delay_time','LFO fade_time','LFO Shape']),('SHAPE',['LFO File','Smooth Curve','Point Count']),('POINT',['Point','Point Time','Point Level']),('POINT 2',['Point Curve','LFO smooth_mode','LFO smooth_time']),('KEYTRACK',['LFO keytrack_transpose','LFO keytrack_tune'])],'mod','lfo',l)
 effects=['distortion','chorus','flanger','phaser','delay','reverb','compressor','eq','filter_fx']

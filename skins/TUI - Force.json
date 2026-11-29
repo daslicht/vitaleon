@@ -37938,8 +37938,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "INPUT F2",
-                                    "type": "toggle-fx",
+                                    "name": "Key Track",
+                                    "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -37950,7 +37950,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[INPUT F2]/Parameter 128"
+                                            "value": "WithName[Key Track]/Parameter 1907"
+                                        },
+                                        {
+                                            "key": "Target",
+                                            "value": "Parameter 134"
                                         },
                                         {
                                             "key": "QTarget",
@@ -37986,91 +37990,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Formant Resonance]/Parameter 1908"
+                                            "value": "WithName[Formant Resonance]/Parameter 1904"
                                         },
                                         {
                                             "key": "Target",
                                             "value": "Parameter 129"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1908"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "442 370 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1958"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Formant Spread",
-                                    "type": "bipolar-fx",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Formant Spread]/Parameter 1909"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 130"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1909"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "860 370 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1958"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Formant Transpose",
-                                    "type": "bipolar-fx",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Formant Transpose]/Parameter 1904"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 131"
                                         },
                                         {
                                             "key": "QTarget",
@@ -38094,7 +38018,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Formant X",
+                                    "name": "Formant Spread",
                                     "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
@@ -38106,11 +38030,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Formant X]/Parameter 1905"
+                                            "value": "WithName[Formant Spread]/Parameter 1905"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 132"
+                                            "value": "Parameter 130"
                                         },
                                         {
                                             "key": "QTarget",
@@ -38134,7 +38058,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Formant Y",
+                                    "name": "Formant Transpose",
                                     "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
@@ -38146,11 +38070,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Formant Y]/Parameter 1906"
+                                            "value": "WithName[Formant Transpose]/Parameter 1906"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 133"
+                                            "value": "Parameter 131"
                                         },
                                         {
                                             "key": "QTarget",
@@ -38174,7 +38098,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Key Track",
+                                    "name": "Formant X",
                                     "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
@@ -38186,11 +38110,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Key Track]/Parameter 1907"
+                                            "value": "WithName[Formant X]/Parameter 1907"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 134"
+                                            "value": "Parameter 132"
                                         },
                                         {
                                             "key": "QTarget",
@@ -38205,6 +38129,46 @@
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
                                     "bounds": "24 370 394 156",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/2/8/Parameter 1958"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Formant Y",
+                                    "type": "bipolar-fx",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "WithName[Formant Y]/Parameter 1908"
+                                        },
+                                        {
+                                            "key": "Target",
+                                            "value": "Parameter 133"
+                                        },
+                                        {
+                                            "key": "QTarget",
+                                            "value": "Parameter 1908"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "442 370 394 156",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/2/8/Parameter 1958"
                                     ]
@@ -38780,8 +38744,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "INPUT F1",
-                                    "type": "toggle-fx",
+                                    "name": "Key Track",
+                                    "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -38792,7 +38756,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[INPUT F1]/Parameter 144"
+                                            "value": "WithName[Key Track]/Parameter 1907"
+                                        },
+                                        {
+                                            "key": "Target",
+                                            "value": "Parameter 150"
                                         },
                                         {
                                             "key": "QTarget",
@@ -38828,91 +38796,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Formant Resonance]/Parameter 1908"
+                                            "value": "WithName[Formant Resonance]/Parameter 1904"
                                         },
                                         {
                                             "key": "Target",
                                             "value": "Parameter 145"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1908"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "442 370 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1958"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Formant Spread",
-                                    "type": "bipolar-fx",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Formant Spread]/Parameter 1909"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 146"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1909"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "860 370 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1958"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Formant Transpose",
-                                    "type": "bipolar-fx",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Formant Transpose]/Parameter 1904"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 147"
                                         },
                                         {
                                             "key": "QTarget",
@@ -38936,7 +38824,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Formant X",
+                                    "name": "Formant Spread",
                                     "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
@@ -38948,11 +38836,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Formant X]/Parameter 1905"
+                                            "value": "WithName[Formant Spread]/Parameter 1905"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 148"
+                                            "value": "Parameter 146"
                                         },
                                         {
                                             "key": "QTarget",
@@ -38976,7 +38864,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Formant Y",
+                                    "name": "Formant Transpose",
                                     "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
@@ -38988,11 +38876,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Formant Y]/Parameter 1906"
+                                            "value": "WithName[Formant Transpose]/Parameter 1906"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 149"
+                                            "value": "Parameter 147"
                                         },
                                         {
                                             "key": "QTarget",
@@ -39016,7 +38904,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Key Track",
+                                    "name": "Formant X",
                                     "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
@@ -39028,11 +38916,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Key Track]/Parameter 1907"
+                                            "value": "WithName[Formant X]/Parameter 1907"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 150"
+                                            "value": "Parameter 148"
                                         },
                                         {
                                             "key": "QTarget",
@@ -39047,6 +38935,46 @@
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
                                     "bounds": "24 370 394 156",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/2/8/Parameter 1958"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Formant Y",
+                                    "type": "bipolar-fx",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "WithName[Formant Y]/Parameter 1908"
+                                        },
+                                        {
+                                            "key": "Target",
+                                            "value": "Parameter 149"
+                                        },
+                                        {
+                                            "key": "QTarget",
+                                            "value": "Parameter 1908"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "442 370 394 156",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/2/8/Parameter 1958"
                                     ]

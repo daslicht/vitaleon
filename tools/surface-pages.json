@@ -487,13 +487,12 @@
       "filter_1_style",
       "filter_1_blend",
       "filter_1_blend_transpose",
-      "filter_1_filter_input",
+      "filter_1_keytrack",
       "filter_1_formant_resonance",
       "filter_1_formant_spread",
       "filter_1_formant_transpose",
       "filter_1_formant_x",
-      "filter_1_formant_y",
-      "filter_1_keytrack"
+      "filter_1_formant_y"
     ],
     "chart": null,
     "color": "fx",
@@ -516,18 +515,17 @@
           "filter_1_style",
           "filter_1_blend",
           "filter_1_blend_transpose",
-          "filter_1_filter_input",
-          "filter_1_formant_resonance",
-          "filter_1_formant_spread"
+          "filter_1_keytrack"
         ]
       },
       {
         "title": "ROUTING 2",
         "items": [
+          "filter_1_formant_resonance",
+          "filter_1_formant_spread",
           "filter_1_formant_transpose",
           "filter_1_formant_x",
-          "filter_1_formant_y",
-          "filter_1_keytrack"
+          "filter_1_formant_y"
         ]
       }
     ]
@@ -546,13 +544,12 @@
       "filter_2_style",
       "filter_2_blend",
       "filter_2_blend_transpose",
-      "filter_2_filter_input",
+      "filter_2_keytrack",
       "filter_2_formant_resonance",
       "filter_2_formant_spread",
       "filter_2_formant_transpose",
       "filter_2_formant_x",
-      "filter_2_formant_y",
-      "filter_2_keytrack"
+      "filter_2_formant_y"
     ],
     "chart": null,
     "color": "fx",
@@ -575,18 +572,17 @@
           "filter_2_style",
           "filter_2_blend",
           "filter_2_blend_transpose",
-          "filter_2_filter_input",
-          "filter_2_formant_resonance",
-          "filter_2_formant_spread"
+          "filter_2_keytrack"
         ]
       },
       {
         "title": "ROUTING 2",
         "items": [
+          "filter_2_formant_resonance",
+          "filter_2_formant_spread",
           "filter_2_formant_transpose",
           "filter_2_formant_x",
-          "filter_2_formant_y",
-          "filter_2_keytrack"
+          "filter_2_formant_y"
         ]
       }
     ]

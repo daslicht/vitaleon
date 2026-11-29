@@ -8675,48 +8675,6 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "HOME",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Roboto",
-                                                "style": "Regular",
-                                                "height": 30.0
-                                            },
-                                            "colour": "ffedf0f7",
-                                            "justification": "left verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Name",
-                                        "handleName": "BoundhandleName"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "WithName[HOME]/Parameter 0"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "24 8 268 38"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "VITALEON 0.3.34",
                                     "type": "Label",
                                     "data": {
@@ -8730,7 +8688,7 @@
                                                 "height": 17.0
                                             },
                                             "colour": "ffa0a7b7",
-                                            "justification": "left verticallyCentred",
+                                            "justification": "right verticallyCentred",
                                             "case": "Original"
                                         },
                                         "type": "Name",
@@ -8752,41 +8710,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 46 260 24"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "FILTER 1 OFF",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-4a4c6fde1351e2cd-on.png",
-                                        "offImage": "nav-4a4c6fde1351e2cd-off.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 1,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1781"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "700 12 296 52"
+                                    "bounds": "796 8 180 24"
                                 }
                             },
                             {
@@ -8961,114 +8885,12 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "PLAY",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-78928d66cfca0a04-on.png",
-                                        "offImage": "nav-78928d66cfca0a04-off.png",
-                                        "buttonId": 0,
-                                        "numButtonsInGroup": 32,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1864"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "300 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "PLAY 2",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-217fb77747b3f5fb-on.png",
-                                        "offImage": "nav-217fb77747b3f5fb-off.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 32,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1864"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "432 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "MACROS",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "nav-3eee475b6cdd76c7-on.png",
-                                        "offImage": "nav-3eee475b6cdd76c7-off.png",
-                                        "buttonId": 2,
-                                        "numButtonsInGroup": 32,
-                                        "handleName": "BoundhandleName",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "Parameter 1864"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "564 12 124 52"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "Q-Link frame",
                                     "type": "Image",
                                     "data": {
                                         "version": 1,
                                         "colour": "0",
-                                        "image": "qframe-316x164-osc.png"
+                                        "image": "qframe-964x168-osc.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -9081,7 +8903,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "20 98 316 164",
+                                    "bounds": "18 96 964 168",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/32/Parameter 1864",
                                         "IndexedEnabling/0/4/Parameter 1882"
@@ -9097,7 +8919,7 @@
                                     "data": {
                                         "version": 1,
                                         "colour": "0",
-                                        "image": "qframe-316x164-osc.png"
+                                        "image": "qframe-320x168-osc.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -9110,620 +8932,10 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "352 98 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864",
-                                        "IndexedEnabling/0/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-osc.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "684 98 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864",
-                                        "IndexedEnabling/0/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-osc.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "20 288 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864",
-                                        "IndexedEnabling/0/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-osc.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "352 288 316 164",
+                                    "bounds": "340 286 320 168",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/32/Parameter 1864",
                                         "IndexedEnabling/1/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-osc.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "684 288 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864",
-                                        "IndexedEnabling/1/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Master",
-                                    "type": "fader-osc",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Master]/Parameter 1865"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 1774"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1865"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "24 102 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Voices",
-                                    "type": "knob-env",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Voices]/Parameter 1866"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 0"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1866"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "356 102 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Cutoff",
-                                    "type": "knob-fx",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Cutoff]/Parameter 1867"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 1775"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1867"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "688 102 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Resonance",
-                                    "type": "knob-fx",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Resonance]/Parameter 1868"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 1776"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1868"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "24 292 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Attack",
-                                    "type": "fader-env",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Attack]/Parameter 1869"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 1777"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1869"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "356 292 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Release",
-                                    "type": "fader-env",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Release]/Parameter 1870"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 1778"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1870"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "688 292 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-osc.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "20 98 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/32/Parameter 1864",
-                                        "IndexedEnabling/0/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-osc.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "352 98 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/32/Parameter 1864",
-                                        "IndexedEnabling/0/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Unison",
-                                    "type": "knob-osc",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Unison]/Parameter 1865"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 1779"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1865"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "24 102 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Detune",
-                                    "type": "knob-osc",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Detune]/Parameter 1866"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 1780"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1866"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "356 102 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-osc.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "20 98 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/2/32/Parameter 1864",
-                                        "IndexedEnabling/0/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-osc.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "352 98 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/2/32/Parameter 1864",
-                                        "IndexedEnabling/0/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-osc.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "684 98 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/2/32/Parameter 1864",
-                                        "IndexedEnabling/0/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-osc.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "20 288 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/2/32/Parameter 1864",
-                                        "IndexedEnabling/0/4/Parameter 1882"
                                     ]
                                 }
                             },
@@ -9761,9 +8973,9 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 102 308 156",
+                                    "bounds": "24 102 229 156",
                                     "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/2/32/Parameter 1864"
+                                        "IndexedEnabling/0/32/Parameter 1864"
                                     ]
                                 }
                             },
@@ -9801,9 +9013,9 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "356 102 308 156",
+                                    "bounds": "265 102 229 156",
                                     "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/2/32/Parameter 1864"
+                                        "IndexedEnabling/0/32/Parameter 1864"
                                     ]
                                 }
                             },
@@ -9841,9 +9053,9 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "688 102 308 156",
+                                    "bounds": "506 102 229 156",
                                     "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/2/32/Parameter 1864"
+                                        "IndexedEnabling/0/32/Parameter 1864"
                                     ]
                                 }
                             },
@@ -9881,9 +9093,49 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 292 308 156",
+                                    "bounds": "747 102 229 156",
                                     "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/2/32/Parameter 1864"
+                                        "IndexedEnabling/0/32/Parameter 1864"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Master",
+                                    "type": "fader-osc",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "WithName[Master]/Parameter 1869"
+                                        },
+                                        {
+                                            "key": "Target",
+                                            "value": "Parameter 1774"
+                                        },
+                                        {
+                                            "key": "QTarget",
+                                            "value": "Parameter 1869"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "346 292 308 156",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/0/32/Parameter 1864"
                                     ]
                                 }
                             },
@@ -41988,64 +41240,6 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-fx.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "352 288 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/32/Parameter 1864",
-                                        "IndexedEnabling/1/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-fx.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "684 288 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/32/Parameter 1864",
-                                        "IndexedEnabling/1/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "Style",
                                     "type": "menu-fx",
                                     "data": {
@@ -42166,8 +41360,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "INPUT F2",
-                                    "type": "toggle-fx",
+                                    "name": "Key Track",
+                                    "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -42178,7 +41372,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[INPUT F2]/Parameter 128"
+                                            "value": "WithName[Key Track]/Parameter 1868"
+                                        },
+                                        {
+                                            "key": "Target",
+                                            "value": "Parameter 134"
                                         },
                                         {
                                             "key": "QTarget",
@@ -42193,86 +41391,6 @@
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
                                     "bounds": "24 292 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Formant Resonance",
-                                    "type": "knob-fx",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Formant Resonance]/Parameter 1869"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 129"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1869"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "356 292 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Formant Spread",
-                                    "type": "bipolar-fx",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Formant Spread]/Parameter 1870"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 130"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1870"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "688 292 308 156",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/1/32/Parameter 1864"
                                     ]
@@ -42398,8 +41516,37 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Formant Transpose",
-                                    "type": "bipolar-fx",
+                                    "name": "Q-Link frame",
+                                    "type": "Image",
+                                    "data": {
+                                        "version": 1,
+                                        "colour": "0",
+                                        "image": "qframe-320x168-fx.png"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "350 286 320 168",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/2/32/Parameter 1864",
+                                        "IndexedEnabling/1/4/Parameter 1882"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Formant Resonance",
+                                    "type": "knob-fx",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -42410,11 +41557,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Formant Transpose]/Parameter 1865"
+                                            "value": "WithName[Formant Resonance]/Parameter 1865"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 131"
+                                            "value": "Parameter 129"
                                         },
                                         {
                                             "key": "QTarget",
@@ -42438,7 +41585,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Formant X",
+                                    "name": "Formant Spread",
                                     "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
@@ -42450,11 +41597,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Formant X]/Parameter 1866"
+                                            "value": "WithName[Formant Spread]/Parameter 1866"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 132"
+                                            "value": "Parameter 130"
                                         },
                                         {
                                             "key": "QTarget",
@@ -42478,7 +41625,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Formant Y",
+                                    "name": "Formant Transpose",
                                     "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
@@ -42490,11 +41637,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Formant Y]/Parameter 1867"
+                                            "value": "WithName[Formant Transpose]/Parameter 1867"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 133"
+                                            "value": "Parameter 131"
                                         },
                                         {
                                             "key": "QTarget",
@@ -42518,7 +41665,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Key Track",
+                                    "name": "Formant X",
                                     "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
@@ -42530,11 +41677,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Key Track]/Parameter 1868"
+                                            "value": "WithName[Formant X]/Parameter 1868"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 134"
+                                            "value": "Parameter 132"
                                         },
                                         {
                                             "key": "QTarget",
@@ -42549,6 +41696,46 @@
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
                                     "bounds": "24 292 308 156",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/2/32/Parameter 1864"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Formant Y",
+                                    "type": "bipolar-fx",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "WithName[Formant Y]/Parameter 1869"
+                                        },
+                                        {
+                                            "key": "Target",
+                                            "value": "Parameter 133"
+                                        },
+                                        {
+                                            "key": "QTarget",
+                                            "value": "Parameter 1869"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "356 292 308 156",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/2/32/Parameter 1864"
                                     ]
@@ -43294,64 +42481,6 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-fx.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "352 288 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/32/Parameter 1864",
-                                        "IndexedEnabling/1/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Q-Link frame",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 1,
-                                        "colour": "0",
-                                        "image": "qframe-316x164-fx.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "684 288 316 164",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/32/Parameter 1864",
-                                        "IndexedEnabling/1/4/Parameter 1882"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "Style",
                                     "type": "menu-fx",
                                     "data": {
@@ -43472,8 +42601,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "INPUT F1",
-                                    "type": "toggle-fx",
+                                    "name": "Key Track",
+                                    "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -43484,7 +42613,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[INPUT F1]/Parameter 144"
+                                            "value": "WithName[Key Track]/Parameter 1868"
+                                        },
+                                        {
+                                            "key": "Target",
+                                            "value": "Parameter 150"
                                         },
                                         {
                                             "key": "QTarget",
@@ -43499,86 +42632,6 @@
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
                                     "bounds": "24 292 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Formant Resonance",
-                                    "type": "knob-fx",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Formant Resonance]/Parameter 1869"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 145"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1869"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "356 292 308 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/32/Parameter 1864"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Formant Spread",
-                                    "type": "bipolar-fx",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Formant Spread]/Parameter 1870"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 146"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1870"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "688 292 308 156",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/1/32/Parameter 1864"
                                     ]
@@ -43704,8 +42757,37 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Formant Transpose",
-                                    "type": "bipolar-fx",
+                                    "name": "Q-Link frame",
+                                    "type": "Image",
+                                    "data": {
+                                        "version": 1,
+                                        "colour": "0",
+                                        "image": "qframe-320x168-fx.png"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "350 286 320 168",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/2/32/Parameter 1864",
+                                        "IndexedEnabling/1/4/Parameter 1882"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Formant Resonance",
+                                    "type": "knob-fx",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -43716,11 +42798,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Formant Transpose]/Parameter 1865"
+                                            "value": "WithName[Formant Resonance]/Parameter 1865"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 147"
+                                            "value": "Parameter 145"
                                         },
                                         {
                                             "key": "QTarget",
@@ -43744,7 +42826,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Formant X",
+                                    "name": "Formant Spread",
                                     "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
@@ -43756,11 +42838,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Formant X]/Parameter 1866"
+                                            "value": "WithName[Formant Spread]/Parameter 1866"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 148"
+                                            "value": "Parameter 146"
                                         },
                                         {
                                             "key": "QTarget",
@@ -43784,7 +42866,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Formant Y",
+                                    "name": "Formant Transpose",
                                     "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
@@ -43796,11 +42878,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Formant Y]/Parameter 1867"
+                                            "value": "WithName[Formant Transpose]/Parameter 1867"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 149"
+                                            "value": "Parameter 147"
                                         },
                                         {
                                             "key": "QTarget",
@@ -43824,7 +42906,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Key Track",
+                                    "name": "Formant X",
                                     "type": "bipolar-fx",
                                     "data": {
                                         "version": 1,
@@ -43836,11 +42918,11 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Key Track]/Parameter 1868"
+                                            "value": "WithName[Formant X]/Parameter 1868"
                                         },
                                         {
                                             "key": "Target",
-                                            "value": "Parameter 150"
+                                            "value": "Parameter 148"
                                         },
                                         {
                                             "key": "QTarget",
@@ -43855,6 +42937,46 @@
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
                                     "bounds": "24 292 308 156",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/2/32/Parameter 1864"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Formant Y",
+                                    "type": "bipolar-fx",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "WithName[Formant Y]/Parameter 1869"
+                                        },
+                                        {
+                                            "key": "Target",
+                                            "value": "Parameter 149"
+                                        },
+                                        {
+                                            "key": "QTarget",
+                                            "value": "Parameter 1869"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "356 292 308 156",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/2/32/Parameter 1864"
                                     ]
@@ -53244,90 +52366,6 @@
                         "ignoreMousePresses": false,
                         "disableCoarseDataWheel": false,
                         "componentsData": [
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "EFFECTS OVERVIEW",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Roboto",
-                                                "style": "Regular",
-                                                "height": 30.0
-                                            },
-                                            "colour": "ffedf0f7",
-                                            "justification": "left verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Name",
-                                        "handleName": "BoundhandleName"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "WithName[EFFECTS OVERVIEW]/Parameter 0"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "24 8 440 38"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "VITALEON 0.3.34",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Roboto",
-                                                "style": "Regular",
-                                                "height": 17.0
-                                            },
-                                            "colour": "ffa0a7b7",
-                                            "justification": "left verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Name",
-                                        "handleName": "BoundhandleName"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "BoundhandleName",
-                                            "value": "WithName[VITALEON 0.3.34]/Parameter 0"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "24 46 260 24"
-                                }
-                            },
                             {
                                 "version": 2,
                                 "componentData": {
