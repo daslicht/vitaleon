@@ -1115,9 +1115,11 @@ for i,view in enumerate(VIEWS):
                 elif name=='filter_2_filter_input':caption='INPUT F1'
                 envelope_force=FORCE and chart=='env'
                 qlink_slot=slot if not envelope_force or slot<5 else None
-                if chart=='effects' and section==0:
-                    row,col=divmod(slot,3);caption=name[:-3].replace('_',' ').title()
-                    cell=g.entry(caption,'effect-toggle',{'version':1,'handleName':'Data'},f'{col_x(col)} {152+row*132} {SLOT_W} 112','Yes','Hide','Always',[('Data','WithName['+caption+']/'+handle(name))],invalidating=sec_show(section))
+                if chart=='effects':
+                    # The FX overview's row-based order editor is drawn below.
+                    # Keep the effect switches in SurfaceMap for the existing
+                    # group Q-Link targets, but do not draw another grid here.
+                    continue
                 else:
                     control_color=color
                     if chart=='home':
@@ -1133,6 +1135,21 @@ for i,view in enumerate(VIEWS):
             # slots directly; a four-slot bank outline would only mislead there.
             if not FORCE:children.extend(qlink_frames(cells,section,color))
             children.extend(cells)
+            # These Force-only commands are deliberately direct skin buttons:
+            # they are append-only parameters and must not enter SurfaceMap/Q-Link
+            # slot discovery, which runs before late parameters are declared.
+            if chart=='effects':
+                item_width=(SCREEN_RIGHT-64)//9
+                for position in range(9):
+                    x=28+position*(item_width+4)
+                    children.append(nav_button(str(position+1),x,156,item_width,52,'Effect Position',position,9,'fx'))
+                    children.append(label('Effect name',(x,210,item_width,40),COLORS['fx'],18,value=f'FX Name {position+1}'))
+                children.append(label('MOVE SELECTED EFFECT',(28,322,SCREEN_RIGHT-56,28),MUTED,20))
+                move_width=min(300,(SCREEN_RIGHT-88)//2)
+                move_gap=16
+                move_x=(SCREEN_RIGHT-(move_width*2+move_gap))//2
+                children.append(nav_button('<',move_x,360,move_width,64,'Earlier',1,1,'fx'))
+                children.append(nav_button('>',move_x+move_width+move_gap,360,move_width,64,'Later',1,1,'fx'))
 
         if isinstance(chart,int):
             add_table(children)

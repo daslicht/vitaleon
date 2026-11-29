@@ -61,7 +61,8 @@ inline void Vitaleon::createControls(){
     advancedValue_=addParam(mpc::floatParam("advanced_value","Value",0,1,0));
     curveTarget_=addParam(mpc::choiceParam("curve_target","Curve Target",{"Selected LFO","Selected Route"}));
     effectSlot_=addParam(mpc::intParam("effect_slot","FX Position",1,9,1));
-    effectType_=addParam(mpc::choiceParam("effect_type","FX At Position",{"Chorus","Compressor","Delay","Distortion","EQ","Filter","Flanger","Phaser","Reverb"}));
+    const std::vector<std::string> effectChoices={"Chorus","Compressor","Delay","Distortion","EQ","Filter","Flanger","Phaser","Reverb"};
+    effectType_=addParam(mpc::choiceParam("effect_type","FX At Position",effectChoices));
     effectOrder_=controlIndex("effect_chain_order");mpeEnabled_=controlIndex("mpe_enabled");
     filterInput1_=controlIndex("filter_1_filter_input");filterInput2_=controlIndex("filter_2_filter_input");
     filterOn1_=controlIndex("filter_1_on");filterOn2_=controlIndex("filter_2_on");
@@ -160,6 +161,13 @@ inline void Vitaleon::createControls(){
     // plays parallel, so the page must show parallel as well.
     {auto p=mpc::boolParam("route_mode_f1f2","route_mode_f1f2",false);p.automatable=false;routeModeF1F2_=addParam(p);}
     {auto p=mpc::boolParam("route_mode_f2f1","route_mode_f2f1",false);p.automatable=false;routeModeF2F1_=addParam(p);}
+    // One-shot adjacent moves for the selected FX position. Appended so existing
+    // project parameter indices and the established FX Q-Link targets stay fixed.
+    {auto p=mpc::boolParam("effect_earlier","Earlier",false);p.automatable=false;effectEarlier_=addParam(p);}
+    {auto p=mpc::boolParam("effect_later","Later",false);p.automatable=false;effectLater_=addParam(p);}
+    {auto p=mpc::intParam("effect_move","Effect Move",0,2,0);p.automatable=false;effectMove_=addParam(p);}
+    for(int i=0;i<9;++i){const auto id="effect_name_"+std::to_string(i+1),name="FX Name "+std::to_string(i+1);auto p=mpc::choiceParam(id.c_str(),name.c_str(),effectChoices);p.automatable=false;effectNames_[size_t(i)]=addParam(p);}
+    {auto p=mpc::intParam("effect_position","Effect Position",0,8,0);p.automatable=false;effectPosition_=addParam(p);}
     // The learned MIDI keys are settings of the plugin, not of the project (user report: a
     // new instance started with MIDI off). Read them once both parameters exist, so every
     // instance starts with the same remote controls.
@@ -209,7 +217,8 @@ inline void Vitaleon::refreshProxies(){
     for(const auto& bank:banks_){int sel=mpc::clamp(getInt(bank.selector)-1,0,int(bank.targets.size())-1);
         for(size_t i=0;i<bank.proxies.size();++i)publishNormalised(bank.proxies[i],getNormalised(bank.targets[sel][i]));}
     if(advancedSelector_>=0)publishNormalised(advancedValue_,getNormalised(advancedTargets_[getInt(advancedSelector_)]));
-    if(effectSlot_>=0){int order[9];vital::utils::decodeFloatToOrder(order,get(effectOrder_),9);publish(effectType_,float(order[getInt(effectSlot_)-1]));}
+    if(effectSlot_>=0){int order[9];vital::utils::decodeFloatToOrder(order,get(effectOrder_),9);publish(effectType_,float(order[mpc::clamp(getInt(effectSlot_)-1,0,8)]));for(int i=0;i<9;++i)publish(effectNames_[size_t(i)],float(order[i]));}
+    if(effectPosition_>=0)publish(effectPosition_,float(mpc::clamp(getInt(effectSlot_)-1,0,8)));
     refreshNavigation();
     refreshRouting();
 }
@@ -372,13 +381,37 @@ inline void Vitaleon::parameterChanged(int index,float plain){
         return;
     }
     if(libraryChanged(index,plain))return;
+    if(index==effectPosition_){set(effectSlot_,float(mpc::clamp(int(std::lround(plain)),0,8)+1));refreshProxies();return;}
+    if(index==effectMove_||index==effectEarlier_||index==effectLater_){
+        const int direction=index==effectEarlier_?1:index==effectLater_?2:int(std::lround(plain));
+        const bool pressed=index==effectMove_?(direction==1||direction==2):(plain>0.5f);
+        publish(index,0);
+        if(pressed){
+            int order[9];vital::utils::decodeFloatToOrder(order,get(effectOrder_),9);
+            const int position=mpc::clamp(getInt(effectSlot_)-1,0,8);
+            const int adjacent=position+(direction==1?-1:1);
+            if(adjacent>=0&&adjacent<9){
+                std::swap(order[position],order[adjacent]);
+                set(effectOrder_,vital::utils::encodeOrderToFloat(order,9));
+                set(effectSlot_,float(adjacent+1));
+                publish(effectPosition_,float(adjacent));
+                publish(effectType_,float(order[adjacent]));
+                for(int i=0;i<9;++i)publish(effectNames_[size_t(i)],float(order[i]));
+            }
+        }
+        // The host can defer a re-entrant automate echo until the next MIDI event,
+        // leaving its momentary button highlighted in silence. Ask the service thread
+        // to redraw after this parameter callback has returned; it reads the reset 0.
+        browserDisplayDirty_.store(true,std::memory_order_relaxed);
+        return;
+    }
     for(const auto& b:banks_)for(size_t i=0;i<b.proxies.size();++i)if(index==b.proxies[i]){
         int sel=mpc::clamp(getInt(b.selector)-1,0,int(b.targets.size())-1);set(b.targets[sel][i],plain);
         // Target picker: choosing an entry (or NO TARGET) returns to the matrix page of that route.
         if(index==routeTargetProxy_&&uiPage_>=0&&(getInt(uiPage_)==pickTargetView_||getInt(uiPage_)==pickGroupView_))navigateTo(matrixView_,(getInt(routeSelect_)-1)/8);
         return;}
     if(index==advancedValue_){setNormalised(advancedTargets_[getInt(advancedSelector_)],plain);return;}
-    if(index==effectType_){int order[9];vital::utils::decodeFloatToOrder(order,get(effectOrder_),9);int position=getInt(effectSlot_)-1,target=int(std::lround(plain));for(int i=0;i<9;++i)if(order[i]==target){std::swap(order[i],order[position]);break;}set(effectOrder_,vital::utils::encodeOrderToFloat(order,9));return;}
+    if(index==effectType_){int order[9];vital::utils::decodeFloatToOrder(order,get(effectOrder_),9);int position=getInt(effectSlot_)-1,target=int(std::lround(plain));for(int i=0;i<9;++i)if(order[i]==target){std::swap(order[i],order[position]);break;}set(effectOrder_,vital::utils::encodeOrderToFloat(order,9));refreshProxies();for(int i=0;i<9;++i)notifyHostParameterChanged(effectNames_[size_t(i)]);return;}
     // A section button the host wrote without a callback is still the section on
     // screen; sync it before the proxies fill the visible slots.
     syncSectionFromStrip();

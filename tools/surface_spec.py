@@ -71,7 +71,7 @@ for f in range(1,3):
 for e in range(1,7):add(3,f'Envelope {e}',f'ENV {e}',[('ADSR',['Env attack','Env decay','Env sustain']),('TIME',['Env release','Env delay','Env hold']),('CURVE',['Env attack_power','Env decay_power','Env release_power'])],'env','env',e)
 for l in range(1,9):add(4,f'LFO {l}',f'LFO {l}',[('TIMING',['LFO frequency','LFO sync','LFO tempo']),('SYNC',['LFO sync_type','LFO phase','LFO stereo']),('DELAY',['LFO delay_time','LFO fade_time','LFO Shape']),('SHAPE',['LFO File','Smooth Curve','Point Count']),('POINT',['Point','Point Time','Point Level']),('POINT 2',['Point Curve','LFO smooth_mode','LFO smooth_time']),('KEYTRACK',['LFO keytrack_transpose','LFO keytrack_tune'])],'mod','lfo',l)
 effects=['distortion','chorus','flanger','phaser','delay','reverb','compressor','eq','filter_fx']
-add(5,'Effects overview','OVERVIEW',[('EFFECTS',[e+'_on' for e in effects]),('ORDER',['FX Position','FX At Position'])],'fx',chart='effects')
+add(5,'Effects overview','OVERVIEW',[('ORDER',[e+'_on' for e in effects])],'fx',chart='effects')
 for effect in effects:
     titles={'filter_fx':'FX FILTER','compressor':'COMP','distortion':'DISTORT'}
     k=keys(effect+'_');priority=[effect+'_'+x for x in ['on','dry_wet','mix','type','drive','frequency','feedback','decay_time','size','cutoff','resonance'] if effect+'_'+x in k]

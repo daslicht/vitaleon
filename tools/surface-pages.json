@@ -1534,16 +1534,14 @@
       "reverb_on",
       "compressor_on",
       "eq_on",
-      "filter_fx_on",
-      "FX Position",
-      "FX At Position"
+      "filter_fx_on"
     ],
     "chart": "effects",
     "color": "fx",
     "subtitle": "",
     "sections": [
       {
-        "title": "EFFECTS",
+        "title": "ORDER",
         "items": [
           "distortion_on",
           "chorus_on",
@@ -1554,13 +1552,6 @@
           "compressor_on",
           "eq_on",
           "filter_fx_on"
-        ]
-      },
-      {
-        "title": "ORDER",
-        "items": [
-          "FX Position",
-          "FX At Position"
         ]
       }
     ]

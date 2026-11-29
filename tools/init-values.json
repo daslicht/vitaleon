@@ -12310,5 +12310,83 @@
   "index": 2051,
   "name": "route_mode_f2f1",
   "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2052,
+  "name": "Earlier",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2053,
+  "name": "Later",
+  "value": 0.0
+ },
+ {
+  "display": "0",
+  "index": 2054,
+  "name": "Effect Move",
+  "value": 0.0
+ },
+ {
+  "display": "Chorus",
+  "index": 2055,
+  "name": "FX Name 1",
+  "value": 0.0
+ },
+ {
+  "display": "Compressor",
+  "index": 2056,
+  "name": "FX Name 2",
+  "value": 0.125
+ },
+ {
+  "display": "Delay",
+  "index": 2057,
+  "name": "FX Name 3",
+  "value": 0.25
+ },
+ {
+  "display": "Distortion",
+  "index": 2058,
+  "name": "FX Name 4",
+  "value": 0.375
+ },
+ {
+  "display": "EQ",
+  "index": 2059,
+  "name": "FX Name 5",
+  "value": 0.5
+ },
+ {
+  "display": "Filter",
+  "index": 2060,
+  "name": "FX Name 6",
+  "value": 0.625
+ },
+ {
+  "display": "Flanger",
+  "index": 2061,
+  "name": "FX Name 7",
+  "value": 0.75
+ },
+ {
+  "display": "Phaser",
+  "index": 2062,
+  "name": "FX Name 8",
+  "value": 0.875
+ },
+ {
+  "display": "Reverb",
+  "index": 2063,
+  "name": "FX Name 9",
+  "value": 1.0
+ },
+ {
+  "display": "0",
+  "index": 2064,
+  "name": "Effect Position",
+  "value": 0.0
  }
 ]

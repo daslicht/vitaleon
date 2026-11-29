@@ -104471,14 +104471,14 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "EFFECTS",
+                                    "name": "1",
                                     "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "onImage": "nav-51185757a60433cf-on.png",
-                                        "offImage": "nav-51185757a60433cf-off.png",
+                                        "onImage": "nav-49de39dcbb7096e2-on.png",
+                                        "offImage": "nav-49de39dcbb7096e2-off.png",
                                         "buttonId": 0,
-                                        "numButtonsInGroup": 8,
+                                        "numButtonsInGroup": 9,
                                         "handleName": "BoundhandleName",
                                         "gestureBehaviour": "Instant"
                                     }
@@ -104488,7 +104488,49 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "Parameter 1961"
+                                            "value": "Parameter 2064"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "28 92 132 52"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Effect name",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ff7cb9e8",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2055"
                                         }
                                     ]
                                 },
@@ -104498,21 +104540,21 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "988 12 124 52"
+                                    "bounds": "28 146 132 40"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "ORDER",
+                                    "name": "2",
                                     "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "onImage": "nav-c67d8aa377b17566-on.png",
-                                        "offImage": "nav-c67d8aa377b17566-off.png",
+                                        "onImage": "nav-6358f0ca89c4c2a0-on.png",
+                                        "offImage": "nav-6358f0ca89c4c2a0-off.png",
                                         "buttonId": 1,
-                                        "numButtonsInGroup": 8,
+                                        "numButtonsInGroup": 9,
                                         "handleName": "BoundhandleName",
                                         "gestureBehaviour": "Instant"
                                     }
@@ -104522,7 +104564,49 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "Parameter 1961"
+                                            "value": "Parameter 2064"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "164 92 132 52"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Effect name",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ff7cb9e8",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2056"
                                         }
                                     ]
                                 },
@@ -104532,17 +104616,64 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "1120 12 124 52"
+                                    "bounds": "164 146 132 40"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Distortion",
-                                    "type": "effect-toggle",
+                                    "name": "3",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "nav-e3450e6f81cf649e-on.png",
+                                        "offImage": "nav-e3450e6f81cf649e-off.png",
+                                        "buttonId": 2,
+                                        "numButtonsInGroup": 9,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2064"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "300 92 132 52"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Effect name",
+                                    "type": "Label",
                                     "data": {
                                         "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ff7cb9e8",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
                                         "handleName": "Data"
                                     }
                                 },
@@ -104551,34 +104682,74 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Distortion]/Parameter 54"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1934"
+                                            "value": "Parameter 2057"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 88 394 112",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1961"
-                                    ]
+                                    "bounds": "300 146 132 40"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Chorus",
-                                    "type": "effect-toggle",
+                                    "name": "4",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "nav-0abfc75bba565172-on.png",
+                                        "offImage": "nav-0abfc75bba565172-off.png",
+                                        "buttonId": 3,
+                                        "numButtonsInGroup": 9,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2064"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "436 92 132 52"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Effect name",
+                                    "type": "Label",
                                     "data": {
                                         "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ff7cb9e8",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
                                         "handleName": "Data"
                                     }
                                 },
@@ -104587,34 +104758,74 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Chorus]/Parameter 11"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1935"
+                                            "value": "Parameter 2058"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "442 88 394 112",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1961"
-                                    ]
+                                    "bounds": "436 146 132 40"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Flanger",
-                                    "type": "effect-toggle",
+                                    "name": "5",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "nav-4b41cf3f03723c84-on.png",
+                                        "offImage": "nav-4b41cf3f03723c84-off.png",
+                                        "buttonId": 4,
+                                        "numButtonsInGroup": 9,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2064"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "572 92 132 52"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Effect name",
+                                    "type": "Label",
                                     "data": {
                                         "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ff7cb9e8",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
                                         "handleName": "Data"
                                     }
                                 },
@@ -104623,34 +104834,74 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Flanger]/Parameter 176"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1936"
+                                            "value": "Parameter 2059"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 88 394 112",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1961"
-                                    ]
+                                    "bounds": "572 146 132 40"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Phaser",
-                                    "type": "effect-toggle",
+                                    "name": "6",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "nav-db8cc1e014ca035a-on.png",
+                                        "offImage": "nav-db8cc1e014ca035a-off.png",
+                                        "buttonId": 5,
+                                        "numButtonsInGroup": 9,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2064"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "708 92 132 52"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Effect name",
+                                    "type": "Label",
                                     "data": {
                                         "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ff7cb9e8",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
                                         "handleName": "Data"
                                     }
                                 },
@@ -104659,34 +104910,74 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Phaser]/Parameter 697"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1937"
+                                            "value": "Parameter 2060"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 220 394 112",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1961"
-                                    ]
+                                    "bounds": "708 146 132 40"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Delay",
-                                    "type": "effect-toggle",
+                                    "name": "7",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "nav-fcb343ee42d23336-on.png",
+                                        "offImage": "nav-fcb343ee42d23336-off.png",
+                                        "buttonId": 6,
+                                        "numButtonsInGroup": 9,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2064"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "844 92 132 52"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Effect name",
+                                    "type": "Label",
                                     "data": {
                                         "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ff7cb9e8",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
                                         "handleName": "Data"
                                     }
                                 },
@@ -104695,34 +104986,74 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Delay]/Parameter 44"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1938"
+                                            "value": "Parameter 2061"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "442 220 394 112",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1961"
-                                    ]
+                                    "bounds": "844 146 132 40"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Reverb",
-                                    "type": "effect-toggle",
+                                    "name": "8",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "nav-0e29c7c171a57ff8-on.png",
+                                        "offImage": "nav-0e29c7c171a57ff8-off.png",
+                                        "buttonId": 7,
+                                        "numButtonsInGroup": 9,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2064"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "980 92 132 52"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Effect name",
+                                    "type": "Label",
                                     "data": {
                                         "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ff7cb9e8",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
                                         "handleName": "Data"
                                     }
                                 },
@@ -104731,34 +105062,74 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Reverb]/Parameter 748"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1939"
+                                            "value": "Parameter 2062"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 220 394 112",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1961"
-                                    ]
+                                    "bounds": "980 146 132 40"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Compressor",
-                                    "type": "effect-toggle",
+                                    "name": "9",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "nav-ab7b349446eb35df-on.png",
+                                        "offImage": "nav-ab7b349446eb35df-off.png",
+                                        "buttonId": 8,
+                                        "numButtonsInGroup": 9,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2064"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "1116 92 132 52"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Effect name",
+                                    "type": "Label",
                                     "data": {
                                         "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ff7cb9e8",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
                                         "handleName": "Data"
                                     }
                                 },
@@ -104767,176 +105138,127 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "WithName[Compressor]/Parameter 34"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1940"
+                                            "value": "Parameter 2063"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 352 394 112",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1961"
-                                    ]
+                                    "bounds": "1116 146 132 40"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Eq",
-                                    "type": "effect-toggle",
+                                    "name": "MOVE SELECTED EFFECT",
+                                    "type": "Label",
                                     "data": {
                                         "version": 1,
-                                        "handleName": "Data"
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 20.0
+                                            },
+                                            "colour": "ffa0a7b7",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Name",
+                                        "handleName": "BoundhandleName"
                                     }
                                 },
                                 "handle remapping": {
                                     "version": 1,
                                     "map": [
                                         {
-                                            "key": "Data",
-                                            "value": "WithName[Eq]/Parameter 123"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1941"
+                                            "key": "BoundhandleName",
+                                            "value": "WithName[MOVE SELECTED EFFECT]/Parameter 0"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "442 352 394 112",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1961"
-                                    ]
+                                    "bounds": "28 258 1200 28"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Filter Fx",
-                                    "type": "effect-toggle",
+                                    "name": "<",
+                                    "type": "Button",
                                     "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
+                                        "version": 2,
+                                        "onImage": "nav-fabc331305840efb-on.png",
+                                        "offImage": "nav-fabc331305840efb-off.png",
+                                        "buttonId": 1,
+                                        "numButtonsInGroup": 1,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
                                     }
                                 },
                                 "handle remapping": {
                                     "version": 1,
                                     "map": [
                                         {
-                                            "key": "Data",
-                                            "value": "WithName[Filter Fx]/Parameter 168"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1942"
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2052"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "860 352 394 112",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1961"
-                                    ]
+                                    "bounds": "320 296 300 64"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Fx Position",
-                                    "type": "knob-fx",
+                                    "name": ">",
+                                    "type": "Button",
                                     "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
+                                        "version": 2,
+                                        "onImage": "nav-e1c1d711aea4b997-on.png",
+                                        "offImage": "nav-e1c1d711aea4b997-off.png",
+                                        "buttonId": 1,
+                                        "numButtonsInGroup": 1,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
                                     }
                                 },
                                 "handle remapping": {
                                     "version": 1,
                                     "map": [
                                         {
-                                            "key": "Data",
-                                            "value": "WithName[Fx Position]/Parameter 1934"
-                                        },
-                                        {
-                                            "key": "Target",
-                                            "value": "Parameter 1349"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1934"
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2053"
                                         }
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 2,
+                                    "version": 1,
                                     "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
+                                    "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 88 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1961"
-                                    ]
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Fx At Position",
-                                    "type": "menu-fx",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "WithName[Fx At Position]/Parameter 1350"
-                                        },
-                                        {
-                                            "key": "Menu",
-                                            "value": "Parameter 1350"
-                                        },
-                                        {
-                                            "key": "QTarget",
-                                            "value": "Parameter 1935"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 2,
-                                    "acceptsHWFocus": "Yes",
-                                    "showWhenDataModelInvalid": "Hide",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "442 88 394 156",
-                                    "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/1/8/Parameter 1961"
-                                    ]
+                                    "bounds": "636 296 300 64"
                                 }
                             }
                         ]
